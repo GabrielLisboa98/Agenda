@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261127-1440';</script>
+<script>window.AGENDA_BUILD = '20261130-0030';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261127-1440"></script>
+<script src="cloud.js?v=20261130-0030"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -777,6 +777,12 @@
   .carry-row{display:flex; align-items:center; gap:9px; padding:8px 6px; border-bottom:1px solid var(--border-soft); cursor:pointer;}
   .carry-row input{flex:none; width:16px; height:16px;}
   .carry-row .cr-title{flex:1; min-width:0; font-size:0.8333rem; font-weight:600;}
+  /* v178: levar pra semana que vem */
+  .fwd-modo{display:flex; gap:4px; padding:3px; margin-bottom:10px; border-radius:10px; background:var(--surface-2);}
+  .fwd-op{flex:1; font:inherit; font-size:0.7917rem; font-weight:600; padding:7px 8px; border:0; border-radius:8px; background:transparent; color:var(--ink-soft); cursor:pointer;}
+  .fwd-op.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12);}
+  .fwd-all{display:flex; gap:4px; justify-content:flex-end; margin-bottom:4px;}
+  .ag-days-sep{font-size:0.6667rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); padding:8px 10px 4px; border-top:1px solid var(--border-soft); margin-top:4px;}
   .carry-row .cr-meta{flex:none; font-family:var(--mono);font-variant-numeric:tabular-nums; font-size:0.6667rem; color:var(--ink-faint);}
   .create-from-list{font-size:0.8333rem; color:var(--ink-soft); background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:3px; padding:7px 10px; margin-bottom:10px;}
   .check-item .title:hover{text-decoration:underline;}
@@ -17658,7 +17664,8 @@ window.addEventListener('keydown', function(e){
     var nCk=lst.filter(function(x){ return x.kind==='check'; }).length;
     return '<div class="atr-faixa" id="atr-faixa"><span class="atr-faixa-t"><i></i><b>'+lst.length+(lst.length===1?' coisa ficou':' coisas ficaram')+' para trás</b></span>' +
       '<span class="atr-chips">'+lst.map(function(x){ var t=x.it.title||(catById(x.it.categoryId)||{}).name||'Bloco'; return '<button type="button" class="atr-chip" data-atr="'+x.kind+':'+x.it.id+'" title="Mostrar no quadro">'+(x.kind==='block'?'⏱ ':'')+escapeHtml(t)+' <em>'+(x.it.date===todayStr()?'hoje':weekdayLabel(x.it.date).toLowerCase().slice(0,3))+'</em></button>'; }).join('')+'</span>' +
-      (nCk ? '<button type="button" class="btn small" id="atr-hoje" title="Muda o dia dos afazeres atrasados para hoje">Trazer '+(nCk===1?'o afazer':'os '+nCk+' afazeres')+' para hoje</button>' : '') + '</div>';
+      (nCk ? '<button type="button" class="btn small" id="atr-hoje" title="Muda o dia dos afazeres atrasados para hoje">Trazer '+(nCk===1?'o afazer':'os '+nCk+' afazeres')+' para hoje</button>' : '') +
+      (nCk && monday===startOfWeek(todayStr()) ? '<button type="button" class="btn small ghost" id="atr-prox" title="Escolher quais vão pra semana que vem">→ Semana que vem</button>' : '') + '</div>';
   }
   function atrasoFaixaWire(app){
     var f=app.querySelector('#atr-faixa'); if(!f) return;
@@ -17667,6 +17674,7 @@ window.addEventListener('keydown', function(e){
       if(!card){ var it=null; (state.weekChecklist.concat(state.backlogChecklist)).some(function(c){ if(c.id===k[1]){ it=c; return true; } return false; }); if(it){ setDate(it.date); } return; }
       card.scrollIntoView({block:'center', behavior:'smooth'}); card.classList.remove('atr-flash'); void card.offsetWidth; card.classList.add('atr-flash');
     }; });
+    var ap=f.querySelector('#atr-prox'); if(ap) ap.onclick=function(){ openModal({type:'carryFwd', monday:startOfWeek(state.selectedDate)}); };
     var h=f.querySelector('#atr-hoje'); if(h) h.onclick=function(){
       var hoje=todayStr(), n=0;
       atrasadosSemana(startOfWeek(state.selectedDate)).forEach(function(x){ if(x.kind!=='check') return; updateCheck(x.it.id, {date:hoje, week:startOfWeek(hoje)}); n++; });
@@ -17699,6 +17707,92 @@ window.addEventListener('keydown', function(e){
     if(monday < startOfWeek(todayStr())) return '';
     var n = carryCandidates(monday).length; if(!n) return '';
     return '<button class="btn pl-carry" id="pl-carry" title="Pendentes da semana de '+longDateLabel(addDays(monday,-7))+' que ainda não foram feitos nem trazidos">📥 '+n+(n===1?' pendente':' pendentes')+' da semana passada</button>';
+  }
+
+  /* ===== v178: levar para a semana que vem =====
+     Pedido do Gabriel (29/11, domingo à noite): ao planejar, ele percebe o que não vai dar conta nesta semana e quer
+     empurrar pra próxima ali mesmo — mas o "Mover para" e o arraste só enxergam os 7 dias da tela, e o "Trazer
+     pendentes" só aparece depois que a semana nova começa. Agora o caminho existe nos dois sentidos, como ferramenta
+     do app (não precisa pedir pro Assistente).
+     Aqui o afazer é MOVIDO (muda data/semana), não copiado como no "Trazer pendentes": a cópia deixava o original
+     pendurado e o "sem dia" (e o Assistente) se enchiam de repetidas. O "↻ 2ª semana" continua contando
+     (carryCount+1) — útil pra quem tem TDAH perceber o que está sendo empurrado. */
+  function fwdCandidates(monday){
+    var fim=addDays(monday,6), seen={};
+    return state.weekChecklist.concat(state.backlogChecklist).filter(function(c){
+      if(seen[c.id] || c.done || c.carriedTo) return false; seen[c.id]=1;
+      return c.date ? (c.date>=monday && c.date<=fim) : checkWeekOf(c)===monday;
+    }).sort(function(a,b){ return (a.date||'0000').localeCompare(b.date||'0000') || ((a.order||a.createdAt)-(b.order||b.createdAt)); });
+  }
+  function fwdModo(){ try{ return localStorage.getItem('agenda-fwd-modo')==='nd' ? 'nd' : 'dia'; }catch(_){ return state._fwdModo==='nd'?'nd':'dia'; } }
+  function fwdModoSet(v){ state._fwdModo=v; try{ localStorage.setItem('agenda-fwd-modo', v); }catch(_){} }
+  // Destino na semana seguinte à do item: mesmo dia da semana (qua → qua) ou o "sem dia" de lá.
+  function fwdDestino(c, modo){
+    var prox=addDays(checkWeekOf(c),7);
+    if(modo!=='dia' || !c.date) return null;
+    var seg=startOfWeek(c.date), off=Math.round((new Date(c.date+'T12:00:00')-new Date(seg+'T12:00:00'))/864e5);
+    return addDays(prox, off);
+  }
+  function levarProxSemana(list, modo){
+    var base=Date.now(), alvo=null;
+    list.forEach(function(c, i){
+      var prox=addDays(checkWeekOf(c),7), d=fwdDestino(c, modo); alvo=alvo||prox;
+      updateCheck(c.id, {date:d, week:prox, timeLabel:null, carryCount:(c.carryCount||1)+1, order:base+i});
+    });
+    return alvo;
+  }
+  // Um afazer só, com o dia escolhido na semana que vem (d=null → "sem dia" de lá).
+  function levarUmProx(c, d, prox){
+    updateCheck(c.id, {date:d||null, week:prox, timeLabel:null, carryCount:(c.carryCount||1)+1, order:Date.now()});
+    showToast('“'+c.title+'” foi pra '+(d ? weekdayLabel(d).toLowerCase()+', '+dayNum(d) : '"sem dia" da semana que vem')+'.', '→');
+  }
+  function planFwdBtnHtml(monday){
+    if(monday < startOfWeek(todayStr())) return '';
+    var n=fwdCandidates(monday).length; if(!n) return '';
+    return '<button class="btn pl-carry pl-fwd" id="pl-fwd" title="Escolher afazeres desta semana que não vão dar tempo e levar pra semana que vem">→ Levar pra semana que vem</button>';
+  }
+  function buildCarryFwdModal(modal, m){
+    var list=fwdCandidates(m.monday), hoje=todayStr(), prox=addDays(m.monday,7);
+    var sel=m.sel || (m.sel={}), modo=m.modo || (m.modo=fwdModo());
+    // Pré-marca só o que já passou (ou é hoje) e o "sem dia": o que ainda vem pela frente nesta semana pode dar tempo.
+    list.forEach(function(c){ if(sel[c.id]===undefined) sel[c.id] = (m.preId ? c.id===m.preId : (!c.date || c.date<=hoje)); });
+    var nSel=list.filter(function(c){ return sel[c.id]; }).length;
+    modal.innerHTML = '<div class="modal-head"><h3>Levar pra semana que vem</h3><button class="iconbtn" data-act="close">✕</button></div>' +
+      '<div class="modal-body">' +
+        '<div class="empty-hint" style="padding:0 0 10px;">Da semana de '+longDateLabel(m.monday)+' pra semana de '+longDateLabel(prox)+'. Marque o que não vai dar tempo — sem culpa, é replanejar.</div>' +
+        '<div class="fwd-modo" role="radiogroup" aria-label="Onde cair na semana que vem">' +
+          '<button type="button" class="fwd-op'+(modo==='dia'?' on':'')+'" data-fwd-modo="dia" title="Quarta vai pra quarta, sábado pra sábado">Mesmo dia da semana</button>' +
+          '<button type="button" class="fwd-op'+(modo==='nd'?' on':'')+'" data-fwd-modo="nd" title="Ficam soltas e você distribui depois, arrastando">No "sem dia"</button></div>' +
+        (list.length ? '<div class="carry-list">' + list.map(function(c){
+          var d=fwdDestino(c, modo);
+          return '<label class="carry-row"><input type="checkbox" data-fwd-id="'+c.id+'" '+(sel[c.id]?'checked':'')+'>' +
+            '<span class="cr-title">'+escapeHtml(c.title)+'</span>' +
+            '<span class="cr-meta">'+(c.date ? weekdayLabel(c.date).slice(0,3)+' '+dayNum(c.date) : 'sem dia')+' → '+(d ? weekdayLabel(d).slice(0,3)+' '+dayNum(d) : 'sem dia')+(c.carryCount>1?' · ↻ '+c.carryCount+'ª':'')+'</span></label>';
+        }).join('') + '</div>' +
+        '<div class="fwd-all"><button type="button" class="btn small ghost" data-fwd-all="1">Marcar todos</button><button type="button" class="btn small ghost" data-fwd-all="0">Desmarcar todos</button></div>'
+        : '<div class="empty-hint">Nada pendente nesta semana. 🎉</div>') +
+        '<div class="modal-actions"><button class="btn ghost" data-act="close">Cancelar</button>' +
+          '<button class="btn primary" data-act="fwd-go" '+(nSel?'':'disabled')+'>Levar '+nSel+(nSel===1?' afazer':' afazeres')+'</button></div>' +
+      '</div>';
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-act=close]'), function(x){ x.onclick=closeModal; });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-fwd-id]'), function(cb){
+      cb.onchange=function(){ sel[cb.getAttribute('data-fwd-id')]=cb.checked; renderModalOnly(); };
+    });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-fwd-modo]'), function(b){
+      b.onclick=function(){ m.modo=b.getAttribute('data-fwd-modo'); fwdModoSet(m.modo); renderModalOnly(); };
+    });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-fwd-all]'), function(b){
+      b.onclick=function(){ var v=b.getAttribute('data-fwd-all')==='1'; list.forEach(function(c){ sel[c.id]=v; }); renderModalOnly(); };
+    });
+    var go=modal.querySelector('[data-act="fwd-go"]');
+    if(go) go.onclick=function(){
+      var chosen=list.filter(function(c){ return sel[c.id]; });
+      var alvo=levarProxSemana(chosen, m.modo);
+      closeModal();
+      showToast(chosen.length+(chosen.length===1?' afazer foi':' afazeres foram')+' pra semana de '+longDateLabel(alvo||prox)+'.', '→');
+      // Mostra onde as tarefas caíram — o próximo passo natural é distribuí-las na semana nova.
+      if(state.view==='plan') setDate(alvo||prox, true);
+    };
   }
 
   function lsNum(k, def){ try{ var v=parseFloat(localStorage.getItem(k)); return isFinite(v) ? v : def; }catch(_){ return def; } }
@@ -17768,7 +17862,7 @@ window.addEventListener('keydown', function(e){
       '<div class="daytop">' +
         '<div class="daytop-left"><div class="daytop-label">Planejamento · semana de '+longDateLabel(monday)+'</div>' +
           '<div class="daytop-sub mono">SEMANA '+isoWeekNum(monday)+' · '+isoWeekYear(monday)+'</div></div>' +
-        '<div class="daytop-nav">'+planCarryBtnHtml(monday)+'<button class="btn qk-open" id="pl-quick" title="Tenho alguns minutos: mostrar as tarefas rápidas que cabem">⚡ Rápidas</button><button class="btn primary pl-newcheck" id="pl-newcheck" title="Novo afazer no &quot;sem dia&quot; desta semana — depois é só arrastar pro dia e período">+ Novo afazer</button><button class="navbtn" id="pl-prev">‹</button><button class="today-btn" id="pl-today">Esta semana</button><button class="navbtn" id="pl-next">›</button></div>' +
+        '<div class="daytop-nav">'+planCarryBtnHtml(monday)+planFwdBtnHtml(monday)+'<button class="btn qk-open" id="pl-quick" title="Tenho alguns minutos: mostrar as tarefas rápidas que cabem">⚡ Rápidas</button><button class="btn primary pl-newcheck" id="pl-newcheck" title="Novo afazer no &quot;sem dia&quot; desta semana — depois é só arrastar pro dia e período">+ Novo afazer</button><button class="navbtn" id="pl-prev">‹</button><button class="today-btn" id="pl-today">Esta semana</button><button class="navbtn" id="pl-next">›</button></div>' +
       '</div>' +
       atrasoFaixaHtml(monday) + mvStripHtml('plan') +
       '<div class="panel"><div class="plan-scroll"><div class="plan-grid" style="--pl-nd-w:'+lsNum('agenda-plan-nd-w', 132)+'px;">'+cells+'</div></div>' +
@@ -17785,6 +17879,8 @@ window.addEventListener('keydown', function(e){
     document.getElementById('pl-newcheck').onclick=function(){ openModal({type:'createCheck', preDate:null, prePeriod:null}); };
     var plCarry=document.getElementById('pl-carry');
     if(plCarry) plCarry.onclick=function(){ openModal({type:'carry', monday:monday}); };
+    var plFwd=document.getElementById('pl-fwd');
+    if(plFwd) plFwd.onclick=function(){ openModal({type:'carryFwd', monday:monday}); };
     document.getElementById('pl-prev').onclick=function(){ setDate(addDays(state.selectedDate,-7), true); };
     document.getElementById('pl-next').onclick=function(){ setDate(addDays(state.selectedDate,7), true); };
     document.getElementById('pl-today').onclick=function(){ setDate(todayStr(), true); };
@@ -17866,12 +17962,19 @@ window.addEventListener('keydown', function(e){
     var mon=startOfWeek(state.selectedDate), ds=weekDates(mon);
     var dias = ds.map(function(d){ return '<button type="button" class="nt-mi ag-cat'+(c.date===d?' on':'')+'" data-gd="'+d+'"><span class="nt-mi-i">'+dayNum(d)+'</span><span class="nt-mi-t">'+weekdayLabel(d)+(d===todayStr()?' · hoje':'')+'</span></button>'; }).join('') +
       '<button type="button" class="nt-mi ag-cat'+(!c.date?' on':'')+'" data-gd="nd"><span class="nt-mi-i">—</span><span class="nt-mi-t">Sem dia definido</span></button>';
+    // v178: o Gabriel quer escolher o dia exato na semana que vem ("não marquei o psiquiatra na quarta → segunda que vem").
+    var prox=addDays(mon,7), podeLevar=!c.done && !c.carriedTo;
+    var diasProx = podeLevar ? '<div class="ag-days-sep">Semana que vem · '+dayNum(prox)+'/'+pad2(Number(prox.split('-')[1]))+'</div>' +
+      weekDates(prox).map(function(d){ return '<button type="button" class="nt-mi ag-cat" data-gn="'+d+'"><span class="nt-mi-i">'+dayNum(d)+'</span><span class="nt-mi-t">'+weekdayLabel(d)+'</span></button>'; }).join('') +
+      '<button type="button" class="nt-mi ag-cat" data-gn="nd"><span class="nt-mi-i">—</span><span class="nt-mi-t">Sem dia (semana que vem)</span></button>' : '';
+    dias += diasProx;
     var html = gmi('open','✎','Editar') +
       gmi('done', c.done?'↺':'✓', c.done?'Desmarcar feito':'Marcar como feito') +
       '<div class="nt-pop-sep"></div>' +
       gmi('copy','⧉','Copiar') + gmi('cut','✂','Recortar pra mover') + gmi('dup','⊕','Duplicar aqui') +
       (checkClipItem() ? gmi('paste','📋','Colar aqui <span class="ag-k">'+escapeHtml(checkClipLabel())+'</span>') : '') +
       gmi('move','→','Mover para ▸') + '<div class="ag-catlist ag-days" hidden>'+dias+'</div>' +
+      (podeLevar ? gmi('next','⏭','Pra semana que vem ▸') : '') +
       '<div class="nt-pop-sep"></div>' + gmi('del','🗑','Excluir',' danger');
     gridMenuOpen(x, y, html, function(m){
       var q=function(k){ return m.querySelector('[data-gm="'+k+'"]'); };
@@ -17886,6 +17989,15 @@ window.addEventListener('keydown', function(e){
         gridMenuClose(); var d=bt.getAttribute('data-gd');
         if(d==='nd'){ if(c.date) updateCheck(c.id, {date:null, week:mon}); showToast('Movido para "Sem dia definido".', '→'); }
         else if(d!==c.date){ updateCheck(c.id, {date:d}); showToast('Movido para '+weekdayLabel(d).toLowerCase()+', '+dayNum(d)+'.', '→'); }
+      }; });
+      // "Pra semana que vem ▸" abre a mesma lista já rolada até os dias da próxima semana.
+      if(q('next')) q('next').onclick=function(){
+        var l=m.querySelector('.ag-days'); l.hidden=false; gridMenuFit(m);
+        var s=l.querySelector('.ag-days-sep'); if(s) s.scrollIntoView({block:'start'});
+      };
+      Array.prototype.forEach.call(m.querySelectorAll('[data-gn]'), function(bt){ bt.onclick=function(){
+        gridMenuClose(); var d=bt.getAttribute('data-gn'), prox=addDays(mon,7);
+        levarUmProx(c, d==='nd' ? null : d, prox);
       }; });
       wireArmConfirm(q('del'), 'Excluir? Clique de novo', function(){ gridMenuClose(); deleteCheck(c.id); showToast('Excluído.', '🗑'); });
     });
@@ -20613,6 +20725,7 @@ window.addEventListener('keydown', function(e){
     else if(m.type==='exportCsv') buildExportCsvModal(modal, m);
     else if(m.type==='night') buildNightModal(modal, m.date);
     else if(m.type==='carry') buildCarryModal(modal, m);
+    else if(m.type==='carryFwd') buildCarryFwdModal(modal, m);
     else if(m.type==='quick') buildQuickModal(modal, m);
     else if(m.type==='dayEvent') buildDayEventModal(modal, m);
   }
@@ -21393,6 +21506,13 @@ window.addEventListener('keydown', function(e){
     var curPeriod = isEdit ? (existing.period||null) : (m.prePeriod || null);
     var dayOptions = '<option value="" '+(curDate===null?'selected':'')+'>Sem dia (esta semana)</option>' +
       weekDatesArr.map(function(d){ return '<option value="'+d+'" '+(d===curDate?'selected':'')+'>'+weekdayLabel(d)+' '+dayNum(d)+(d===todayStr()?' (hoje)':'')+'</option>'; }).join('');
+    // v178: dá pra escolher um dia da semana que vem direto aqui ("não marquei o psiquiatra na quarta → segunda que vem").
+    var proxMon = addDays(startOfWeek(state.selectedDate), 7);
+    dayOptions += '<optgroup label="Semana que vem">' +
+      '<option value="nd:'+proxMon+'" '+(curDate===null && isEdit && existing.week===proxMon?'selected':'')+'>Sem dia (semana que vem)</option>' +
+      weekDates(proxMon).map(function(d){ return '<option value="'+d+'" '+(d===curDate?'selected':'')+'>'+weekdayLabel(d)+' '+dayNum(d)+'</option>'; }).join('') + '</optgroup>';
+    // Abrindo um afazer de outra semana (ex.: pela faixa do que ficou para trás), o dia dele precisa estar na lista.
+    if(curDate && dayOptions.indexOf('value="'+curDate+'"')<0) dayOptions = '<option value="'+curDate+'" selected>'+weekdayLabel(curDate)+' '+dayNum(curDate)+'/'+pad2(Number(curDate.split('-')[1]))+'</option>' + dayOptions;
     modal.innerHTML = '<div class="modal-head"><h3>'+(isEdit?'Editar afazer':'Novo afazer')+'</h3><button class="iconbtn" data-act="close">✕</button></div>' +
       '<div class="modal-body">' +
         (!isEdit && m.fromGrid ? gridKindSwitchHtml('check') : '') +
@@ -21451,15 +21571,19 @@ window.addEventListener('keydown', function(e){
       var title=document.getElementById('c-title').value.replace(/\s*\n\s*/g,' ').trim(); if(!title) return;
       var note=document.getElementById('c-note').value.trim();
       var dateVal=document.getElementById('c-date').value || null;
+      var ndWeek=null; if(dateVal && dateVal.indexOf('nd:')===0){ ndWeek=dateVal.slice(3); dateVal=null; }
       var time=document.getElementById('c-time').value||null;
       var tags=parseTags(document.getElementById('c-tags').value);
 
-      var weekVal = dateVal ? startOfWeek(dateVal) : (isEdit && !existing.date && existing.week ? existing.week : startOfWeek(state.selectedDate));
+      var weekVal = ndWeek || (dateVal ? startOfWeek(dateVal) : (isEdit && !existing.date && existing.week ? existing.week : startOfWeek(state.selectedDate)));
+      // Empurrado pra uma semana depois da que estava: conta como adiado (↻), igual ao "Levar pra semana que vem".
+      var adiou = isEdit && !existing.done && weekVal > checkWeekOf(existing);
 
       var perVal = (curPeriod && curPeriod===periodOfTime(time)) ? null : (curPeriod||null);
-      if(isEdit) updateCheck(existing.id, {title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null});
+      if(isEdit) updateCheck(existing.id, Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null}, adiou ? {carryCount:(existing.carryCount||1)+1} : {}));
       else addCheck(Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null}, m.mvTask ? {mvTask:m.mvTask} : {}, m.pnLink ? {pnLink:m.pnLink} : {}));
       closeModal();
+      if(adiou) setTimeout(function(){ showToast('Foi pra semana de '+longDateLabel(weekVal)+(dateVal?' ('+weekdayLabel(dateVal).toLowerCase()+', '+dayNum(dateVal)+')':'')+'.', '→'); }, 50);
       if(!isEdit && m.pnLink) setTimeout(function(){ showToast('Item do Planner nos afazeres'+(dateVal?': '+longDateLabel(dateVal):'')+'.', '📋'); }, 50);
       if(!isEdit && m.mvTask) setTimeout(function(){ showToast('Mini-meta nos afazeres'+(dateVal?': '+longDateLabel(dateVal):'')+'.', '🎯'); }, 50);
     };
