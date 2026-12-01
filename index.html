@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261130-2310';</script>
+<script>window.AGENDA_BUILD = '20261201-1535';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261130-2310"></script>
+<script src="cloud.js?v=20261201-1535"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -18164,9 +18164,34 @@ window.addEventListener('keydown', function(e){
   }
 
   function wirePlanDrag(grip, payload){
-    var dragging=false, moved=false, sx=0, sy=0, ghostEl=null, cellEl=null;
+    var dragging=false, moved=false, sx=0, sy=0, ghostEl=null, cellEl=null, px=0, py=0, raf=null;
     function clearCell(){ if(cellEl){ cellEl.classList.remove('drop-target'); cellEl=null; } }
+    function updateAt(x, y){
+      ghostEl.style.left=x+'px'; ghostEl.style.top=y+'px';
+      var under=document.elementFromPoint(x, y);
+      var cell = under ? under.closest('.pl-cell') : null;
+      if(cell!==cellEl){ clearCell(); cellEl=cell; if(cell) cell.classList.add('drop-target'); }
+      var lbl = cell
+        ? (cell.getAttribute('data-pd')==='nd' ? '→ sem dia' : ('→ '+weekdayLabel(cell.getAttribute('data-pd'))+' '+dayNum(cell.getAttribute('data-pd'))+' · '+(cell.getAttribute('data-pp') ? periodDef(cell.getAttribute('data-pp')).label : 'sem período')))
+        : 'solte numa célula';
+      ghostEl.innerHTML=escapeHtml(payload.title)+'<span class="ldg-time">'+lbl+'</span>';
+    }
+    /* v184: rolar a página arrastando. Pedido do Gabriel (01/12): com muitos afazeres "sem dia", ele arrastava um lá de
+       baixo e não conseguia chegar nos dias lá em cima — a página não rolava durante o arraste. Mesmo comportamento da
+       lista de afazeres: perto da borda de cima (abaixo do cartão fixo do topo) ou de baixo, rola sozinho; quanto mais
+       perto da borda, mais rápido. */
+    function autoScrollLoop(){
+      raf=null;
+      if(!dragging || !moved) return;
+      var heroSlot=document.getElementById('hero-slot');
+      var topEdge=Math.max(0, heroSlot ? heroSlot.getBoundingClientRect().bottom : 0), dy=0;
+      if(py < topEdge+64) dy = -Math.min(24, 6+(topEdge+64-py)/3);
+      else if(py > window.innerHeight-64) dy = Math.min(24, 6+(py-(window.innerHeight-64))/3);
+      if(dy){ var before=window.scrollY; window.scrollBy(0, dy); if(window.scrollY!==before) updateAt(px, py); }
+      raf=requestAnimationFrame(autoScrollLoop);
+    }
     function cleanup(){
+      if(raf){ cancelAnimationFrame(raf); raf=null; }
       dragging=false; dragActive=false; listDragging=false;
       clearCell();
       if(payload.card) payload.card.classList.remove('pl-src');
@@ -18188,14 +18213,9 @@ window.addEventListener('keydown', function(e){
         ghostEl=document.createElement('div'); ghostEl.className='list-drag-ghost';
         document.body.appendChild(ghostEl);
       }
-      ghostEl.style.left=e.clientX+'px'; ghostEl.style.top=e.clientY+'px';
-      var under=document.elementFromPoint(e.clientX, e.clientY);
-      var cell = under ? under.closest('.pl-cell') : null;
-      if(cell!==cellEl){ clearCell(); cellEl=cell; if(cell) cell.classList.add('drop-target'); }
-      var lbl = cell
-        ? (cell.getAttribute('data-pd')==='nd' ? '→ sem dia' : ('→ '+weekdayLabel(cell.getAttribute('data-pd'))+' '+dayNum(cell.getAttribute('data-pd'))+' · '+(cell.getAttribute('data-pp') ? periodDef(cell.getAttribute('data-pp')).label : 'sem período')))
-        : 'solte numa célula';
-      ghostEl.innerHTML=escapeHtml(payload.title)+'<span class="ldg-time">'+lbl+'</span>';
+      px=e.clientX; py=e.clientY;
+      updateAt(px, py);
+      if(!raf) raf=requestAnimationFrame(autoScrollLoop);
     });
     grip.addEventListener('pointerup', function(){
       if(!dragging) return;
