@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261130-2230';</script>
+<script>window.AGENDA_BUILD = '20261130-2245';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261130-2230"></script>
+<script src="cloud.js?v=20261130-2245"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -3245,6 +3245,24 @@ html[data-mode="dark"] .ck-round.red, html[data-mode="dark"] .ck-round.orange, h
 @media (prefers-reduced-motion:reduce){ .sbf-dot{animation:none;} }
 @media (max-width:860px){ html body .sidebar .sb-foco{order:3; flex:1 1 100%; min-height:36px; margin-top:-4px;} }
 .sb-fv{display:flex; gap:6px; width:100%; margin-top:-6px;}
+.sb-fv-2{margin-top:-4px;}
+.pnl-2{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:18px;}
+@media (max-width:760px){ .pnl-2{grid-template-columns:1fr;} }
+.pnl-list{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
+.pnl-row{display:flex; flex-direction:column; align-items:flex-start; gap:5px; width:100%; text-align:left; font:inherit; padding:9px 11px; border-radius:12px; border:1px solid var(--border-soft); background:var(--surface); color:var(--ink); cursor:pointer;}
+.pnl-row:hover{border-color:var(--accent);}
+.pnl-t{font-weight:700; font-size:.8333rem;}
+.pnl-tri{display:flex; flex-wrap:wrap; gap:4px;}
+.pnl-metas{display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+.pnl-ring{position:relative; width:118px; height:118px; flex:none;}
+.pnl-ring .ic{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.pnl-ring .ic b{font-family:var(--serif); font-size:1.6rem; line-height:1;}
+.pnl-ring .ic small{font-size:.6667rem; color:var(--ink-soft); margin-top:3px;}
+.pnl-nums{display:flex; flex-direction:column; gap:10px; min-width:0;}
+.pnl-n{display:flex; align-items:baseline; gap:10px;}
+.pnl-n b{font-family:var(--serif); font-size:1.35rem; min-width:1.6em; text-align:right;}
+.pnl-n span{font-size:.8056rem; color:var(--ink-soft);}
+.sb-fv-main > .sb-foco{min-height:42px; font-size:.8333rem !important; font-weight:700; padding:8px 12px !important;}
 .sb-fv > .sb-foco{margin-top:0; width:auto; flex:1 1 auto; gap:5px; padding:6px 8px; font-size:0.7222rem;}
 .sb-fv > .sb-foco svg{width:16px; height:16px;}
 .sb-fv > #sb-foco.live{flex:1 1 0;}
@@ -12356,6 +12374,10 @@ window.addEventListener('keydown', function(e){
     return '<span class="sbf-dot'+(b.status==='paused'?' paused':'')+'" style="--c:'+(cat?cat.color:'var(--accent)')+'"></span><span class="sbf-t">'+escapeHtml(nm)+'</span><span class="sbf-clk mono">'+(b.status==='paused'?'❚❚ ':'')+fmtClock(el)+'</span>';
   }
   function sbValHtml(){ var on=state.view==='metas' && MV.tab==='valores'; return '<button type="button" id="sb-val" class="sb-foco sb-val'+(on?' on':'')+'" title="Meus valores e porquês" aria-label="Abrir meus valores e porquês"><span class="sbf-ic">'+tbSvg('compass',18)+'</span><span class="sbf-t">Valores</span></button>'; }
+  /* v182: o Painel sai das abas da Agenda e vira um botão geral (como Valores), porque mostra a vida toda — Agenda,
+     Planner e Metas —, não só a agenda. Pedido do Gabriel: Modo foco sozinho e em destaque (tem o cronômetro rodando);
+     Valores e Painel lado a lado embaixo. */
+  function sbPainelHtml(){ return '<button type="button" id="sb-painel" class="sb-foco sb-val'+(state.view==='metrics'?' on':'')+'" title="Painel: seus números da Agenda, do Planner e do Metas" aria-label="Abrir o Painel"><span class="sbf-ic">'+tbSvg('metrics',18)+'</span><span class="sbf-t">Painel</span></button>'; }
   function clockBtnHtml(){ return '<button class="search-btn'+(state.view==='clock'?' on':'')+'" id="clock-btn" title="Relógio: alarmes, cronômetro e timer" aria-label="Relógio">'+tbSvg('ck-alarmes',19)+'</button>'; }
   function sbFocusHtml(){ return '<button type="button" id="sb-foco" class="sb-foco'+(state.view==='focus'?' on':'')+(currentTaskInfo()?' live':'')+'" aria-label="Abrir o modo foco">'+sbFocusInner()+'</button>'; }
   function sbFocusTick(){ var e=document.getElementById('sb-foco'); if(!e) return; var h=sbFocusInner(); if(e.__h!==h){ e.__h=h; e.innerHTML=h; e.classList.toggle('live', !!currentTaskInfo()); } }
@@ -12700,7 +12722,7 @@ window.addEventListener('keydown', function(e){
 
     if(MV_TAB_OF[v]){ MV.tab=MV_TAB_OF[v]; try{ localStorage.setItem('agenda-mv-tab', MV.tab); }catch(e){} v='metas'; }
     if(v==='planner') subscribePlanner();
-    else { if(v!=='settings' && v!=='pages' && v!=='clock' && v!=='metas') state.lastAgendaView=v; if(PN.detailId) pnCloseDetail(); }
+    else { if(v!=='settings' && v!=='pages' && v!=='clock' && v!=='metas' && v!=='metrics') state.lastAgendaView=v; if(PN.detailId) pnCloseDetail(); }
     if(v==='settings' && state.view!=='settings'){ state.cfgSec=null; cfgDepth=0; cfgPush(); }
     if(v!=='settings') cfgDepth=0;
     state.view=v;
@@ -14847,7 +14869,7 @@ window.addEventListener('keydown', function(e){
 
     ['Execução', ['plan']],
     ['Calendário', ['day','week','month']],
-    ['Gerenciamento', ['metrics','categories']]
+    ['Gerenciamento', ['categories']]
   ];
   function renderSidebar(){
     var sb=document.getElementById('sidebar'); if(!sb) return;
@@ -14872,9 +14894,10 @@ window.addEventListener('keydown', function(e){
 
       '<div class="ios-head"><h2 class="ios-title">'+escapeHtml(viewTitle(state.view))+'</h2></div>' +
 
-      '<div class="sb-switch sb-switch3 sb-switch4" role="tablist"><button data-mode="agenda" class="'+(pm||nm||cm||mm||state.view==='settings'?'':'on')+'">Agenda</button><button data-mode="planner" class="'+(pm?'on':'')+'">Planner</button><button data-mode="notas" class="'+(nm?'on':'')+'">Notas</button><button data-mode="metas" class="'+(mm?'on':'')+'">Metas</button></div>' +
+      '<div class="sb-switch sb-switch3 sb-switch4" role="tablist"><button data-mode="agenda" class="'+(pm||nm||cm||mm||state.view==='settings'||state.view==='metrics'?'':'on')+'">Agenda</button><button data-mode="planner" class="'+(pm?'on':'')+'">Planner</button><button data-mode="notas" class="'+(nm?'on':'')+'">Notas</button><button data-mode="metas" class="'+(mm?'on':'')+'">Metas</button></div>' +
 
-      '<div class="sb-fv">'+sbFocusHtml()+sbValHtml()+'</div>' +
+      '<div class="sb-fv sb-fv-main">'+sbFocusHtml()+'</div>' +
+      '<div class="sb-fv sb-fv-2">'+sbValHtml()+sbPainelHtml()+'</div>' +
       (pm || cm || mm || ntNoSb ? '' : miniCalHtml()) +
       (ntNoSb ? '<div id="sb-notas-slot" class="sb-notas-slot"></div>' : '') +
       '<nav class="sidebar-nav" id="sidebar-nav"'+(ntNoSb?' hidden':'')+'>' +
@@ -14896,11 +14919,12 @@ window.addEventListener('keydown', function(e){
       if(md==='planner'){ if(state.view!=='planner') setView('planner'); }
       else if(md==='notas'){ if(state.view!=='pages') setView('pages'); }
       else if(md==='metas'){ if(state.view!=='metas') setView('metas'); }
-      else if(state.view==='planner' || state.view==='pages' || state.view==='clock' || state.view==='metas' || state.view==='settings') setView(state.lastAgendaView && state.lastAgendaView!=='pages' ? state.lastAgendaView : 'day');
+      else if(state.view==='planner' || state.view==='pages' || state.view==='clock' || state.view==='metas' || state.view==='settings' || state.view==='metrics') setView(state.lastAgendaView && state.lastAgendaView!=='pages' ? state.lastAgendaView : 'day');
     }; });
     if(ntNoSb){ var nsl=sb.querySelector('#sb-notas-slot'); if(nsl) nsl.appendChild(ntSide); }
     var sf=sb.querySelector('#sb-foco'); if(sf) sf.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('focus'); };
     var sv=sb.querySelector('#sb-val'); if(sv) sv.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('mv-valores'); };
+    var spn=sb.querySelector('#sb-painel'); if(spn) spn.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('metrics'); };
 
     var ckb=sb.querySelector('#clock-btn'); if(ckb) ckb.onclick=function(){ if(state.view==='clock'){ state.floatMin=null; setView(state.floatUnder||state.lastAgendaView||'day'); } else setView('clock'); };
     wireMiniCal(sb);
@@ -14981,7 +15005,7 @@ window.addEventListener('keydown', function(e){
   }
 
   var TAB_MAIN=['plan','day','week','month'];
-  var TAB_MORE=['metrics','categories'];
+  var TAB_MORE=['categories'];  // v182: o Painel virou botão geral (lateral)
 
   var PL_TABS_BAR=[['pl-plans','Planos','plans'],['pl-board','Quadro','board'],['pl-grid','Grade','grid'],['pl-charts','Gráficos','charts'],['pl-mine','Minhas','mine']];
   var VIEW_NAMES={focus:'Foco',plan:'Planejamento',day:'Dia',week:'Semana',month:'Mês',metrics:'Painel',categories:'Categorias',routine:'Rotina',pages:'Notas',diagram:'Diagramas',planner:'Planner',settings:'Ajustes'};
@@ -18267,7 +18291,35 @@ window.addEventListener('keydown', function(e){
       pct: scheduled ? Math.round(done/scheduled*100) : null, perCat:perCat};
   }
   var PN_DRAG=false, PN_DRAG_PEND=false;
-  var PN_ORDEM_PADRAO=['resumo','noites','planejado','conclusao','categorias','tempo','pontualidade','pulados','tags'];
+  var PN_ORDEM_PADRAO=['resumo','noites','projetos','metas','planejado','conclusao','categorias','tempo','pontualidade','pulados','tags'];
+  /* v182: quadros do Planner e do Metas no Painel (que agora é de todos os apps). */
+  function painelProjetosHtml(){
+    if(!PN.tasks.length) return '';
+    var rows=PN.tasks.map(function(t){ return {t:t, h:pnTaskHours(t.id)}; }).filter(function(x){ return x.h.week>0; }).sort(function(a,b){ return b.h.week-a.h.week; });
+    var tot=rows.reduce(function(a,x){ return a+x.h.week; },0);
+    var abertas=PN.tasks.filter(function(t){ return t.status!=='ok' && t.title.trim(); }).sort(function(a,b){ return (pnScore(b)-pnScore(a)) || (a.order-b.order); }).slice(0,4);
+    return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Projetos (Planner)</h2><span class="mono" style="font-size:.7rem;color:var(--ink-soft);margin-left:auto;margin-right:10px;">'+fmtDuration(tot)+' nesta semana</span><button class="btn small ghost" data-pnl-go="planner">Abrir</button></div><div class="panel-body">' +
+      '<div class="pnl-2">' +
+        '<div><div class="chart-sub">Horas por projeto nesta semana</div>' + (rows.length ? pnColsHtml(rows.slice(0,8).map(function(x){ return {label:x.t.title, txt:fmtDuration(x.h.week), attr:'data-pnl-task="'+x.t.id+'"', segs:[{v:x.h.week, color:'var(--accent)'}]}; }), {cls:'pn-cols-sm'}) : '<div class="empty-hint">Nenhum bloco ligado a projeto concluído nesta semana.</div>') + '</div>' +
+        '<div><div class="chart-sub">Pra fazer primeiro (urgência + relevância)</div>' + (abertas.length ? '<div class="pnl-list">'+abertas.map(function(t){ return '<button class="pnl-row" data-pnl-task="'+t.id+'"><span class="pnl-t">'+escapeHtml(t.title)+'</span><span class="pnl-tri">'+pnTriHtml(t)+'</span></button>'; }).join('')+'</div>' : '<div class="empty-hint">Nada em aberto no Planner.</div>') + '</div>' +
+      '</div></div></div>';
+  }
+  function painelMetasHtml(){
+    var S=null; try{ S=window.__metas && window.__metas.data && window.__metas.data(); }catch(_){ }
+    if(!S || !S.log) return '';
+    var seg=startOfWeek(todayStr()), fim=addDays(seg,6);
+    var total=S.log.reduce(function(a,l){ return a+(+l.xp||0); },0), semana=S.log.filter(function(l){ return l.t>=seg && l.t<=fim; });
+    var xpS=semana.reduce(function(a,l){ return a+(+l.xp||0); },0), meta=S.weekGoal||100, lv=Math.floor(total/200)+1, into=total%200;
+    var metas=(S.goals||[]).filter(function(g){ return !g.parentId; }), feitas=metas.filter(function(g){ return g.done; }).length;
+    var frac=Math.min(1, xpS/meta);
+    return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Metas</h2><button class="btn small ghost" data-pnl-go="metas" style="margin-left:auto;">Abrir</button></div><div class="panel-body"><div class="pnl-metas">' +
+      '<div class="pnl-ring">'+skyRing(frac, 'var(--accent)', 118, 11)+'<div class="ic"><b>'+xpS+'</b><small>de '+meta+' XP</small></div></div>' +
+      '<div class="pnl-nums">' +
+        '<div class="pnl-n"><b>'+lv+'</b><span>nível · '+into+'/200 XP pro próximo</span></div>' +
+        '<div class="pnl-n"><b>'+semana.length+'</b><span>mini-meta'+(semana.length===1?'':'s')+' feita'+(semana.length===1?'':'s')+' nesta semana</span></div>' +
+        '<div class="pnl-n"><b>'+(metas.length-feitas)+'</b><span>meta'+(metas.length-feitas===1?'':'s')+' em andamento'+(feitas?' · '+feitas+' concluída'+(feitas===1?'':'s'):'')+'</span></div>' +
+      '</div></div></div></div>';
+  }
   function painelOrdem(){
     var o=(state.layout && Array.isArray(state.layout.painelOrdem)) ? state.layout.painelOrdem.filter(function(k){ return PN_ORDEM_PADRAO.indexOf(k)>=0; }) : [];
     PN_ORDEM_PADRAO.forEach(function(k){ if(o.indexOf(k)<0) o.push(k); });
@@ -18608,6 +18660,8 @@ window.addEventListener('keydown', function(e){
     var PN_SECS = {
       resumo: weekSummaryHtml(),
       noites: sleepChartHtml(),
+      projetos: painelProjetosHtml(),
+      metas: painelMetasHtml(),
       planejado: planVsDoneHtml(todayW),
       conclusao: '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Conclusão diária (últimos 14 dias)</h2>' + (media==null?'':'<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto; margin-right:10px;">média '+media+'%</span>') + '<button class="btn ghost small" id="btn-export-csv">Exportar CSV</button></div>' +
         '<div class="panel-body"><div class="chart">' +
@@ -18623,6 +18677,8 @@ window.addEventListener('keydown', function(e){
     };
     app.innerHTML = painelOrdem().map(function(k){ return PN_SECS[k] ? '<div class="pn-sec" data-pnsec="'+k+'">'+PN_SECS[k]+'</div>' : ''; }).join('');
     wirePainelOrdem(app);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-pnl-go]'), function(b){ b.onclick=function(){ setView(b.getAttribute('data-pnl-go')); }; });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-pnl-task]'), function(b){ b.onclick=function(){ var id=b.getAttribute('data-pnl-task'); setView('planner'); setTimeout(function(){ pnOpenDetail(id); }, 60); }; });
     var pvdB=app.querySelector('[data-pvd-mais]');
     if(pvdB) pvdB.onclick=function(){
       var pn=pvdB.closest('.pvd-panel'), on=!pn.classList.contains('pvd-mais');
