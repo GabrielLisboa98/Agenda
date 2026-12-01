@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261130-2245';</script>
+<script>window.AGENDA_BUILD = '20261130-2310';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261130-2245"></script>
+<script src="cloud.js?v=20261130-2310"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -3158,6 +3158,9 @@ body.fw-open #sky-fab, body.fw-open #sky-panel, body.fw-open #quick-fabs, body.f
 .fx-h.open{display:block!important; padding-right:0!important;}
 /* v161: fechado mostra só o COMEÇO da frase (o Gabriel não quer a explicação na frente da informação, nem numa linha comprida) */
 .fx-h:not(.open){max-width:min(100%, 50ch);}
+/* v183: fechado = exatamente uma linha. Com padding em cima/embaixo o -webkit-line-clamp deixava a 2ª linha aparecer pela metade (print do Gabriel no Painel). */
+.fx-h:not(.open){padding-top:0!important; padding-bottom:0!important; margin-top:8px; margin-bottom:8px; max-height:1.45em;}
+.panel-body.fx-h:not(.open){margin:10px 14px;}
 .fx-h .fx-more{position:absolute; right:0; top:50%; transform:translateY(-50%); border:0; background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--ink); font:inherit; font-size:0.6667rem; font-weight:700; padding:2px 9px; border-radius:999px; cursor:pointer; line-height:1.5;}
 .fx-h.open .fx-more{position:static; transform:none; margin-left:6px; vertical-align:1px;}
 
@@ -3246,6 +3249,20 @@ html[data-mode="dark"] .ck-round.red, html[data-mode="dark"] .ck-round.orange, h
 @media (max-width:860px){ html body .sidebar .sb-foco{order:3; flex:1 1 100%; min-height:36px; margin-top:-4px;} }
 .sb-fv{display:flex; gap:6px; width:100%; margin-top:-6px;}
 .sb-fv-2{margin-top:-4px;}
+/* v183 */
+.pnl-vazio{display:flex; flex-direction:column; gap:4px; padding:14px 4px;}
+.pnl-vazio b{font-size:.8889rem; font-weight:600; color:var(--ink);}
+.pnl-vazio span{font-size:.7222rem; color:var(--ink-soft);}
+.panel-head .per-ctl{margin-left:10px; flex-wrap:wrap;}
+.per-ctl .per-in{display:inline-flex; align-items:center; gap:4px; padding:0 4px;}
+.per-ctl .per-in input{width:56px; font:inherit; font-size:.75rem; padding:3px 6px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);}
+.per-ctl .per-in button{font:inherit; font-size:.7222rem; font-weight:700; border:0; border-radius:8px; padding:4px 9px; background:var(--accent); color:var(--accent-ink,#fff); cursor:pointer;}
+.pnl-idx{display:none;}
+@media (max-width:860px){ .pnl-idx{display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none;} .pnl-idx::-webkit-scrollbar{display:none;}
+  .pnl-idx button{flex:none; font:inherit; font-size:.75rem; font-weight:600; padding:7px 12px; border-radius:999px; border:1px solid var(--border-soft); background:var(--surface-2); color:var(--ink); white-space:nowrap;} }
+.pn-sec{scroll-margin-top:90px; transition:box-shadow .4s;}
+.pn-sec.pnl-flash > .panel{box-shadow:0 0 0 2px var(--accent);}
+.panel-head{flex-wrap:wrap; row-gap:6px;}
 .pnl-2{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:18px;}
 @media (max-width:760px){ .pnl-2{grid-template-columns:1fr;} }
 .pnl-list{display:flex; flex-direction:column; gap:6px; margin-top:4px;}
@@ -12071,7 +12088,8 @@ window.addEventListener('keydown', function(e){
     if(unsubMetrics || !state.db) return;
     var todayW = startOfWeek(todayStr());
 
-    var rangeStart = addDays(todayStr(), -29);
+    var dias = perMaxDias(); state._metricsDias = dias;   // v183: carrega o maior período escolhido nos quadros
+    var rangeStart = addDays(todayStr(), -(dias-1));
     if(rangeStart > todayW) rangeStart = todayW;
     var rangeEnd = addDays(todayW, 6);
     unsubMetrics = state.db.collection('blocks').where('date','>=',rangeStart).where('date','<=',rangeEnd).onSnapshot(function(snap){
@@ -14898,10 +14916,10 @@ window.addEventListener('keydown', function(e){
 
       '<div class="sb-fv sb-fv-main">'+sbFocusHtml()+'</div>' +
       '<div class="sb-fv sb-fv-2">'+sbValHtml()+sbPainelHtml()+'</div>' +
-      (pm || cm || mm || ntNoSb ? '' : miniCalHtml()) +
+      (pm || cm || mm || ntNoSb || state.view==='metrics' ? '' : miniCalHtml()) +
       (ntNoSb ? '<div id="sb-notas-slot" class="sb-notas-slot"></div>' : '') +
       '<nav class="sidebar-nav" id="sidebar-nav"'+(ntNoSb?' hidden':'')+'>' +
-        (ntNoSb ? '' : pm ? pnSidebarNavHtml() : cm ? ckSidebarNavHtml() : mm ? mvSidebarNavHtml() : NAV_GROUPS.map(function(g){
+        (ntNoSb ? '' : pm ? pnSidebarNavHtml() : cm ? ckSidebarNavHtml() : mm ? mvSidebarNavHtml() : state.view==='metrics' ? painelIndiceHtml() : NAV_GROUPS.map(function(g){
           return '<div class="sb-group" role="presentation"><span>'+g[0]+'</span></div>' +
             g[1].map(function(v){ var d=defs.filter(function(x){ return x[0]===v; })[0]; var i=defs.indexOf(d);
               return '<button data-v="'+d[0]+'" class="'+(state.view===d[0]?'active':'')+'"><span class="idx" data-gi="line">'+tbSvg(d[0],20)+'</span>'+d[1]+'</button>'; }).join('');
@@ -14924,6 +14942,7 @@ window.addEventListener('keydown', function(e){
     if(ntNoSb){ var nsl=sb.querySelector('#sb-notas-slot'); if(nsl) nsl.appendChild(ntSide); }
     var sf=sb.querySelector('#sb-foco'); if(sf) sf.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('focus'); };
     var sv=sb.querySelector('#sb-val'); if(sv) sv.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('mv-valores'); };
+    Array.prototype.forEach.call(sb.querySelectorAll('[data-pnl-ir]'), function(b){ b.onclick=function(e){ e.stopPropagation(); painelIr(b.getAttribute('data-pnl-ir')); }; });
     var spn=sb.querySelector('#sb-painel'); if(spn) spn.onclick=function(){ if(window.uiSound) uiSound('pop'); setView('metrics'); };
 
     var ckb=sb.querySelector('#clock-btn'); if(ckb) ckb.onclick=function(){ if(state.view==='clock'){ state.floatMin=null; setView(state.floatUnder||state.lastAgendaView||'day'); } else setView('clock'); };
@@ -18292,6 +18311,33 @@ window.addEventListener('keydown', function(e){
   }
   var PN_DRAG=false, PN_DRAG_PEND=false;
   var PN_ORDEM_PADRAO=['resumo','noites','projetos','metas','planejado','conclusao','categorias','tempo','pontualidade','pulados','tags'];
+  /* v183: estado vazio claro (frase curta + dica pequena), sem cair no "mais" recolhido. */
+  function vazioHtml(titulo, dica){ return '<div class="pnl-vazio"><b>'+titulo+'</b>'+(dica?'<span>'+dica+'</span>':'')+'</div>'; }
+  /* v183: período escolhido por quadro (7 · 14 · 30 · 90 dias ou "Outro"), guardado no aparelho. */
+  var PER_OPTS=[7,14,30,90], PER_DEF={conclusao:14, pontualidade:30, pulados:30, tags:30};
+  function perDias(k){ var d=PER_DEF[k]||30; try{ var v=+localStorage.getItem('agenda-per-'+k); return v>0 ? Math.min(365, v) : d; }catch(_){ return (state._per||{})[k]||d; } }
+  function perSet(k, n){ n=Math.max(1, Math.min(365, Math.round(n)||0)); state._per=state._per||{}; state._per[k]=n; try{ localStorage.setItem('agenda-per-'+k, String(n)); }catch(_){} }
+  function perCtlHtml(k, cur, opts, unit){
+    opts=opts||PER_OPTS; unit=unit||'dias'; var editing=state._perEdit===k, custom=opts.indexOf(cur)<0;
+    return '<div class="seg-toggle per-ctl" data-per="'+k+'">' + opts.map(function(o){ return '<button type="button" data-per-n="'+o+'" class="'+(o===cur?'active':'')+'">'+o+(o===opts[0]?' '+unit:'')+'</button>'; }).join('') +
+      (editing ? '<span class="per-in"><input type="number" min="1" max="365" value="'+cur+'" aria-label="Quantos '+unit+'"><button type="button" data-per-ok="1">ok</button></span>'
+               : '<button type="button" data-per-outro="1" class="'+(custom?'active':'')+'" title="Escolher outro período">'+(custom?cur+' '+unit:'Outro')+'</button>') + '</div>';
+  }
+  function perDesde(n){ return addDays(todayStr(), -(n-1)); }
+  function perBlocks(k){ var d=perDesde(perDias(k)), t=todayStr(); return state.metricsBlocks.filter(function(b){ return b.date>=d && b.date<=t; }); }
+  function perMaxDias(){ return Math.max(30, perDias('conclusao'), perDias('pontualidade'), perDias('pulados'), perDias('tags')); }
+  function wirePer(app){
+    Array.prototype.forEach.call(app.querySelectorAll('.per-ctl'), function(c){
+      var k=c.getAttribute('data-per');
+      var apply=function(n){ if(k==='noites'){ n=Math.max(1,Math.min(365,Math.round(n)||0)); state._sleepRange=n; try{ localStorage.setItem('agenda-sleep-range', String(n)); }catch(_){} } else perSet(k, n);
+        state._perEdit=null; var need=perMaxDias(); if(need>(state._metricsDias||30)){ stopMetrics(); subscribeMetrics(); } render(); };
+      Array.prototype.forEach.call(c.querySelectorAll('[data-per-n]'), function(b){ b.onclick=function(){ apply(+b.getAttribute('data-per-n')); }; });
+      var o=c.querySelector('[data-per-outro]'); if(o) o.onclick=function(){ state._perEdit=k; render(); setTimeout(function(){ var i=document.querySelector('.per-ctl[data-per="'+k+'"] input'); if(i){ i.focus(); i.select(); } }, 30); };
+      var inp=c.querySelector('input'), ok=c.querySelector('[data-per-ok]');
+      if(inp){ inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); apply(+inp.value); } if(e.key==='Escape'){ state._perEdit=null; render(); } }; }
+      if(ok) ok.onclick=function(){ apply(+inp.value); };
+    });
+  }
   /* v182: quadros do Planner e do Metas no Painel (que agora é de todos os apps). */
   function painelProjetosHtml(){
     if(!PN.tasks.length) return '';
@@ -18320,6 +18366,14 @@ window.addEventListener('keydown', function(e){
         '<div class="pnl-n"><b>'+(metas.length-feitas)+'</b><span>meta'+(metas.length-feitas===1?'':'s')+' em andamento'+(feitas?' · '+feitas+' concluída'+(feitas===1?'':'s'):'')+'</span></div>' +
       '</div></div></div></div>';
   }
+  var PNL_NOMES={resumo:'Resumo da semana', noites:'Suas noites', projetos:'Projetos', metas:'Metas', planejado:'Planejado e feito', conclusao:'Conclusão diária', categorias:'Por categoria', tempo:'Para onde foi o tempo', pontualidade:'Pontualidade', pulados:'O que não aconteceu', tags:'Horas por tag'};
+  var PNL_ICON={resumo:'week', noites:'routine', projetos:'pl-board', metas:'mv-metas', planejado:'plan', conclusao:'metrics', categorias:'categories', tempo:'focus', pontualidade:'ck-alarmes', pulados:'day', tags:'pages'};
+  /* v183: no Painel, a lateral vira um índice dos quadros (na ordem que o Gabriel escolheu); tocar rola até o quadro. */
+  function painelIndiceHtml(){
+    return '<div class="sb-group" role="presentation"><span>Painel</span></div>' + painelOrdem().map(function(k){
+      return '<button data-pnl-ir="'+k+'"><span class="idx" data-gi="line">'+tbSvg(PNL_ICON[k]||'metrics',20)+'</span>'+PNL_NOMES[k]+'</button>'; }).join('');
+  }
+  function painelIr(k){ var el=document.querySelector('[data-pnsec="'+k+'"]'); if(!el) return; el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.add('pnl-flash'); setTimeout(function(){ el.classList.remove('pnl-flash'); }, 1200); }
   function painelOrdem(){
     var o=(state.layout && Array.isArray(state.layout.painelOrdem)) ? state.layout.painelOrdem.filter(function(k){ return PN_ORDEM_PADRAO.indexOf(k)>=0; }) : [];
     PN_ORDEM_PADRAO.forEach(function(k){ if(o.indexOf(k)<0) o.push(k); });
@@ -18385,7 +18439,7 @@ window.addEventListener('keydown', function(e){
 
     if(lastStats.scheduled===0){
       return '<div class="panel week-summary" style="margin-bottom:12px;"><div class="panel-head"><h2>Resumo da semana passada</h2></div>' +
-        '<div class="panel-body empty-hint">Sem blocos com horário planejado em '+periodLabel+' pra resumir.</div></div>';
+        '<div class="panel-body">'+vazioHtml('Sem dados da semana passada ('+periodLabel+').', 'Aparece quando a semana tiver blocos com horário planejado.')+'</div></div>';
     }
 
     var pct = lastStats.pct;
@@ -18422,7 +18476,7 @@ window.addEventListener('keydown', function(e){
     '</div>';
   }
 
-  function sleepRange(){ try{ return +(localStorage.getItem('agenda-sleep-range')||10)||10; }catch(e){ return state._sleepRange||10; } }
+  function sleepRange(){ var n; try{ n=+(localStorage.getItem('agenda-sleep-range')||10)||10; }catch(e){ n=state._sleepRange||10; } return Math.max(1, Math.min(365, n)); }
   function sleepNights(n){
     var out=[], today=todayStr();
     for(var i=n-1;i>=0;i--){
@@ -18435,9 +18489,8 @@ window.addEventListener('keydown', function(e){
   function clockOfNightMin(v){ return timeOfMinutes(720+v); }
   function sleepChartHtml(){
     var n=sleepRange(), nights=sleepNights(n), has=nights.filter(function(x){ return x.wake!=null || x.bed!=null; });
-    var head='<div class="panel sl-panel" id="sl-panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Suas noites</h2><div class="seg-toggle">' +
-      [7,10,30].map(function(k){ return '<button data-sleep-range="'+k+'" class="'+(k===n?'active':'')+'">'+k+' noites</button>'; }).join('')+'</div></div><div class="panel-body">';
-    if(!has.length) return head+'<div class="empty-hint">Ainda não tem noites registradas. Preencha "Como foi a noite?" no Dia (deitei, peguei no sono, acordei) e elas aparecem aqui.</div></div></div>';
+    var head='<div class="panel sl-panel" id="sl-panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Suas noites</h2>'+perCtlHtml('noites', n, [7,10,30,90], 'noites')+'</div><div class="panel-body">';
+    if(!has.length) return head+vazioHtml('Ainda não tem noites registradas'+(n<=30?' nesse período':'')+'.', 'Preencha "Como foi a noite?" no Dia e elas aparecem aqui.')+'</div></div>';
 
     function avg(key){ var v=nights.map(function(x){ return x[key]; }).filter(function(x){ return x!=null; }); return v.length? Math.round(v.reduce(function(a,b){return a+b;},0)/v.length) : null; }
     var aSlept=avg('slept'), aBed=avg('bed'), aWake=avg('wake'), aLat=avg('lat');
@@ -18569,7 +18622,8 @@ window.addEventListener('keydown', function(e){
 
   function renderMetricsPage(app){
     var todayW = startOfWeek(todayStr());
-    var days=[]; for(var i=13;i>=0;i--) days.push(addDays(todayStr(),-i));
+    var nConc=perDias('conclusao'), passoEixo=nConc>21 ? Math.ceil(nConc/14) : 1;
+    var days=[]; for(var i=nConc-1;i>=0;i--) days.push(addDays(todayStr(),-i));
     var dayStats = days.map(function(d){
       var list = state.metricsBlocks.filter(function(b){return b.date===d && !b.isLoose && b.plannedStart;});
       var done = list.filter(function(b){return b.status==='done';}).length;
@@ -18597,9 +18651,10 @@ window.addEventListener('keydown', function(e){
           (s.pct===melhor ? (jaMarcou=true, '') : '') + '</div>' +
       '</div>';
     }).join('');
-    var eixoDia = dayStats.map(function(s){
-      return '<div class="cx'+(s.date===todayStr()?' is-today':'')+'">'+dayNum(s.date)+
-        '<span class="cx-sub">'+(s.pct==null?'—':s.done+'/'+s.total)+'</span></div>';
+    var eixoDia = dayStats.map(function(s, ix){
+      var mostra = passoEixo===1 || s.date===todayStr() || (nConc-1-ix)%passoEixo===0;
+      return '<div class="cx'+(s.date===todayStr()?' is-today':'')+'">'+(mostra?dayNum(s.date):'')+
+        (passoEixo===1?'<span class="cx-sub">'+(s.pct==null?'—':s.done+'/'+s.total)+'</span>':'')+'</div>';
     }).join('');
 
     var weekDatesArr = weekDates(todayW);
@@ -18663,7 +18718,7 @@ window.addEventListener('keydown', function(e){
       projetos: painelProjetosHtml(),
       metas: painelMetasHtml(),
       planejado: planVsDoneHtml(todayW),
-      conclusao: '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Conclusão diária (últimos 14 dias)</h2>' + (media==null?'':'<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto; margin-right:10px;">média '+media+'%</span>') + '<button class="btn ghost small" id="btn-export-csv">Exportar CSV</button></div>' +
+      conclusao: '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Conclusão diária</h2>' + perCtlHtml('conclusao', nConc) + (media==null?'':'<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto; margin-right:10px;">média '+media+'%</span>') + '<button class="btn ghost small" id="btn-export-csv">Exportar CSV</button></div>' +
         '<div class="panel-body"><div class="chart">' +
           '<div class="chart-sub">Cada coluna é um dia: a altura é a porcentagem dos blocos planejados daquele dia que foram concluídos. Embaixo de cada dia, quantos de quantos. A linha laranja é a média dos 14 dias. Coluna hachurada = dia sem nada planejado (não é 0%).</div>' +
           '<div class="chart-plot">'+guiasDia+refHtml+'<div class="chart-cols">'+barsHtml+'</div></div>' +
@@ -18675,8 +18730,11 @@ window.addEventListener('keydown', function(e){
       pulados: skipRollupHtml(),
       tags: tagRollupHtml()
     };
-    app.innerHTML = painelOrdem().map(function(k){ return PN_SECS[k] ? '<div class="pn-sec" data-pnsec="'+k+'">'+PN_SECS[k]+'</div>' : ''; }).join('');
+    app.innerHTML = '<nav class="pnl-idx" aria-label="Ir para">'+painelOrdem().filter(function(k){ return PN_SECS[k]; }).map(function(k){ return '<button type="button" data-pnl-ir="'+k+'">'+PNL_NOMES[k]+'</button>'; }).join('')+'</nav>' +
+      painelOrdem().map(function(k){ return PN_SECS[k] ? '<div class="pn-sec" data-pnsec="'+k+'">'+PN_SECS[k]+'</div>' : ''; }).join('');
     wirePainelOrdem(app);
+    wirePer(app);
+    Array.prototype.forEach.call(app.querySelectorAll('.pnl-idx [data-pnl-ir]'), function(b){ b.onclick=function(){ painelIr(b.getAttribute('data-pnl-ir')); }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-pnl-go]'), function(b){ b.onclick=function(){ setView(b.getAttribute('data-pnl-go')); }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-pnl-task]'), function(b){ b.onclick=function(){ var id=b.getAttribute('data-pnl-task'); setView('planner'); setTimeout(function(){ pnOpenDetail(id); }, 60); }; });
     var pvdB=app.querySelector('[data-pvd-mais]');
@@ -18802,7 +18860,7 @@ window.addEventListener('keydown', function(e){
     var cats1 = state.categories.filter(function(c){ return c.id!==sleepId && (P1(c.id)>0 || R1(c.id)>0); });
     var r1;
     if(cats1.length<3){
-      r1 = '<div class="radar-card" data-radar-empty="1">'+r1h+'<div class="empty-hint">O radar precisa de pelo menos 3 categorias com tempo '+(scope==='day'?dayLbl+' (tem '+cats1.length+'). Veja a semana inteira no botão "Semana".':'nesta semana (tem '+cats1.length+'). Até lá, os anéis de "Esta semana por categoria" mostram o mesmo.')+'</div></div>';
+      r1 = '<div class="radar-card" data-radar-empty="1">'+r1h+''+vazioHtml(scope==='day'?'Ainda não tem dados suficientes '+dayLbl+'.':'Ainda não tem dados suficientes nesta semana.', 'O gráfico aparece quando houver tempo em 3 categorias ou mais ('+(cats1.length===1?'tem 1':'tem '+cats1.length)+').'+(scope==='day'?' Veja a semana no botão "Semana".':''))+'</div>';
     } else {
       var mx = Math.max.apply(null, cats1.map(function(c){ return Math.max(P1(c.id), R1(c.id)); })) || 60;
       var step = niceStepMin(mx), top = Math.ceil(mx/step)*step;
@@ -18839,7 +18897,7 @@ window.addEventListener('keydown', function(e){
     var cats2 = state.categories.filter(function(c){ return c.id!==sleepId && (c.weeklyFreqDays || catWeeklyGoalMin(c)); });
     var r2;
     if(cats2.length<3){
-      r2 = '<div class="radar-card"><div class="radar-h">Meta × executado <span class="rd-scope">semana</span></div><div class="empty-hint">O radar precisa de pelo menos 3 categorias com meta (tem '+cats2.length+'). Defina metas em Categorias.</div></div>';
+      r2 = '<div class="radar-card"><div class="radar-h">Meta × executado <span class="rd-scope">semana</span></div>'+vazioHtml('Ainda não dá pra comparar com as metas.', 'Aparece quando 3 categorias ou mais tiverem meta (tem '+cats2.length+'). Defina em Categorias.')+'</div>';
     } else {
       var vals=[], pace=[], ax2=[], det2=[];
       var daysLeft = dates.filter(function(d){ return d>=today; }).length;
@@ -18881,10 +18939,10 @@ window.addEventListener('keydown', function(e){
   }
 
   function punctualityHtml(){
-    var rows=[];
-    state.metricsBlocks.forEach(function(b){ var m=blockLateMin(b); if(m!=null) rows.push({b:b, m:m}); });
-    var head='<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Pontualidade (últimos 30 dias)</h2>';
-    if(!rows.length) return head+'</div><div class="panel-body empty-hint">Nenhum bloco com horário iniciado ainda. Quando você iniciar um bloco mais de '+LATE_TOL_MIN+' min depois do planejado, o app pergunta o motivo e o atraso aparece aqui.</div></div>';
+    var rows=[], nP=perDias('pontualidade');
+    perBlocks('pontualidade').forEach(function(b){ var m=blockLateMin(b); if(m!=null) rows.push({b:b, m:m}); });
+    var head='<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Pontualidade</h2>'+perCtlHtml('pontualidade', nP);
+    if(!rows.length) return head+'</div><div class="panel-body">'+vazioHtml('Nenhum bloco com horário iniciado nesse período.', 'Quando você começar um bloco atrasado, o motivo aparece aqui.')+'</div></div>';
     var late=rows.filter(function(r){ return r.m>=LATE_TOL_MIN; });
     var onTime=Math.round((rows.length-late.length)/rows.length*100);
     var total=late.reduce(function(a,r){ return a+r.m; },0);
@@ -18892,8 +18950,9 @@ window.addEventListener('keydown', function(e){
     var procr=(byReason.procrastinei||{min:0}).min;
     var keys=LATE_REASONS.map(function(r){ return r.id; }).concat(['none']).filter(function(k){ return byReason[k]; });
     var mx=Math.max.apply(null, keys.map(function(k){ return byReason[k].min; }).concat([1]));
-    var reasonHtml = keys.map(function(k){ var meta=k==='none'?{label:'Sem motivo',icon:'·'}:lateReasonMeta(k), v=byReason[k];
-      return '<div class="pt-bar'+(k==='procrastinei'?' bad':'')+'"><span>'+meta.icon+' '+meta.label+'</span><div class="pt-track"><i style="width:'+(v.min/mx*100)+'%"></i></div><em>'+fmtDuration(v.min)+' · '+v.n+'×</em></div>'; }).join('');
+    // v183: em colunas (o Gabriel quer gráfico sempre na vertical)
+    var reasonHtml = pnColsHtml(keys.map(function(k){ var meta=k==='none'?{label:'Sem motivo',icon:'·'}:lateReasonMeta(k), v=byReason[k];
+      return {label:meta.label, txt:fmtDuration(v.min)+' · '+v.n+'×', title:meta.label+': '+fmtDuration(v.min)+' em '+v.n+' vez'+(v.n===1?'':'es'), segs:[{v:v.min, color:k==='procrastinei'?'var(--critical)':'color-mix(in srgb, var(--ink) 35%, transparent)'}]}; }), {cls:'pn-cols-sm'});
 
     function worst(keyFn, labelFn){
       var g={}; late.forEach(function(r){ var k=keyFn(r.b); if(k==null) return; g[k]=g[k]||{min:0,n:0}; g[k].min+=r.m; g[k].n++; });
@@ -18903,7 +18962,7 @@ window.addEventListener('keydown', function(e){
     var per=worst(function(b){ var hh=minutesOf(b.plannedStart)/60; return hh<12?'manha':hh<14?'almoco':hh<18?'tarde':'noite'; },
       function(k){ return {manha:'De manhã',almoco:'Depois do almoço (12h–14h)',tarde:'À tarde',noite:'À noite'}[k]; });
     var cat=worst(function(b){ return b.categoryId||null; }, function(k){ var c=catById(k); return c?c.name:'Sem categoria'; });
-    return head+'<span class="mono" style="font-size:.7rem; color:var(--ink-soft);">tolerância '+LATE_TOL_MIN+' min</span></div><div class="panel-body">' +
+    return head+'<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto;">tolerância '+LATE_TOL_MIN+' min</span></div><div class="panel-body">' +
       '<div class="pt-tiles">' +
         '<div><b>'+onTime+'%</b><span>começaram no horário ('+(rows.length-late.length)+' de '+rows.length+')</span></div>' +
         '<div><b>'+fmtDuration(total)+'</b><span>de atraso no início ('+late.length+' bloco'+(late.length===1?'':'s')+')</span></div>' +
@@ -18913,22 +18972,23 @@ window.addEventListener('keydown', function(e){
         '<div><div class="pt-h">Onde mais atrasa</div>' +
           (per?'<div class="pt-where"><b>'+per.label+'</b><span>'+per.n+'× · média de '+fmtDuration(per.avg)+'</span></div>':'') +
           (cat?'<div class="pt-where"><b>'+escapeHtml(cat.label)+'</b><span>'+cat.n+'× · média de '+fmtDuration(cat.avg)+'</span></div>':'') +
-        '</div></div>' : '<div class="rd-line ok">Nenhum atraso acima de '+LATE_TOL_MIN+' min nesse período.</div>') +
+        '</div></div>' : vazioHtml('Nenhum atraso acima de '+LATE_TOL_MIN+' min nesse período. 👏', '')) +
       '<div class="radar-foot">Blocos com horário que foram iniciados ou concluídos (compromissos fora). Antes de hoje o app não guardava o atraso no início — para esses, é estimado pelo horário de início e fica como "sem motivo".</div>' +
     '</div></div>';
   }
   function skipRollupHtml(){
-    var per = skippedByReason(state.metricsBlocks);
+    var nS=perDias('pulados'), blS=perBlocks('pulados');
+    var per = skippedByReason(blS);
     var keys = Object.keys(per);
     if(!keys.length){
-      return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>O que não aconteceu (últimos 30 dias)</h2></div>' +
-        '<div class="panel-body empty-hint">Nenhum bloco marcado como não feito. Quando um bloco planejado não acontecer, abra ele e use "✗ Não fiz" em vez de apagar — é o registro do que não deu certo que explica o resto da semana.</div></div>';
+      return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>O que não aconteceu</h2>'+perCtlHtml('pulados', nS)+'</div>' +
+        '<div class="panel-body">'+vazioHtml('Nenhum bloco marcado como não feito nesse período.', 'Quando um bloco não acontecer, abra e use "✗ Não fiz" em vez de apagar.')+'</div></div>';
     }
     keys.sort(function(a,b){ return per[b].min-per[a].min; });
     var maxMin = Math.max.apply(null, keys.map(function(k){ return per[k].min; }));
     var perdido=0, escolhido=0;
     keys.forEach(function(k){ if(skipReasonMeta(k).bom) escolhido+=per[k].min; else perdido+=per[k].min; });
-    var procrIni=0; state.metricsBlocks.forEach(function(b){ var m=blockLateMin(b); if(m!=null && m>=LATE_TOL_MIN && b.lateReason==='procrastinei') procrIni+=m; });
+    var procrIni=0; blS.forEach(function(b){ var m=blockLateMin(b); if(m!=null && m>=LATE_TOL_MIN && b.lateReason==='procrastinei') procrIni+=m; });
 
     var passo = 120;
     while(maxMin/passo > 6) passo += 120;
@@ -18950,8 +19010,8 @@ window.addEventListener('keydown', function(e){
       return '<div class="cx"><span class="cx-ic">'+meta.icon+'</span>'+escapeHtml(meta.label)+
         '<span class="cx-sub">'+info.count+' bloco'+(info.count===1?'':'s')+'</span></div>';
     }).join('');
-    return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>O que não aconteceu (últimos 30 dias)</h2>' +
-      '<span class="mono" style="font-size:.7rem; color:var(--ink-soft);">'+fmtDuration(perdido)+' perdidas'+(escolhido?' · '+fmtDuration(escolhido)+' trocadas':'')+(procrIni?' · +'+fmtDuration(procrIni)+' procrastinadas no início':'')+'</span></div>' +
+    return '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>O que não aconteceu</h2>'+perCtlHtml('pulados', nS) +
+      '<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto;">'+fmtDuration(perdido)+' perdidas'+(escolhido?' · '+fmtDuration(escolhido)+' trocadas':'')+(procrIni?' · +'+fmtDuration(procrIni)+' procrastinadas no início':'')+'</span></div>' +
       '<div class="panel-body"><div class="chart" style="--chart-bw:38px;">' +
         '<div class="chart-sub">Cada coluna é o tempo que estava planejado e não aconteceu, somado por motivo. A altura é em horas — as linhas sobem de '+(passo/60)+' em '+(passo/60)+'h.</div>' +
         '<div class="chart-legend"><span><i style="background:var(--warning);"></i>tempo perdido</span><span><i style="background:var(--success);"></i>troca de rumo (decisão, não falha)</span></div>' +
@@ -18961,8 +19021,8 @@ window.addEventListener('keydown', function(e){
   }
 
   function tagRollupHtml(){
-    var perTag = {};
-    state.metricsBlocks.forEach(function(b){
+    var perTag = {}, nT=perDias('tags');
+    perBlocks('tags').forEach(function(b){
       if(b.status!=='done' || !b.actualStart || !b.actualEnd || !b.tags || !b.tags.length) return;
       var realMin = Math.round((b.actualEnd-b.actualStart)/60000);
       b.tags.forEach(function(t){
@@ -18973,8 +19033,8 @@ window.addEventListener('keydown', function(e){
     });
     var tags = Object.keys(perTag).sort(function(a,b){ return perTag[b].min-perTag[a].min; });
     if(tags.length===0){
-      return '<div class="panel"><div class="panel-head"><h2>Horas por tag (últimos 30 dias)</h2></div>' +
-        '<div class="panel-body empty-hint">Nenhum bloco concluído com tag nos últimos 30 dias. Adicione tags como "obra JB" ao criar um bloco ou tarefa solta pra ver aqui o total de horas por projeto/cliente.</div></div>';
+      return '<div class="panel"><div class="panel-head"><h2>Horas por tag</h2>'+perCtlHtml('tags', nT)+'</div>' +
+        '<div class="panel-body">'+vazioHtml('Nenhum bloco com tag nesse período.', 'Adicione tags como "obra JB" ao criar um bloco pra ver as horas por cliente aqui.')+'</div></div>';
     }
 
     var total = tags.reduce(function(s,t){ return s+perTag[t].min; }, 0);
@@ -19004,8 +19064,8 @@ window.addEventListener('keydown', function(e){
       return '<div class="cx">#'+escapeHtml(t)+'<span class="cx-sub">'+info.count+' bloco'+(info.count===1?'':'s')+'</span></div>';
     }).join('');
     var outras = rest.length ? '<div class="chart-sub" style="margin-top:8px;">+ '+rest.length+' outra'+(rest.length===1?'':'s')+': '+rest.map(function(t){ return '#'+escapeHtml(t)+' '+fmtDuration(perTag[t].min); }).join(' · ')+'</div>' : '';
-    return '<div class="panel"><div class="panel-head"><h2>Horas por tag (últimos 30 dias)</h2>' +
-      '<span class="mono" style="font-size:.7rem; color:var(--ink-soft);">'+fmtDuration(total)+' com tag</span></div>' +
+    return '<div class="panel"><div class="panel-head"><h2>Horas por tag</h2>'+perCtlHtml('tags', nT) +
+      '<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto;">'+fmtDuration(total)+' com tag</span></div>' +
       '<div class="panel-body"><div class="chart" style="--chart-bw:38px;">' +
         '<div class="chart-sub">Cada coluna é o tempo real registrado (blocos concluídos) com aquela tag. A cor é a da categoria que mais usou a tag. As linhas sobem de '+(passo/60)+' em '+(passo/60)+'h. Um bloco com duas tags conta nas duas.</div>' +
         '<div class="chart-plot">'+guias+'<div class="chart-cols">'+cols+'</div></div>' +
