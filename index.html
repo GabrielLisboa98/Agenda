@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261201-1535';</script>
+<script>window.AGENDA_BUILD = '20261201-1640';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261201-1535"></script>
+<script src="cloud.js?v=20261201-1640"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -3249,6 +3249,17 @@ html[data-mode="dark"] .ck-round.red, html[data-mode="dark"] .ck-round.orange, h
 @media (max-width:860px){ html body .sidebar .sb-foco{order:3; flex:1 1 100%; min-height:36px; margin-top:-4px;} }
 .sb-fv{display:flex; gap:6px; width:100%; margin-top:-6px;}
 .sb-fv-2{margin-top:-4px;}
+/* v185: depende de / ordem no Planejamento */
+.dep-row{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; width:100%;}
+.dep-l{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; max-width:100%; font-size:.6389rem; font-weight:600; line-height:1.25; padding:3px 8px; border-radius:9px; background:color-mix(in srgb, var(--warning) 16%, transparent); color:color-mix(in srgb, var(--warning) 70%, var(--ink)); overflow:hidden; cursor:pointer; word-break:break-word;}
+.dep-l img.gi{width:11px; height:11px; vertical-align:-1px;}
+.dep-l.ok{background:color-mix(in srgb, var(--success) 16%, transparent); color:color-mix(in srgb, var(--success) 70%, var(--ink));}
+.dep-l.warn{background:color-mix(in srgb, var(--critical) 16%, transparent); color:var(--critical);}
+.dep-l.antes{background:var(--surface-2); color:var(--ink-soft);}
+.pl-card.check{flex-wrap:wrap;}
+.pl-card.dep-preso .pl-title{opacity:.62;}
+.pl-card.dep-hl, .check-item.dep-hl{box-shadow:0 0 0 2px var(--accent); border-radius:10px;}
+.pl-ins{height:3px; border-radius:2px; background:var(--accent); margin:2px 0; pointer-events:none;}
 /* v183 */
 .pnl-vazio{display:flex; flex-direction:column; gap:4px; padding:14px 4px;}
 .pnl-vazio b{font-size:.8889rem; font-weight:600; color:var(--ink);}
@@ -11911,7 +11922,7 @@ window.addEventListener('keydown', function(e){
     mvTask: v.mvTask||null, mvCounted: !!v.mvCounted, pnLink: v.pnLink||null
   };}
 
-  function docToCheck(d){ var v=d.data()||{}; return {id:d.id, mvTask:v.mvTask||null, mvCounted:!!v.mvCounted, pnLink:v.pnLink||null, title:v.title||'', note:v.note||'', date:(v.date===undefined?null:v.date), timeLabel:v.timeLabel||null, done:!!v.done, createdAt:v.createdAt||0, order:(v.order!=null?v.order:null), tags: v.tags||[],
+  function docToCheck(d){ var v=d.data()||{}; return {id:d.id, mvTask:v.mvTask||null, mvCounted:!!v.mvCounted, pnLink:v.pnLink||null, title:v.title||'', note:v.note||'', date:(v.date===undefined?null:v.date), timeLabel:v.timeLabel||null, done:!!v.done, createdAt:v.createdAt||0, order:(v.order!=null?v.order:null), tags: v.tags||[], dep:v.dep||null,
 
     plannedBlockId:v.plannedBlockId||null, plannedDate:v.plannedDate||null, plannedStart:v.plannedStart||null, doneByBlock:!!v.doneByBlock,
 
@@ -17457,6 +17468,7 @@ window.addEventListener('keydown', function(e){
             '<div class="ci-main"><div class="title" data-act="edit">'+escapeHtml(it.title)+(it.note?' <span class="ci-note" title="'+escapeHtml(it.note)+'"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span>':'')+(it.timeLabel?' <span class="mono" style="color:var(--ink-faint);font-size:.72rem;">'+it.timeLabel+'</span>':'')+estPillHtml(it)+tagsInlineHtml(it.tags)+'</div>'+
               (carried ? '<div class="plan-row"><span class="carry-pill out">→ passada pra semana de '+dayNum(it.carriedTo)+'/'+pad2(Number(it.carriedTo.split('-')[1]))+'</span></div>' : '') +
               (!carried && it.carryCount>1 ? '<div class="plan-row"><span class="carry-pill in" title="Quantas semanas essa tarefa já atravessou">↻ '+it.carryCount+'ª semana</span></div>' : '') +
+              (carried ? '' : depHtml(it)) +
               (function(){ if(carried) return ''; var pi=checkPlanInfo(it); if(!pi) return '';
                 return '<div class="plan-row"><span class="plan-pill '+pi.cls+'" data-act="plan" title="Abrir o bloco na agenda">'+escapeHtml(pi.label)+'</span>' +
                   (pi.missed && !it.done ? '<button class="btn small plan-replan" data-act="replan">↻ Replanejar</button>' : '') + '</div>'; })()+'</div>' +
@@ -17834,15 +17846,40 @@ window.addEventListener('keydown', function(e){
     };
   }
 
+  /* ===== v185: "Depende de" =====
+     Pedido do Gabriel (01/12): "antes de marcar o psiquiatra eu preciso imprimir os documentos" — quer que fique
+     visível quando um afazer depende de outro. Campo `dep` = id do afazer que precisa vir antes (um só, pra ficar
+     simples). Enquanto o de antes não estiver feito, o dependente mostra 🔒 "depois de: …"; feito, vira ✓. O de antes
+     mostra "antes de: …". Se o dependente estiver num dia ANTES do que ele depende, aparece ⚠ (ordem trocada). */
+  function chkById(id){ if(!id) return null; var l=state.weekChecklist.concat(state.backlogChecklist); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+  function chkDependentes(id){ var seen={}; return state.weekChecklist.concat(state.backlogChecklist).filter(function(c){ if(seen[c.id]) return false; seen[c.id]=1; return c.dep===id && !c.done; }); }
+  function depHtml(it){
+    var s='', pre=it.dep ? chkById(it.dep) : null;
+    if(pre && !it.done){
+      var trocado = pre.date && it.date && it.date < pre.date && !pre.done;
+      s+='<span class="dep-l'+(pre.done?' ok':'')+(trocado?' warn':'')+'" data-dep-ir="'+pre.id+'" title="'+(pre.done?'Já feito — pode seguir':'Precisa vir antes')+(trocado?' — está marcado pra depois deste dia!':'')+'">'+(pre.done?'✓':(trocado?'⚠':'🔒'))+' depois de: '+escapeHtml(pre.title)+'</span>';
+    }
+    if(!it.done){ var deps=chkDependentes(it.id); if(deps.length) s+='<span class="dep-l antes" data-dep-ir="'+deps[0].id+'" title="'+escapeHtml(deps.map(function(d){ return d.title; }).join(', '))+'">→ antes de: '+escapeHtml(deps[0].title)+(deps.length>1?' +'+(deps.length-1):'')+'</span>'; }
+    return s ? '<div class="dep-row">'+s+'</div>' : '';
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('[data-dep-ir]'); if(!t) return;
+    e.stopPropagation(); e.preventDefault();
+    var id=t.getAttribute('data-dep-ir'), el=document.querySelector('.pl-card[data-pi="'+id+'"], .check-item[data-id="'+id+'"]');
+    if(!el){ var c=chkById(id); showToast(c ? ('“'+c.title+'”'+(c.date?' · '+weekdayLabel(c.date)+' '+dayNum(c.date):' · sem dia')) : 'Afazer não encontrado.', '🔗'); return; }
+    el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('dep-hl'); setTimeout(function(){ el.classList.remove('dep-hl'); }, 1500);
+  }, true);
   function planCardHtml(kind, it){
     var cat=catById(it.categoryId);
     if(kind==='check'){
       var canDrag = !it.done && !it.carriedTo;
       var atr=atrasado('check', it);
-      return '<div class="pl-card check'+(it.done?' done':'')+(atr?' atrasado':'')+'" data-pk="check" data-pi="'+it.id+'">' + (atr?atrasoSelo('check', it, true):'') +
+      var pre=it.dep?chkById(it.dep):null, preso=pre && !pre.done && !it.done;
+      return '<div class="pl-card check'+(it.done?' done':'')+(atr?' atrasado':'')+(preso?' dep-preso':'')+'" data-pk="check" data-pi="'+it.id+'"'+(it.dep?' data-dep="'+it.dep+'"':'')+'>' + (atr?atrasoSelo('check', it, true):'') +
         (canDrag ? '<span class="drag-grip" title="Arraste pra outro dia ou outro período">⋮⋮</span>' : '') +
         '<span class="pl-box'+(it.done?' on':'')+'" data-act="toggle" title="Marcar como feito">'+(it.done?'✓':'')+'</span>' +
         '<span class="pl-title" data-act="open" title="'+escapeHtml(it.title+(it.note?'\n\n'+it.note:''))+'">'+escapeHtml(it.title)+(it.note?' <span class="ci-note" title="'+escapeHtml(it.note)+'"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg></span>':'')+(it.timeLabel?' <span class="mono pl-t">'+it.timeLabel+'</span>':'')+'</span>' + estPillHtml(it) +
+      depHtml(it) +
       '</div>';
     }
     var appt=isAppt(it);
@@ -18164,13 +18201,25 @@ window.addEventListener('keydown', function(e){
   }
 
   function wirePlanDrag(grip, payload){
-    var dragging=false, moved=false, sx=0, sy=0, ghostEl=null, cellEl=null, px=0, py=0, raf=null;
-    function clearCell(){ if(cellEl){ cellEl.classList.remove('drop-target'); cellEl=null; } }
+    var dragging=false, moved=false, sx=0, sy=0, ghostEl=null, cellEl=null, px=0, py=0, raf=null, insEl=null, insBefore=null;
+    function clearCell(){ if(cellEl){ cellEl.classList.remove('drop-target'); cellEl=null; } if(insEl){ insEl.remove(); insEl=null; } insBefore=null; }
+    /* v185: dentro da célula, a posição de soltura vira a ordem (quem está em cima vem primeiro, como na lista do Dia).
+       Linha de inserção mostra onde vai entrar. */
+    function placeIns(cell, y){
+      var cards=Array.prototype.filter.call(cell.querySelectorAll('.pl-card.check:not(.done)'), function(c){ return c!==payload.card; });
+      var before=null; for(var i=0;i<cards.length;i++){ var r=cards[i].getBoundingClientRect(); if(y < r.top+r.height/2){ before=cards[i]; break; } }
+      insBefore=before;
+      if(!insEl){ insEl=document.createElement('div'); insEl.className='pl-ins'; }
+      if(before) before.parentNode.insertBefore(insEl, before);
+      else if(cards.length) cards[cards.length-1].parentNode.insertBefore(insEl, cards[cards.length-1].nextSibling);
+      else if(insEl.parentNode) insEl.remove();
+    }
     function updateAt(x, y){
       ghostEl.style.left=x+'px'; ghostEl.style.top=y+'px';
       var under=document.elementFromPoint(x, y);
       var cell = under ? under.closest('.pl-cell') : null;
       if(cell!==cellEl){ clearCell(); cellEl=cell; if(cell) cell.classList.add('drop-target'); }
+      if(cell) placeIns(cell, y);
       var lbl = cell
         ? (cell.getAttribute('data-pd')==='nd' ? '→ sem dia' : ('→ '+weekdayLabel(cell.getAttribute('data-pd'))+' '+dayNum(cell.getAttribute('data-pd'))+' · '+(cell.getAttribute('data-pp') ? periodDef(cell.getAttribute('data-pp')).label : 'sem período')))
         : 'solte numa célula';
@@ -18187,7 +18236,19 @@ window.addEventListener('keydown', function(e){
       var topEdge=Math.max(0, heroSlot ? heroSlot.getBoundingClientRect().bottom : 0), dy=0;
       if(py < topEdge+64) dy = -Math.min(24, 6+(topEdge+64-py)/3);
       else if(py > window.innerHeight-64) dy = Math.min(24, 6+(py-(window.innerHeight-64))/3);
-      if(dy){ var before=window.scrollY; window.scrollBy(0, dy); if(window.scrollY!==before) updateAt(px, py); }
+      var mexeu=false;
+      if(dy){ var before=window.scrollY; window.scrollBy(0, dy); if(window.scrollY!==before) mexeu=true; }
+      // no celular a grade dos 7 dias rola de lado: perto da borda esquerda/direita, ela rola também
+      var hs=document.querySelector('.plan-scroll');
+      if(hs && hs.scrollWidth>hs.clientWidth+2){
+        var r=hs.getBoundingClientRect(), dx=0;
+        if(py>=r.top && py<=r.bottom){
+          if(px < r.left+28 && hs.scrollLeft>0) dx = -Math.min(16, 4+(r.left+28-px)/2);
+          else if(px > r.right-28 && hs.scrollLeft < hs.scrollWidth-hs.clientWidth) dx = Math.min(16, 4+(px-(r.right-28))/2);
+        }
+        if(dx){ hs.scrollLeft += dx; mexeu=true; }
+      }
+      if(mexeu) updateAt(px, py);
       raf=requestAnimationFrame(autoScrollLoop);
     }
     function cleanup(){
@@ -18219,7 +18280,8 @@ window.addEventListener('keydown', function(e){
     });
     grip.addEventListener('pointerup', function(){
       if(!dragging) return;
-      var wasMoved=moved, cell=cellEl;
+      var wasMoved=moved, cell=cellEl, antesDe=insBefore ? insBefore.getAttribute('data-pi') : null;
+      var vizinhos = cell ? Array.prototype.filter.call(cell.querySelectorAll('.pl-card.check:not(.done)'), function(c){ return c!==payload.card; }).map(function(c){ return c.getAttribute('data-pi'); }) : [];
       document.body.classList.remove('list-dragging');
       cleanup();
       if(!wasMoved){ showToast('Segure e arraste até outro dia ou período.', '↕'); return; }
@@ -18230,7 +18292,19 @@ window.addEventListener('keydown', function(e){
       var alvoData = pd==='nd' ? null : pd;
       var mudouDia = (item.date||null)!==alvoData;
       var mudouPer = pd==='nd' ? false : ((item.period||null)!==pp);
-      if(!mudouDia && !mudouPer){ showToast('Já estava aí.', '🕑'); return; }
+      // nova ordem: entre o vizinho de cima e o de baixo do ponto de soltura
+      var ordOf=function(id){ var c=chkById(id); return c ? (c.order!=null?c.order:c.createdAt) : null; };
+      var ix = antesDe ? vizinhos.indexOf(antesDe) : vizinhos.length;
+      var oPrev = ix>0 ? ordOf(vizinhos[ix-1]) : null, oNext = ix<vizinhos.length ? ordOf(vizinhos[ix]) : null;
+      var novaOrdem = (oPrev!=null && oNext!=null) ? (oPrev+oNext)/2 : (oNext!=null ? oNext-1000 : (oPrev!=null ? oPrev+1000 : null));
+      var curOrd = item.order!=null ? item.order : item.createdAt;
+      var mudouOrdem = novaOrdem!=null && !((oPrev==null || curOrd>oPrev) && (oNext==null || curOrd<oNext));
+      if(!mudouDia && !mudouPer){
+        if(!mudouOrdem){ showToast('Já estava aí.', '🕑'); return; }
+        updateCheck(payload.id, {order:novaOrdem});
+        showToast(ix===0 ? 'Agora é o primeiro.' : 'Ordem atualizada.', '↕');
+        return;
+      }
 
       if(mudouDia && item.plannedBlockId){
         showToast('Esse afazer está ligado a um bloco da agenda — use ↻ Replanejar antes de mudar de dia.', '📅');
@@ -18239,6 +18313,7 @@ window.addEventListener('keydown', function(e){
       var patch={};
       if(mudouDia){ patch.date=alvoData; patch.week = startOfWeek(alvoData || state.selectedDate); }
       if(mudouPer) patch.period=pp;
+      if(novaOrdem!=null) patch.order=novaOrdem;
       updateCheck(payload.id, patch);
       showToast(alvoData ? (weekdayLabel(alvoData)+' '+dayNum(alvoData)+(pp?(' · '+periodDef(pp).label):'')+'.') : 'Voltou pra sem dia desta semana.', '📅');
     });
@@ -21772,6 +21847,14 @@ window.addEventListener('keydown', function(e){
           '<button type="button" data-p="">—</button>' +
           PERIODS.map(function(p){ return '<button type="button" data-p="'+p.k+'">'+p.icon+' '+p.label+'</button>'; }).join('') +
         '</div><div class="mono" id="c-period-hint" style="margin-top:4px; font-size:.66rem; color:var(--ink-faint);"></div></div>' +
+        (function(){
+          var self=isEdit?existing.id:null, cur=isEdit?(existing.dep||''):'', seen={};
+          var opts=state.weekChecklist.concat(state.backlogChecklist).filter(function(c){ if(seen[c.id]) return false; seen[c.id]=1; return c.id!==self && (!c.done || c.id===cur) && !c.carriedTo && c.dep!==self; })
+            .sort(function(a,b){ return (a.date||'9999').localeCompare(b.date||'9999') || ((a.order||a.createdAt)-(b.order||b.createdAt)); });
+          return '<div class="field"><label>Depende de (opcional)</label><select id="c-dep"><option value="">— nada, pode fazer quando quiser —</option>' +
+            opts.map(function(c){ return '<option value="'+c.id+'"'+(c.id===cur?' selected':'')+'>'+escapeHtml(c.title)+(c.date?' · '+weekdayLabel(c.date).slice(0,3)+' '+dayNum(c.date):' · sem dia')+(c.done?' ✓':'')+'</option>'; }).join('') +
+            '</select><div class="field-hint">O que precisa estar feito antes deste. Ex.: "Imprimir documentos" antes de "Marcar psiquiatra".</div></div>';
+        })() +
         '<div class="field"><label>Quanto tempo leva? (opcional)</label><div class="seg est-seg" id="c-est">'+[0].concat(EST_OPTS).map(function(n){ var cur=+(isEdit?existing.est:m.est)||0; return '<button type="button" data-e="'+n+'" class="est-l'+estNivel(n)+(n===cur?' active':'')+'">'+(n?estIcon(n)+estTxt(n):'—')+'</button>'; }).join('')+'</div></div>' +
         '<div class="field"><label>Tags (opcional, separadas por vírgula)</label><input id="c-tags" type="text" placeholder="ex: obra JB, urgente" value="'+(isEdit?escapeHtml((existing.tags||[]).join(', ')):'')+'"></div>' +
         '<div class="modal-actions">' +
@@ -21825,8 +21908,9 @@ window.addEventListener('keydown', function(e){
       var adiou = isEdit && !existing.done && weekVal > checkWeekOf(existing);
 
       var perVal = (curPeriod && curPeriod===periodOfTime(time)) ? null : (curPeriod||null);
-      if(isEdit) updateCheck(existing.id, Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null}, adiou ? {carryCount:(existing.carryCount||1)+1} : {}));
-      else addCheck(Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null}, m.mvTask ? {mvTask:m.mvTask} : {}, m.pnLink ? {pnLink:m.pnLink} : {}));
+      var depEl=document.getElementById('c-dep'), depVal=depEl ? (depEl.value||null) : (isEdit?existing.dep||null:null);
+      if(isEdit) updateCheck(existing.id, Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null, dep:depVal}, adiou ? {carryCount:(existing.carryCount||1)+1} : {}));
+      else addCheck(Object.assign({title:title, note:note, date:dateVal, timeLabel:time, tags:tags, week:weekVal, period:perVal, est:estVal||null, dep:depVal}, m.mvTask ? {mvTask:m.mvTask} : {}, m.pnLink ? {pnLink:m.pnLink} : {}));
       closeModal();
       if(adiou) setTimeout(function(){ showToast('Foi pra semana de '+longDateLabel(weekVal)+(dateVal?' ('+weekdayLabel(dateVal).toLowerCase()+', '+dayNum(dateVal)+')':'')+'.', '→'); }, 50);
       if(!isEdit && m.pnLink) setTimeout(function(){ showToast('Item do Planner nos afazeres'+(dateVal?': '+longDateLabel(dateVal):'')+'.', '📋'); }, 50);
