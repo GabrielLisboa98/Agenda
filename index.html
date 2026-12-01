@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261130-1605';</script>
+<script>window.AGENDA_BUILD = '20261130-2150';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261130-1605"></script>
+<script src="cloud.js?v=20261130-2150"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1554,6 +1554,17 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .pn-plan-name:focus{outline:none; border-color:var(--accent); background:var(--surface-3);}
 .pn-summary{margin-left:auto; font-family:var(--mono);font-variant-numeric:tabular-nums; font-size:0.6667rem; letter-spacing:0; color:var(--ink-soft); white-space:nowrap;}
 .pn-toolbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+/* v180: urgência / relevância / esforço */
+.pn-tris{display:flex; flex-wrap:wrap; gap:4px; margin:0 0 6px;}
+.pn-tri{display:inline-flex; align-items:center; gap:4px; font-size:.6667rem; font-weight:600; line-height:1; padding:3px 7px; border-radius:999px; background:var(--surface-2); color:var(--ink-soft); white-space:nowrap;}
+.pn-tri i{width:7px; height:7px; border-radius:50%; flex:none;}
+.pn-tri-r{color:#C99A2E; letter-spacing:-1px;}
+.pn-tri .est-ic{width:11px; height:11px;}
+.pn-energia{display:inline-flex; align-items:center; gap:2px; padding:2px; border-radius:10px; background:var(--surface-2);}
+.pn-energia .pn-lbl-inline{padding:0 4px 0 6px;}
+.pn-en{display:inline-flex; align-items:center; gap:3px; font:inherit; font-size:.7222rem; font-weight:600; padding:5px 8px; border:0; border-radius:8px; background:transparent; color:var(--ink-soft); cursor:pointer;}
+.pn-en.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14);}
+.pn-en .est-ic{width:12px; height:12px;}
 .pn-pill{display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--glass-border); background:var(--surface-3); color:var(--ink); font-size:0.7222rem; font-weight:700; white-space:nowrap; position:relative;}
 .pn-pill:hover{background:var(--surface-2);}
 .pn-pill.on{background:var(--accent); color:var(--accent-ink); border-color:transparent; box-shadow:0 8px 18px -10px var(--accent-deep);}
@@ -12748,7 +12759,7 @@ window.addEventListener('keydown', function(e){
   var PN = {
     plans:[], buckets:[], tasks:[], ready:{plans:false,buckets:false,tasks:false},
     planId:null, view:'board', group:'bucket', q:'',
-    filters:{due:[], start:[], prio:[], labels:[], status:[], bucket:[]}, fcat:'labels',
+    filters:{due:[], start:[], prio:[], labels:[], status:[], bucket:[], urg:[], rel:[], esf:[]}, fcat:'labels',
     pop:null,
     addingIn:null,
     openDone:{},
@@ -12777,6 +12788,31 @@ window.addEventListener('keydown', function(e){
     ['R1','Relevância 1','#C42B2B'],['R2','Relevância 2','#D9541E'],['R3','Relevância 3','#F08A1C'],['R4','Relevância 4','#2F6FD0'],
     ['D1','Dificuldade 1','#7A1A45'],['D2','Dificuldade 2','#14A3A8'],['D3','Dificuldade 3','#2E7D32'],['D4','Dificuldade 4','#5B4FB8']
   ].map(function(x){ return {id:x[0], name:x[1], color:x[2]}; });
+  /* v180: Urgência, Relevância e Esforço viram campos de escolher (como a Prioridade), com palavras em vez de números.
+     Pedido do Gabriel (30/11): os rótulos "Urgência 1…4 / Relevância 1…4 / Dificuldade 1…4" andavam em sentidos
+     diferentes (Urgência 1 = mais urgente, Dificuldade 1 = mais difícil) e confundiam. Ele usa os três para escolher
+     o que fazer primeiro: maior urgência + relevância e, no empate, o esforço que cabe na energia do dia (TDAH).
+     Os rótulos antigos continuam salvos na tarefa (nada se perde) e são lidos como valor inicial dos campos novos. */
+  var PN_URG = { u:{label:'Urgente', short:'Urgente', color:'#E0402F', w:3}, s:{label:'Esta semana', short:'Semana', color:'#F08A24', w:2},
+                 m:{label:'Este mês', short:'Mês', color:'#E3B53B', w:1}, n:{label:'Sem pressa', short:'Sem pressa', color:'#9AA6A1', w:0} };
+  var PN_URG_KEYS = ['u','s','m','n'];
+  var PN_REL = { a:{label:'Alta', stars:'★★★', w:3}, m:{label:'Média', stars:'★★', w:2}, b:{label:'Baixa', stars:'★', w:1} };
+  var PN_REL_KEYS = ['a','m','b'];
+  var PN_ESF = { l:{label:'Leve', bolts:'⚡', lvl:1, est:5}, m:{label:'Médio', bolts:'⚡⚡', lvl:2, est:15}, p:{label:'Pesado', bolts:'⚡⚡⚡', lvl:3, est:60} };
+  var PN_ESF_KEYS = ['l','m','p'];
+  var PN_LEGACY = { U:{'1':'u','2':'s','3':'m','4':'n'}, R:{'1':'a','2':'m','3':'b','4':'b'}, D:{'1':'p','2':'m','3':'l','4':'l'} };
+  function pnIsLegacyLbl(id){ return /^[URD][1-4]$/.test(id); }
+  function pnFromLegacy(labels, L){ for(var i=0;i<labels.length;i++){ var x=labels[i]; if(x && x.length===2 && x[0]===L && PN_LEGACY[L][x[1]]) return PN_LEGACY[L][x[1]]; } return ''; }
+  // Campo salvo vence; sem campo ainda (tarefa antiga) → valor vindo do rótulo antigo.
+  function pnTri(v, labels, f, L, dict){ return Object.prototype.hasOwnProperty.call(v, f) ? (dict[v[f]] ? v[f] : '') : pnFromLegacy(labels, L); }
+  function pnScore(t){ return (t.urg ? PN_URG[t.urg].w : 0) + (t.rel ? PN_REL[t.rel].w : 0); }
+  function pnTriHtml(t){
+    var s='';
+    if(t.urg) s+='<span class="pn-tri pn-tri-u" title="Urgência: '+PN_URG[t.urg].label+'"><i style="background:'+PN_URG[t.urg].color+'"></i>'+PN_URG[t.urg].short+'</span>';
+    if(t.rel) s+='<span class="pn-tri pn-tri-r" title="Relevância: '+PN_REL[t.rel].label+'">'+PN_REL[t.rel].stars+'</span>';
+    if(t.esf) s+='<span class="pn-tri pn-tri-e" title="Esforço: '+PN_ESF[t.esf].label+'">'+estIcon(PN_ESF[t.esf].est)+PN_ESF[t.esf].label+'</span>';
+    return s;
+  }
   var PN_PLAN_COLORS = ['#3D8B6A','#3468EF','#C1462F','#C08A2E','#8E5BC8','#D0577E'];
   var unsubPn = null;
 
@@ -12804,6 +12840,7 @@ window.addEventListener('keydown', function(e){
         PN.tasks = snap.docs.map(function(d){ var v=d.data()||{};
           return {id:d.id, planId:v.planId, bucketId:v.bucketId, title:v.title||'', labels:Array.isArray(v.labels)?v.labels:[],
             priority:PN_PRIO[v.priority]?v.priority:'media', status:PN_STATUS[v.status]?v.status:'nao',
+            urg:pnTri(v, Array.isArray(v.labels)?v.labels:[], 'urg', 'U', PN_URG), rel:pnTri(v, Array.isArray(v.labels)?v.labels:[], 'rel', 'R', PN_REL), esf:pnTri(v, Array.isArray(v.labels)?v.labels:[], 'esf', 'D', PN_ESF),
             start:v.start||'', due:v.due||'', repeat:PN_REPEAT[v.repeat]?v.repeat:'none', notes:v.notes||'',
             checklist:Array.isArray(v.checklist)?v.checklist:[], showChecklist:!!v.showChecklist,
             chat:Array.isArray(v.chat)?v.chat:[], order:typeof v.order==='number'?v.order:0,
@@ -12917,7 +12954,7 @@ window.addEventListener('keydown', function(e){
     return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||'')+'</svg>';
   }
 
-  function pnEmptyFilters(){ return {due:[], start:[], prio:[], labels:[], status:[], bucket:[]}; }
+  function pnEmptyFilters(){ return {due:[], start:[], prio:[], labels:[], status:[], bucket:[], urg:[], rel:[], esf:[]}; }
   function pnFilterCount(){ var f=PN.filters, n=0; Object.keys(f).forEach(function(k){ n+=f[k].length; }); return n; }
   function pnMatches(t){
     var q=PN.q.trim().toLowerCase();
@@ -12927,6 +12964,9 @@ window.addEventListener('keydown', function(e){
     if(f.start && f.start.length && f.start.indexOf(pnDateGroup(t.start))<0) return false;
     if(f.bucket && f.bucket.length && f.bucket.some(function(id){ var b=PN.buckets.filter(function(x){ return x.id===id; })[0]; return b && b.planId===t.planId; }) && f.bucket.indexOf(t.bucketId)<0) return false;
     if(f.prio.length && f.prio.indexOf(t.priority)<0) return false;
+    if(f.urg && f.urg.length && f.urg.indexOf(t.urg||'-')<0) return false;
+    if(f.rel && f.rel.length && f.rel.indexOf(t.rel||'-')<0) return false;
+    if(f.esf && f.esf.length && f.esf.indexOf(t.esf||'-')<0) return false;
     if(f.status.length && f.status.indexOf(t.status)<0) return false;
     if(f.labels.length && !f.labels.some(function(l){ return t.labels.indexOf(l)>=0; })) return false;
     return true;
@@ -12999,6 +13039,9 @@ window.addEventListener('keydown', function(e){
             ? '<span class="pn-lbl-inline">Agrupar por</span><select class="pn-select" id="pn-group">' +
                 [['bucket','Bucket'],['status','Status'],['priority','Prioridade'],['due','Prazo'],['label','Rótulo']].map(function(o){ return '<option value="'+o[0]+'"'+(PN.group===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('') +
               '</select>' +
+              '<select class="pn-select" id="pn-ordem" title="Em que ordem os cartões aparecem em cada coluna"><option value="manual"'+(PN.ordem!=='primeiro'?' selected':'')+'>Ordem: manual</option><option value="primeiro"'+(PN.ordem==='primeiro'?' selected':'')+'>Ordem: fazer primeiro</option></select>' +
+              (PN.ordem==='primeiro' ? '<span class="pn-energia" role="group" aria-label="Energia de hoje" title="No empate de urgência e relevância, sobe o esforço que combina com a sua energia de hoje"><span class="pn-lbl-inline">Hoje:</span>' +
+                [['','Qualquer']].concat(PN_ESF_KEYS.map(function(k){ return [k, PN_ESF[k].label]; })).map(function(o){ return '<button type="button" class="pn-en'+(PN.energia===o[0]?' on':'')+'" data-energia="'+o[0]+'">'+(o[0]?estIcon(PN_ESF[o[0]].est):'')+o[1]+'</button>'; }).join('') + '</span>' : '') +
               '<select class="pn-select" id="pn-style" title="Estilo do cartão"><option value="full"'+(PN.cardStyle==='full'?' selected':'')+'>Cartão completo</option><option value="compact"'+(PN.cardStyle==='compact'?' selected':'')+'>Cartão compacto</option></select>'
             : '') +
         '</div>' +
@@ -13047,8 +13090,12 @@ window.addEventListener('keydown', function(e){
 
   function pnFilterCats(plan){
     var mine = PN.view==='mine', cats=[];
-    if(!mine && plan.labels.length) cats.push(['labels','Rótulos','tag', plan.labels.map(function(l){ return [l.id,l.name,l]; })]);
+    var lblsF=plan.labels.filter(function(l){ return !pnIsLegacyLbl(l.id); });
+    if(!mine && lblsF.length) cats.push(['labels','Rótulos','tag', lblsF.map(function(l){ return [l.id,l.name,l]; })]);
     cats.push(['prio','Prioridade','flag', PN_PRIO_KEYS.map(function(k){ return [k,PN_PRIO[k].glyph+'  '+PN_PRIO[k].label]; })]);
+    cats.push(['urg','Urgência','clock', PN_URG_KEYS.map(function(k){ return [k,PN_URG[k].label]; }).concat([['-','Sem urgência marcada']])]);
+    cats.push(['rel','Relevância','flag', PN_REL_KEYS.map(function(k){ return [k,PN_REL[k].stars+'  '+PN_REL[k].label]; }).concat([['-','Sem relevância marcada']])]);
+    cats.push(['esf','Esforço','flag', PN_ESF_KEYS.map(function(k){ return [k,PN_ESF[k].bolts+'  '+PN_ESF[k].label]; }).concat([['-','Sem esforço marcado']])]);
     if(!mine) cats.push(['bucket','Bucket','board', pnBucketsOf(plan.id).slice().sort(function(a,b){ return a.order-b.order; }).map(function(b){ return [b.id,b.name]; })]);
     cats.push(['status','Status','checklist', PN_STATUS_KEYS.map(function(k){ return [k,PN_STATUS[k].label]; })]);
     cats.push(['start','Data de início','cal', PN_DUE_GROUPS]);
@@ -13073,8 +13120,8 @@ window.addEventListener('keydown', function(e){
   function pnCardHtml(t, plan){
     var ck=pnCheckTxt(t), due=pnDueInfo(t), pr=PN_PRIO[t.priority], done=t.status==='ok';
     var late = due && due.cls==='late';
-    var labels = t.labels.map(function(id){ return pnLabel(plan,id); }).filter(Boolean);
-    var compact = PN.cardStyle==='compact';
+    var labels = t.labels.filter(function(id){ return !pnIsLegacyLbl(id); }).map(function(id){ return pnLabel(plan,id); }).filter(Boolean);
+    var compact = PN.cardStyle==='compact', tri = pnTriHtml(t);
     var foot =
       (t.priority!=='media' ? '<span class="pn-prio" style="color:'+pr.color+'" title="Prioridade: '+pr.label+'">'+pr.glyph+'</span>' : '') +
       (t.status==='and' ? '<span class="pn-meta" title="Em andamento"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--warning)" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="var(--warning)"/></svg></span>' : '') +
@@ -13094,13 +13141,21 @@ window.addEventListener('keydown', function(e){
     return '<article class="pn-card'+(compact?' compact':'')+(done?' done':'')+(late?' is-late':'')+'" data-tid="'+t.id+'" tabindex="0">' +
       '<button class="pn-card-more" data-act="more" title="Mais opções" aria-label="Mais opções">'+pnIc('dots')+'</button>' +
       (labels.length ? '<div class="pn-labels">'+labels.map(function(l){ return pnLabelHtml(l,{sm:compact}); }).join('')+'</div>' : '') +
+      (tri ? '<div class="pn-tris">'+tri+'</div>' : '') +
       '<div class="pn-card-top"><button class="pn-ring'+(done?' on':'')+'" data-act="toggle" title="'+(done?'Reabrir tarefa':'Concluir tarefa')+'">'+pnIc('check')+'</button><div class="pn-card-title">'+escapeHtml(t.title||'Sem título')+'</div></div>' +
       body +
       (foot ? '<div class="pn-card-foot">'+foot+'</div>' : '') +
     '</article>';
   }
+  /* "Fazer primeiro": urgência + relevância (ideia da matriz de Eisenhower); no empate, o esforço mais perto da
+     energia que a pessoa disse ter hoje (Leve/Médio/Pesado). Sem energia escolhida, o empate segue a ordem manual. */
+  PN.ordem = pnStore('pn-ordem') || 'manual';
+  PN.energia = pnStore('pn-energia') || '';
+  function pnEnergyDist(t){ if(!PN.energia) return 0; var E=PN_ESF[PN.energia].lvl; return t.esf ? Math.abs(PN_ESF[t.esf].lvl-E) : 1.5; }
   function pnSortTasks(list){
-    return list.slice().sort(function(a,b){ return (a.order-b.order) || (a.createdAt<b.createdAt?1:-1); });
+    var manual=function(a,b){ return (a.order-b.order) || (a.createdAt<b.createdAt?1:-1); };
+    if(PN.ordem!=='primeiro') return list.slice().sort(manual);
+    return list.slice().sort(function(a,b){ return (pnScore(b)-pnScore(a)) || (pnEnergyDist(a)-pnEnergyDist(b)) || manual(a,b); });
   }
   function pnBoardHtml(plan){
     var tasks = pnTasksOf(plan.id).filter(pnMatches);
@@ -13235,7 +13290,7 @@ window.addEventListener('keydown', function(e){
   function pnCreatePlan(name){
     if(!state.db) return;
     var id=uid(), now=new Date().toISOString();
-    state.db.collection('planPlans').doc(id).set({name:name, color:PN_PLAN_COLORS[PN.plans.length % PN_PLAN_COLORS.length], order:PN.plans.length, labels:PN_DEFAULT_LABELS, createdAt:now});
+    state.db.collection('planPlans').doc(id).set({name:name, color:PN_PLAN_COLORS[PN.plans.length % PN_PLAN_COLORS.length], order:PN.plans.length, labels:[], createdAt:now});
     ['Aguardando','Iniciado','Em execução'].forEach(function(n,i){ state.db.collection('planBuckets').doc(uid()).set({planId:id, name:n, order:i}); });
     PN.planId=id; pnStore('pn-plan', id); PN.view='board';
   }
@@ -13397,6 +13452,8 @@ window.addEventListener('keydown', function(e){
     var fc=app.querySelector('#pn-filter-clear'); if(fc) fc.onclick=function(e){ e.stopPropagation(); PN.filters=pnEmptyFilters(); render(); };
     var fx=app.querySelector('#pn-filter-close'); if(fx) fx.onclick=function(e){ e.stopPropagation(); PN.pop=null; render(); };
     var gs=app.querySelector('#pn-group'); if(gs) gs.onchange=function(){ PN.group=gs.value; pnStore('pn-group', gs.value); PN.addingIn=null; render(); };
+    var os=app.querySelector('#pn-ordem'); if(os) os.onchange=function(){ PN.ordem=os.value; pnStore('pn-ordem', os.value); render(); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-energia]'), function(b){ b.onclick=function(){ PN.energia=b.getAttribute('data-energia'); pnStore('pn-energia', PN.energia); render(); }; });
     var ss=app.querySelector('#pn-style'); if(ss) ss.onchange=function(){ PN.cardStyle=ss.value; pnStore('pn-card-style', ss.value); render(); };
     var pn=app.querySelector('#pn-plan-name');
     if(pn){
@@ -13627,7 +13684,7 @@ window.addEventListener('keydown', function(e){
   function pnAutoGrow(el){ if(!el) return; el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
   function pnDetailHtml(t, plan){
     var b=pnBucketById(t.bucketId), done=t.status==='ok', ck=pnCheckTxt(t);
-    var labels=t.labels.map(function(id){ return pnLabel(plan,id); }).filter(Boolean);
+    var labels=t.labels.filter(function(id){ return !pnIsLegacyLbl(id); }).map(function(id){ return pnLabel(plan,id); }).filter(Boolean);
     var bs=pnBucketsOf(plan.id);
     var chat='', lastDay='';
     t.chat.forEach(function(m){
@@ -13654,6 +13711,9 @@ window.addEventListener('keydown', function(e){
           '<div class="pn-fields">' +
             '<label class="pn-field">Prioridade<select data-fs="priority">'+PN_PRIO_KEYS.map(function(k){ return '<option value="'+k+'"'+(t.priority===k?' selected':'')+'>'+PN_PRIO[k].glyph+'  '+PN_PRIO[k].label+'</option>'; }).join('')+'</select></label>' +
             '<label class="pn-field">Bucket<select data-fs="bucketId">'+bs.map(function(x){ return '<option value="'+x.id+'"'+(t.bucketId===x.id?' selected':'')+'>'+escapeHtml(x.name)+'</option>'; }).join('')+'</select></label>' +
+            '<label class="pn-field" title="Quando precisa estar pronto">Urgência<select data-fs="urg"><option value="">—</option>'+PN_URG_KEYS.map(function(k){ return '<option value="'+k+'"'+(t.urg===k?' selected':'')+'>'+({u:'🔴',s:'🟠',m:'🟡',n:'⚪'})[k]+'  '+PN_URG[k].label+'</option>'; }).join('')+'</select></label>' +
+            '<label class="pn-field" title="O quanto importa (pra você, pro cliente, pras suas metas)">Relevância<select data-fs="rel"><option value="">—</option>'+PN_REL_KEYS.map(function(k){ return '<option value="'+k+'"'+(t.rel===k?' selected':'')+'>'+PN_REL[k].stars+'  '+PN_REL[k].label+'</option>'; }).join('')+'</select></label>' +
+            '<label class="pn-field" title="Quanta energia a tarefa pede">Esforço<select data-fs="esf"><option value="">—</option>'+PN_ESF_KEYS.map(function(k){ return '<option value="'+k+'"'+(t.esf===k?' selected':'')+'>'+PN_ESF[k].bolts+'  '+PN_ESF[k].label+'</option>'; }).join('')+'</select></label>' +
             '<label class="pn-field">Data de início<input type="date" data-fs="start" value="'+t.start+'"></label>' +
             '<label class="pn-field">Data de conclusão<input type="date" data-fs="due" value="'+t.due+'"></label>' +
             '<label class="pn-field">Repetir<select data-fs="repeat"'+(t.due?'':' title="Defina a data de conclusão para a repetição ter de onde contar"')+'>'+Object.keys(PN_REPEAT).map(function(k){ return '<option value="'+k+'"'+(t.repeat===k?' selected':'')+'>'+PN_REPEAT[k]+'</option>'; }).join('')+'</select></label>' +
@@ -13680,11 +13740,11 @@ window.addEventListener('keydown', function(e){
   function pnLabelPopHtml(t, plan){
     if(PN.labelEdit){
       return '<div class="pn-pop" data-pop style="width:min(330px,86vw);top:34px;"><h4>Rótulos do plano</h4><div class="pn-lbl-list">' +
-        plan.labels.map(function(l){ return '<div class="pn-lbl-edit" data-le="'+escapeHtml(l.id)+'"><input type="color" value="'+l.color+'" data-lec><input type="text" value="'+escapeHtml(l.name)+'" data-len><button class="pn-iconbtn" data-led title="Excluir rótulo">'+pnIc('trash')+'</button></div>'; }).join('') +
+        plan.labels.filter(function(l){ return !pnIsLegacyLbl(l.id); }).map(function(l){ return '<div class="pn-lbl-edit" data-le="'+escapeHtml(l.id)+'"><input type="color" value="'+l.color+'" data-lec><input type="text" value="'+escapeHtml(l.name)+'" data-len><button class="pn-iconbtn" data-led title="Excluir rótulo">'+pnIc('trash')+'</button></div>'; }).join('') +
         '</div><div class="pn-pop-foot"><button class="btn small" id="pn-lbl-new">+ Novo rótulo</button><button class="btn small primary" id="pn-lbl-done">Pronto</button></div></div>';
     }
     return '<div class="pn-pop" data-pop style="width:min(300px,86vw);top:34px;"><h4>Rótulos</h4><div class="pn-lbl-list">' +
-      plan.labels.map(function(l){ var on=t.labels.indexOf(l.id)>=0; return '<button class="pn-lbl-opt" data-lt="'+escapeHtml(l.id)+'"><i style="background:'+l.color+'"></i>'+escapeHtml(l.name)+(on?'<span class="chk">✓</span>':'')+'</button>'; }).join('') +
+      plan.labels.filter(function(l){ return !pnIsLegacyLbl(l.id); }).map(function(l){ var on=t.labels.indexOf(l.id)>=0; return '<button class="pn-lbl-opt" data-lt="'+escapeHtml(l.id)+'"><i style="background:'+l.color+'"></i>'+escapeHtml(l.name)+(on?'<span class="chk">✓</span>':'')+'</button>'; }).join('') +
       '</div><div class="pn-pop-foot"><button class="btn small ghost" id="pn-lbl-edit">'+pnIc('edit')+' Editar rótulos</button><button class="btn small" id="pn-lbl-close">Fechar</button></div></div>';
   }
   function pnWireDetail(ov, t, plan){
@@ -13730,6 +13790,7 @@ window.addEventListener('keydown', function(e){
     Array.prototype.forEach.call(ov.querySelectorAll('[data-fs]'), function(el){ el.onchange=function(){
       var f=el.getAttribute('data-fs'), patch={}; patch[f]=el.value;
       if(f==='planId'){ var nb=pnBucketsOf(el.value)[0]; patch.bucketId=nb?nb.id:''; patch.labels=[]; }
+      if(f==='urg'||f==='rel'||f==='esf'){ var L={urg:'U',rel:'R',esf:'D'}[f]; patch.labels=fresh().labels.filter(function(x){ return !(pnIsLegacyLbl(x) && x[0]===L); }); }
       if(f==='repeat' && el.value!=='none'){ var dueIn=ov.querySelector('[data-fs=due]'); if(!(dueIn && dueIn.value) && !fresh().due) patch.due=todayStr(); }
       pnUpdTask(id, patch);
     }; });
