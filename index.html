@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261201-1640';</script>
+<script>window.AGENDA_BUILD = '20261202-1930';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261201-1640"></script>
+<script src="cloud.js?v=20261202-1930"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -375,6 +375,13 @@
   @keyframes body-pulse{ 0%,100%{opacity:0;} 50%{opacity:.7;} }
   .hero-bar{position:relative; height:4px; background:var(--border-soft); margin-top:2px;}
   .hero-bar-fill{position:absolute; left:0; top:0; bottom:0; background:var(--accent);}
+  /* v186: cartão "em curso" tingido pela categoria — mesma receita dos cartões de Valores do Metas */
+  .hero-current.cat-tint{background:linear-gradient(155deg, color-mix(in srgb, var(--vc) 30%, var(--glass-bg)) 0%, color-mix(in srgb, var(--vc) 12%, var(--glass-bg)) 100%)!important;
+    border-top-color:color-mix(in srgb, var(--vc) 38%, transparent)!important; border-right-color:color-mix(in srgb, var(--vc) 38%, transparent)!important; border-bottom-color:color-mix(in srgb, var(--vc) 38%, transparent)!important;
+    box-shadow:0 12px 30px -20px var(--vc), inset 0 1px 0 var(--panel-highlight);}
+  .hero-current.cat-tint .hero-title{color:color-mix(in srgb, var(--vc) 55%, var(--ink));}
+  .hero-current.cat-tint .hero-bar-fill{background:var(--vc);}
+  .hero-current.cat-tint .hero-bar{background:color-mix(in srgb, var(--vc) 18%, transparent);}
   .hero-bar-over{position:absolute; top:0; bottom:0; right:0; background:repeating-linear-gradient(135deg, var(--critical) 0 4px, transparent 4px 8px);}
   .notes-strip{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;}
   .notes-strip>.panel{flex:1; min-width:260px;}
@@ -1540,7 +1547,116 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .pn-hub-bar i{display:block; height:100%; background:var(--pc); border-radius:99px;}
 .pn-hub-foot{font-size:0.7222rem; color:var(--ink-soft); margin-top:-6px;}
 .pn-hub-buckets{display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; border-top:1px solid var(--border-soft);}
+.fq-div .panel-head{gap:8px; flex-wrap:wrap;}
+.fq-div .panel-head h2{flex:1; min-width:0;}
+.fq-fold{border:0; background:transparent; color:var(--ink-soft); font-size:1rem; width:26px; height:26px; border-radius:8px; cursor:pointer;}
+.fq-mini{font-size:.6667rem; color:var(--ink-soft);}
+.fq-div-b{display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+.fq-anel{flex:none; color:var(--ink);}
+.fq-lins{flex:1; min-width:240px; display:flex; flex-direction:column; gap:12px;}
+.fq-lin{display:flex; gap:10px; align-items:flex-start;}
+.fq-lin>i{flex:none; width:12px; height:12px; border-radius:4px; margin-top:4px;}
+.fq-lin-t{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; min-width:0; flex:1;}
+.fq-lin-t b{font-size:.9444rem;}
+.fq-lin-t .mono{font-size:.7778rem; color:var(--ink);}
+.fq-lin-t em{font-style:normal; color:var(--ink-faint);}
+.fq-st{font-size:.6667rem; font-weight:700; padding:2px 8px; border-radius:999px;}
+.fq-st.ok{background:color-mix(in srgb, var(--success) 18%, transparent); color:color-mix(in srgb, var(--success) 70%, var(--ink));}
+.fq-st.falta{background:color-mix(in srgb, #E39A2E 20%, transparent); color:color-mix(in srgb, #E39A2E 70%, var(--ink));}
+.fq-st.sobra{background:var(--surface-2); color:var(--ink-soft);}
+.fq-lin-p{flex-basis:100%; display:flex; flex-wrap:wrap; gap:5px; font-size:.7222rem; color:var(--ink-soft);}
+.fq-lin-p>span{padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--pc) 14%, transparent); color:color-mix(in srgb, var(--pc) 65%, var(--ink)); font-weight:600;}
+.fq-avisos{display:flex; flex-direction:column; gap:6px; margin-top:14px;}
+.fq-aviso{text-align:left; border:0; font:inherit; font-size:.7778rem; padding:9px 12px; border-radius:12px; background:color-mix(in srgb, #E39A2E 14%, var(--surface-3)); color:var(--ink); cursor:pointer;}
+.fq-aviso u{color:var(--accent); font-weight:700;}
+.fq-ed{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft);}
+.fq-ed label{display:flex; align-items:center; gap:6px; font-size:.7778rem; font-weight:600;}
+.fq-ed input{width:62px; font:inherit; padding:6px 8px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--ink);}
+.fq-ed .erro{color:var(--critical); font-weight:700;}
+@media (max-width:560px){ .fq-div-b{justify-content:center;} .fq-lins{min-width:0; flex-basis:100%;} }
+/* v186: Metas › Tempo (cartões no estilo dos Valores do Metas) */
+.tp-wrap{display:flex; flex-direction:column; gap:14px;}
+.tp-head{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:4px 2px 2px;}
+.tp-head>div:first-child{flex:1; min-width:240px;}
+.tp-head h1{margin:0; font:700 1.8889rem/1.12 var(--serif); letter-spacing:-.02em;}
+.tp-head p{margin:6px 0 0; color:var(--ink-soft); font-size:.8333rem; max-width:640px;}
+.tp-sum{display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:16px; background:var(--surface-2);}
+.tp-sum b{font:700 1.5556rem/1 var(--serif);} .tp-sum span{font-size:.6667rem; color:var(--ink-soft); line-height:1.25;}
+.tp-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px;}
+.tp-card{--vc:#888; display:flex; flex-direction:column; gap:10px; text-align:left; padding:16px; border-radius:18px; cursor:pointer; font:inherit; color:var(--ink);
+  background:linear-gradient(155deg, color-mix(in srgb, var(--vc) 30%, var(--surface-3)) 0%, color-mix(in srgb, var(--vc) 12%, var(--surface-3)) 100%);
+  border:1px solid color-mix(in srgb, var(--vc) 38%, transparent); box-shadow:0 10px 26px -18px var(--vc); transition:transform .16s cubic-bezier(.23,1,.32,1);}
+.tp-card:active{transform:scale(.98);}
+.tp-top{display:flex; align-items:center; gap:8px;}
+.tp-top b{font:700 1.1667rem/1.18 var(--serif); color:color-mix(in srgb, var(--vc) 55%, var(--ink));}
+.tp-ic{font-size:1.1rem;}
+.tp-mid{display:flex; align-items:center; gap:14px;}
+.tp-ring{flex:none; color:var(--ink);}
+.tp-txt{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.tp-txt b{font-size:.9444rem;} .tp-txt span{font-size:.7222rem; color:var(--ink-soft);} .tp-txt .ok{color:color-mix(in srgb, var(--success) 75%, var(--ink)); font-weight:700;}
+.tp-meta{font-size:.6667rem; font-weight:600; color:color-mix(in srgb, var(--vc) 55%, var(--ink-soft));}
+.tp-gs{display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding-top:8px; border-top:1px solid color-mix(in srgb, var(--vc) 25%, transparent);}
+.tp-gs em{font-style:normal; font-size:.6111rem; font-weight:700; color:var(--ink-faint); margin-right:2px;}
+.tp-gs span{font-size:.6667rem; font-weight:600; padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--vc) 18%, var(--surface-3));}
+.cat-row.tp-hl{animation:tpHl 1.6s ease-out;}
+@keyframes tpHl{0%,30%{box-shadow:0 0 0 3px var(--accent); border-radius:12px;} 100%{box-shadow:0 0 0 0 transparent;}}
 .pn-hub-buckets span{font-size:0.6667rem; color:var(--ink-soft); padding:2px 8px; border-radius:999px; background:var(--surface-3);}
+/* v186: fila de projetos — Foco (1) · Paralelo (2) · Depois (3). Foco ganha destaque, Depois fica compacto. */
+.pn-fq-top{display:flex; align-items:center; gap:8px; margin-left:auto;}
+.pn-fq-div{font:700 .7222rem/1 var(--mono); color:var(--ink-soft); padding:7px 10px; border-radius:999px; background:var(--surface-2); white-space:nowrap;}
+.pn-fq-lead{margin:-4px 2px 14px; font-size:.7778rem; color:var(--ink-soft); line-height:1.45;}
+.pn-fq-lead b{color:var(--ink);}
+.pn-fq-sec{margin:0 0 18px; padding:14px; border-radius:22px; border:1px solid transparent; transition:border-color .15s, background .15s;}
+.pn-fq-sec.fq-foco{background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent) 5%, transparent)); border-color:color-mix(in srgb, var(--accent) 30%, transparent);}
+.pn-fq-sec.fq-paralelo{background:color-mix(in srgb, var(--ink) 4%, transparent); border-color:var(--border-soft);}
+.pn-fq-sec.fq-depois{padding:10px 14px;}
+.pn-fq-sec.fq-over{border:2px dashed var(--accent); background:var(--accent-soft);}
+.pn-fq-h{display:flex; align-items:center; gap:12px; margin:0 2px 12px;}
+.pn-fq-h>div{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.pn-fq-h b{font-family:var(--serif); font-size:1.3333rem; font-weight:700; letter-spacing:-.01em;}
+.pn-fq-h span{font-size:.7222rem; color:var(--ink-soft);}
+.pn-fq-h em{margin-left:auto; font-style:normal; font:700 .7222rem/1 var(--mono); color:var(--ink-soft); padding:5px 9px; border-radius:999px; background:var(--surface-2);}
+.pn-fq-big{flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; font:800 1.1111rem/1 var(--sans); color:var(--accent-ink); background:var(--accent);}
+.fq-paralelo .pn-fq-big{background:color-mix(in srgb, var(--ink) 55%, transparent); color:var(--surface);}
+.fq-depois .pn-fq-big{width:30px; height:30px; font-size:.8889rem; background:var(--surface-2); color:var(--ink-soft);}
+.fq-depois .pn-fq-h b{font-size:1.1111rem;}
+.pn-fq-vazio{grid-column:1/-1; padding:16px; border-radius:16px; border:1.5px dashed var(--border); color:var(--ink-soft); font-size:.8333rem; text-align:center;}
+.pn-hub.compacto{grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px;}
+.pn-hub-card.fq-foco{box-shadow:0 14px 34px -22px var(--pc); border-color:color-mix(in srgb, var(--pc) 35%, var(--glass-border));}
+.pn-hub-card.fq-foco .pn-hub-top b{font-size:1.3333rem;}
+.pn-hub.compacto .pn-hub-card{gap:8px; padding:11px 12px 11px 16px; border-radius:16px;}
+.pn-hub.compacto .pn-hub-foot{margin-top:0;}
+.pn-hub-card.fq-dragging{opacity:.45;}
+.pn-hub-card[draggable=true]{cursor:pointer;}
+.pn-fq-n{flex:none; width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font:800 .7778rem/1 var(--sans); background:var(--pc); color:#fff;}
+.pn-hub-top em.pn-fq-cat{background:color-mix(in srgb, var(--cc) 18%, transparent); color:color-mix(in srgb, var(--cc) 70%, var(--ink)); border:1px solid color-mix(in srgb, var(--cc) 30%, transparent);}
+.pn-fq-tri{display:flex; flex-wrap:wrap; align-items:center; gap:4px; border:0; background:transparent; padding:0; text-align:left; cursor:pointer; color:inherit; font:inherit;}
+.pn-fq-tri .pn-tri.auto{opacity:.7; font-style:italic;}
+.pn-fq-pen{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px; color:var(--ink-faint);}
+.pn-fq-pen svg{width:13px; height:13px;}
+.pn-fq-tri:hover .pn-fq-pen{background:var(--surface-2); color:var(--ink);}
+.pn-fq-edit{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;}
+.pn-fq-edit label{display:flex; flex-direction:column; gap:3px; font-size:.6111rem; font-weight:700; color:var(--ink-soft);}
+.pn-fq-edit select{font:inherit; font-size:.7222rem; font-weight:500; padding:6px 4px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--ink); min-width:0;}
+.pn-fq-prox{display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, var(--pc) 10%, var(--surface-3));}
+.pn-fq-prox span{font-size:.6111rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);}
+.pn-fq-prox b{font-size:.8333rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.pn-fq-ctl{display:flex; align-items:center; gap:6px; padding-top:8px; border-top:1px solid var(--border-soft);}
+.pn-fq-seg{display:inline-flex; gap:2px; padding:2px; border-radius:10px; background:var(--surface-2); flex:1; min-width:0;}
+.pn-fq-seg button{flex:1; border:0; background:transparent; font:inherit; font-size:.6667rem; font-weight:600; padding:6px 4px; border-radius:8px; color:var(--ink-soft); cursor:pointer; white-space:nowrap;}
+.pn-fq-seg button.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14);}
+.pn-fq-ar{flex:none; width:30px; height:30px; border-radius:9px; border:0; background:var(--surface-2); color:var(--ink); font-weight:700; cursor:pointer;}
+.pn-fq-ar:disabled{opacity:.3; cursor:default;}
+.pn-sug{margin:0 0 16px; padding:14px 16px; border-radius:18px; background:var(--glass-bg-strong); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); display:flex; flex-direction:column; gap:8px;}
+.pn-sug-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;} .pn-sug-h b{font-size:.9444rem;}
+.pn-sug-l{display:flex; gap:10px; font-size:.8333rem; align-items:baseline;}
+.pn-sug-k{flex:none; width:96px; font-weight:700; color:var(--ink-soft);}
+.pn-sug-l b{font-weight:600;} .pn-sug-l b.muda{color:var(--accent);}
+.pn-sug-l em{color:var(--ink-faint);}
+.pn-sug-acts{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:4px;}
+.sb-fq{font-size:.5556rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; padding:2px 5px; border-radius:5px; background:var(--accent); color:var(--accent-ink); flex:none;}
+.sb-fq.fq-paralelo{background:var(--surface-2); color:var(--ink-soft);}
+@media (max-width:560px){ .pn-fq-sec{padding:10px; margin-left:-4px; margin-right:-4px;} .pn-fq-top .pn-fq-div{display:none;} .pn-sug-k{width:76px;} }
 .pn-hub-buckets b{color:var(--ink); margin-right:4px;}
 .pn-hub-card.add{align-items:center; justify-content:center; flex-direction:row; gap:8px; min-height:120px; border-style:dashed; background:transparent; color:var(--ink-soft); font-weight:700;}
 .pn-hub-card.add::before{display:none;} .pn-hub-card.add svg{width:16px; height:16px;}
@@ -3238,6 +3354,8 @@ html[data-mode="dark"] .ck-round.red, html[data-mode="dark"] .ck-round.orange, h
 .sb-foco:active{transform:scale(.98);}
 .sb-foco.on{background:var(--active-glass, var(--sidebar-ink)); color:var(--sidebar-ink); box-shadow:0 4px 12px -6px rgba(0,0,0,.4), inset 0 1px 0 var(--panel-highlight);}
 .sb-foco.live{justify-content:flex-start; border-color:color-mix(in srgb, var(--accent) 45%, transparent);}
+.sb-foco.live.cat-tint{background:linear-gradient(155deg, color-mix(in srgb, var(--vc) 30%, var(--glass-bg)), color-mix(in srgb, var(--vc) 12%, var(--glass-bg))); border-color:color-mix(in srgb, var(--vc) 45%, transparent);}
+.sb-foco.live.cat-tint .sbf-t{color:color-mix(in srgb, var(--vc) 55%, var(--ink));}
 .sb-foco .sbf-ic{display:inline-flex; color:var(--accent);}
 .sb-foco .sbf-t{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:0 1 auto;}
 .sb-foco.live .sbf-t{flex:1; text-align:left;}
@@ -10070,11 +10188,11 @@ window.addEventListener('keydown', function(e){
       {v:'week', t:'Semana', a:'week', p:'Os sete dias lado a lado, para ver se a semana está equilibrada e passar blocos de um dia para outro.'},
       {v:'month', t:'Mês', a:'month', p:'O mês inteiro com feriados, aniversários e lembretes. Toque num dia para abrir.'},
       {v:'metrics', t:'Painel', a:'bars', p:'Seus números: horas por categoria contra a meta, sequência dos hábitos e as noites de sono.'},
-      {v:'categories', t:'Categorias', a:'cats', p:'Trabalho, estudo, lazer… Cada uma com cor, ícone e meta de horas por dia ou de vezes por semana. É o que o Painel mede.'},
+      {v:'mv-tempo', t:'Metas de tempo', a:'cats', p:'Trabalho, estudo, lazer… Cada categoria tem cor, ícone e meta de horas por dia ou de vezes por semana. Agora moram no app Metas, aba Tempo.'},
       {v:'plan-horas', go:'Abrir Por categoria', t:'Horas reservadas', a:'paint', p:'Em Planejamento › Por categoria você pinta a semana: das 8 ao meio-dia trabalho, do meio-dia à 1h30 almoço… Vira o fundo do Dia, e o contador mostra se cabe na sua meta.'}
     ]},
     planner: {name:'Planner', slides:[
-      {v:'pl-plans', t:'Planos', a:'plans', p:'Cada projeto grande vira um plano (uma obra, um curso, uma mudança), com o progresso das tarefas dele.'},
+      {v:'pl-plans', t:'Planos', a:'plans', p:'Cada projeto grande vira um plano (uma obra, um curso, uma mudança). Em Meus planos eles ficam numa fila: 1 Foco, 2 Paralelo, 3 Depois — e o Planejamento mostra se a semana está dividida como você quer (ex.: 50/30/20).'},
       {v:'pl-board', t:'Quadro', a:'planner', p:'As tarefas do plano em colunas, como "a fazer", "fazendo" e "feito". Arraste o cartão quando a situação mudar.'},
       {v:'pl-grid', t:'Grade', a:'table', p:'As mesmas tarefas numa tabela: prazo, prioridade, checklist e horas. Toque no nome de uma coluna para ordenar por ela.'},
       {v:'pl-charts', t:'Gráficos', a:'bars', p:'Quanto de cada plano já foi feito, o que está atrasado e quantas horas cada um levou.'},
@@ -12408,8 +12526,10 @@ window.addEventListener('keydown', function(e){
      Valores e Painel lado a lado embaixo. */
   function sbPainelHtml(){ return '<button type="button" id="sb-painel" class="sb-foco sb-val'+(state.view==='metrics'?' on':'')+'" title="Painel: seus números da Agenda, do Planner e do Metas" aria-label="Abrir o Painel"><span class="sbf-ic">'+tbSvg('metrics',18)+'</span><span class="sbf-t">Painel</span></button>'; }
   function clockBtnHtml(){ return '<button class="search-btn'+(state.view==='clock'?' on':'')+'" id="clock-btn" title="Relógio: alarmes, cronômetro e timer" aria-label="Relógio">'+tbSvg('ck-alarmes',19)+'</button>'; }
-  function sbFocusHtml(){ return '<button type="button" id="sb-foco" class="sb-foco'+(state.view==='focus'?' on':'')+(currentTaskInfo()?' live':'')+'" aria-label="Abrir o modo foco">'+sbFocusInner()+'</button>'; }
-  function sbFocusTick(){ var e=document.getElementById('sb-foco'); if(!e) return; var h=sbFocusInner(); if(e.__h!==h){ e.__h=h; e.innerHTML=h; e.classList.toggle('live', !!currentTaskInfo()); } }
+  function sbFocusCor(){ var b=currentTaskInfo(); if(!b || b.status==='paused') return ''; var c=catById(b.categoryId); return c?c.color:''; }
+  function sbFocusHtml(){ var cor=sbFocusCor(); return '<button type="button" id="sb-foco" class="sb-foco'+(state.view==='focus'?' on':'')+(currentTaskInfo()?' live':'')+(cor?' cat-tint':'')+'"'+(cor?' style="--vc:'+cor+'"':'')+' aria-label="Abrir o modo foco">'+sbFocusInner()+'</button>'; }
+  function sbFocusTick(){ var e=document.getElementById('sb-foco'); if(!e) return; var h=sbFocusInner(); if(e.__h!==h){ e.__h=h; e.innerHTML=h; e.classList.toggle('live', !!currentTaskInfo()); }
+    var cor=sbFocusCor(); if(e.__cor!==cor){ e.__cor=cor; e.classList.toggle('cat-tint', !!cor); if(cor) e.style.setProperty('--vc', cor); else e.style.removeProperty('--vc'); } }
   setInterval(function(){ pipRender(); taskbarTitle(); sbFocusTick(); }, 1000);
   document.addEventListener('click', function(e){ var x=e.target.closest && e.target.closest('[data-pip-open]'); if(x){ e.preventDefault(); e.stopPropagation(); pipOpen(); } }, true);
 
@@ -12749,6 +12869,7 @@ window.addEventListener('keydown', function(e){
     if(isFloatView(v) && !isFloatView(state.view)) state.floatUnder=state.view;
     if(isFloatView(v)) state.floatMin=null;
 
+    if(v==='categories') v='mv-tempo';   // v186: Categorias virou Metas › Tempo
     if(MV_TAB_OF[v]){ MV.tab=MV_TAB_OF[v]; try{ localStorage.setItem('agenda-mv-tab', MV.tab); }catch(e){} v='metas'; }
     if(v==='planner') subscribePlanner();
     else { if(v!=='settings' && v!=='pages' && v!=='clock' && v!=='metas' && v!=='metrics') state.lastAgendaView=v; if(PN.detailId) pnCloseDetail(); }
@@ -12893,7 +13014,8 @@ window.addEventListener('keydown', function(e){
     var after = pnAfter;
     unsubPn = [
       db.collection('planPlans').onSnapshot(function(snap){
-        PN.plans = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, name:v.name||'Sem nome', color:v.color||PN_PLAN_COLORS[0], order:v.order||0, labels:Array.isArray(v.labels)?v.labels:PN_DEFAULT_LABELS.slice(), categoryId:v.categoryId||null, createdAt:v.createdAt||''}; })
+        PN.plans = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, name:v.name||'Sem nome', color:v.color||PN_PLAN_COLORS[0], order:v.order||0, labels:Array.isArray(v.labels)?v.labels:PN_DEFAULT_LABELS.slice(), categoryId:v.categoryId||null, createdAt:v.createdAt||'',
+          fila:PN_FILA[v.fila]?v.fila:'depois', filaOrd:typeof v.filaOrd==='number'?v.filaOrd:(v.order||0)+1000, urg:PN_URG[v.urg]?v.urg:'', rel:PN_REL[v.rel]?v.rel:'', esf:PN_ESF[v.esf]?v.esf:''}; })
           .sort(function(a,b){ return a.order-b.order || (a.createdAt<b.createdAt?-1:1); });
         PN.ready.plans = true; after();
       }, function(){ PN.ready.plans=true; after(); }),
@@ -13123,31 +13245,155 @@ window.addEventListener('keydown', function(e){
     '</div>';
   }
 
-  function pnPlansHubHtml(){
+  /* v186 — Fila de projetos (Foco · Paralelo · Depois). Pedido do Gabriel (01–02/12): ter uma SEQUÊNCIA entre os projetos,
+     do jeito que as empresas fazem — (1) a ordem sai de urgência + relevância e, no empate, o mais leve passa na frente
+     (é a lógica do WSJF: custo do atraso ÷ tamanho); (2) pouca coisa em andamento ao mesmo tempo (limite de WIP do Kanban,
+     que para TDAH evita o "tudo aberto e nada andando"); (3) o tempo da semana dividido em fatias fixas, 50/30/20
+     (Foco / Paralelo / Leves e o resto), a ideia do 70/20/10 do Google — é isso que garante a "horinha" do projeto
+     paralelo, inclusive quando o paralelo é um ESTUDO. A fila não depende da categoria: um plano de Estudo pode estar em
+     Foco ou Paralelo igual a um de Trabalho; a categoria só diz em que cor/meta de horas os blocos entram.
+     O app SUGERE a ordem (botão), mas quem decide é ele — nada muda sozinho. */
+  var PN_FILA = {
+    foco:     {label:'Foco',     n:1, max:2,  dica:'Onde vai a maior parte do tempo. No máximo 2.'},
+    paralelo: {label:'Paralelo', n:2, max:2,  dica:'Um pouco quase todo dia, para não ficar parado.'},
+    depois:   {label:'Depois',   n:3, max:99, dica:'Espera a vez — sem culpa. Sobe quando abrir espaço.'}
+  };
+  var PN_FILA_KEYS = ['foco','paralelo','depois'];
+  function pnDivisao(){ var d=(state.layout&&state.layout.divisao)||null; return (Array.isArray(d)&&d.length===3&&d.every(function(x){ return x>=0; }))?d:[50,30,20]; }
+  function pnFilaOf(p){ return PN_FILA[p.fila]?p.fila:'depois'; }
+  function pnFilaList(f){ return PN.plans.filter(function(p){ return pnFilaOf(p)===f; }).sort(function(a,b){ return (a.filaOrd-b.filaOrd) || (a.order-b.order); }); }
+  /* Urgência/Relevância/Esforço do projeto: o que ele marcou no plano; sem marcar, vem das tarefas abertas
+     (a mais urgente, a mais relevante, e o esforço mais comum) — marcado como "das tarefas". */
+  function pnPlanTri(p){
+    var ts=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }), r={urg:p.urg, rel:p.rel, esf:p.esf, auto:{}};
+    if(!r.urg){ ts.forEach(function(t){ if(t.urg && (!r.urg || PN_URG[t.urg].w>PN_URG[r.urg].w)) r.urg=t.urg; }); if(r.urg) r.auto.urg=1; }
+    if(!r.rel){ ts.forEach(function(t){ if(t.rel && (!r.rel || PN_REL[t.rel].w>PN_REL[r.rel].w)) r.rel=t.rel; }); if(r.rel) r.auto.rel=1; }
+    if(!r.esf){ var c={}; ts.forEach(function(t){ if(t.esf) c[t.esf]=(c[t.esf]||0)+1; }); var best=''; PN_ESF_KEYS.forEach(function(k){ if(c[k] && (!best || c[k]>c[best])) best=k; }); if(best){ r.esf=best; r.auto.esf=1; } }
+    return r;
+  }
+  function pnPlanScore(p){ var x=pnPlanTri(p); return (x.urg?PN_URG[x.urg].w:0)+(x.rel?PN_REL[x.rel].w:0); }
+  function pnPlanRank(){
+    return PN.plans.slice().sort(function(a,b){
+      var ea=pnPlanTri(a).esf, eb=pnPlanTri(b).esf;
+      return (pnPlanScore(b)-pnPlanScore(a)) || ((ea?PN_ESF[ea].lvl:2)-(eb?PN_ESF[eb].lvl:2)) || (PN_FILA[pnFilaOf(a)].n-PN_FILA[pnFilaOf(b)].n) || (a.filaOrd-b.filaOrd);
+    });
+  }
+  /* Sugestão: Foco = o 1º (e o 2º também, se for urgente/relevante de verdade: nota 5+); Paralelo = o seguinte; resto Depois. */
+  function pnFilaSugerida(){
+    var r=pnPlanRank(), s={foco:[], paralelo:[], depois:[]};
+    r.forEach(function(p, i){
+      if(i===0) s.foco.push(p.id);
+      else if(i===1 && pnPlanScore(p)>=5) s.foco.push(p.id);
+      else if(!s.paralelo.length) s.paralelo.push(p.id);
+      else s.depois.push(p.id);
+    });
+    return s;
+  }
+  function pnSalvarFila(f, ids){ ids.forEach(function(id, i){ var p=pnPlanById(id); if(p && (p.fila!==f || p.filaOrd!==i)) state.db.collection('planPlans').doc(id).update({fila:f, filaOrd:i}); }); }
+  /* Move um plano para a seção f na posição pos (fim se não vier). Respeita o limite da seção com um aviso calmo. */
+  function pnMoverFila(id, f, pos){
+    var p=pnPlanById(id); if(!p || !PN_FILA[f]) return false;
+    var lst=pnFilaList(f).filter(function(x){ return x.id!==id; });
+    if(pnFilaOf(p)!==f && lst.length>=PN_FILA[f].max){
+      showToast('O '+PN_FILA[f].label+' já tem '+PN_FILA[f].max+'. Tire um antes (mande para '+(f==='foco'?'Paralelo ou Depois':'Depois')+') — pouca coisa aberta faz tudo andar.', '✋');
+      return false;
+    }
+    var ids=lst.map(function(x){ return x.id; }); if(pos==null || pos>ids.length) pos=ids.length; ids.splice(pos, 0, id);
+    var de=pnFilaOf(p); pnSalvarFila(f, ids);
+    if(de!==f) pnSalvarFila(de, pnFilaList(de).filter(function(x){ return x.id!==id; }).map(function(x){ return x.id; }));
+    return true;
+  }
+  function pnPlanTriHtml(p){
+    var x=pnPlanTri(p), s='', a=function(k){ return x.auto[k]?' auto':''; }, t=function(k){ return x.auto[k]?' (vindo das tarefas)':''; };
+    if(x.urg) s+='<span class="pn-tri'+a('urg')+'" title="Urgência: '+PN_URG[x.urg].label+t('urg')+'"><i style="background:'+PN_URG[x.urg].color+'"></i>'+PN_URG[x.urg].short+'</span>';
+    if(x.rel) s+='<span class="pn-tri pn-tri-r'+a('rel')+'" title="Relevância: '+PN_REL[x.rel].label+t('rel')+'">'+PN_REL[x.rel].stars+'</span>';
+    if(x.esf) s+='<span class="pn-tri'+a('esf')+'" title="Esforço: '+PN_ESF[x.esf].label+t('esf')+'">'+estIcon(PN_ESF[x.esf].est)+PN_ESF[x.esf].label+'</span>';
+    return s || '<span class="pn-tri auto">sem urgência/relevância ainda</span>';
+  }
+  function pnPlanEditHtml(p){
+    var sel=function(f, keys, dict, nm, lb){ return '<label>'+nm+'<select data-pf="'+f+'" data-plan-id="'+p.id+'"><option value="">Pelas tarefas</option>'+keys.map(function(k){ return '<option value="'+k+'"'+(p[f]===k?' selected':'')+'>'+lb(k)+'</option>'; }).join('')+'</select></label>'; };
+    return '<div class="pn-fq-edit">' +
+      sel('urg', PN_URG_KEYS, PN_URG, 'Urgência', function(k){ return PN_URG[k].label; }) +
+      sel('rel', PN_REL_KEYS, PN_REL, 'Relevância', function(k){ return PN_REL[k].stars+' '+PN_REL[k].label; }) +
+      sel('esf', PN_ESF_KEYS, PN_ESF, 'Esforço', function(k){ return PN_ESF[k].bolts+' '+PN_ESF[k].label; }) + '</div>';
+  }
+  function pnHubCardHtml(p, f, idx){
     var today=todayStr();
-    var cards = PN.plans.map(function(p){
-      var ts=PN.tasks.filter(function(t){ return t.planId===p.id; });
-      var done=ts.filter(function(t){ return t.status==='ok'; }).length, open=ts.length-done;
-      var late=ts.filter(function(t){ return t.status!=='ok' && t.due && t.due<today; }).length;
-      var prog=ts.filter(function(t){ return t.status==='and'; }).length;
-      var wkMin=0; ts.forEach(function(t){ wkMin+=pnTaskHours(t.id).week; });
-      var pct = ts.length ? Math.round(done*100/ts.length) : 0;
-      var buckets = pnBucketsOf(p.id).slice().sort(function(a,b){ return a.order-b.order; }).map(function(b){
-        var n=ts.filter(function(t){ return t.bucketId===b.id && t.status!=='ok'; }).length; return '<span><b>'+n+'</b>'+escapeHtml(b.name)+'</span>'; }).join('');
-      var cat=catById(pnPlanCatId(p));
-      return '<button class="pn-hub-card" data-hub="'+p.id+'" style="--pc:'+p.color+'">' +
-        '<span class="pn-hub-top"><i></i><b>'+escapeHtml(p.name)+'</b>'+(cat?'<em>'+escapeHtml(cat.name)+'</em>':'')+'</span>' +
-        '<span class="pn-hub-nums"><span><b>'+open+'</b>em aberto</span><span><b>'+prog+'</b>em andamento</span>'+(late?'<span class="late"><b>'+late+'</b>atrasada'+(late>1?'s':'')+'</span>':'')+'<span><b>'+(wkMin?fmtDuration(wkMin):'0h')+'</b>na semana</span></span>' +
-        '<span class="pn-hub-bar"><i style="width:'+pct+'%"></i></span>' +
-        '<span class="pn-hub-foot lay-stat">'+done+' de '+ts.length+' concluídas · '+pct+'%</span>' +
-        (buckets?'<span class="pn-hub-buckets">'+buckets+'</span>':'') +
-      '</button>';
+    var ts=PN.tasks.filter(function(t){ return t.planId===p.id; });
+    var done=ts.filter(function(t){ return t.status==='ok'; }).length, open=ts.length-done;
+    var late=ts.filter(function(t){ return t.status!=='ok' && t.due && t.due<today; }).length;
+    var prog=ts.filter(function(t){ return t.status==='and'; }).length;
+    var wkMin=0; ts.forEach(function(t){ wkMin+=pnTaskHours(t.id).week; });
+    var pct = ts.length ? Math.round(done*100/ts.length) : 0;
+    var cat=catById(pnPlanCatId(p)), ed=PN.hubEdit===p.id;
+    var prox=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }).sort(function(a,b){ return (pnScore(b)-pnScore(a)) || (a.order-b.order); })[0];
+    var lst=pnFilaList(f);
+    return '<div class="pn-hub-card fq-'+f+'" data-hub="'+p.id+'" draggable="true" tabindex="0" role="button" aria-label="Abrir '+escapeHtml(p.name)+'" style="--pc:'+p.color+'">' +
+      '<span class="pn-hub-top">'+(f!=='depois'?'<span class="pn-fq-n" title="'+PN_FILA[f].label+' nº '+(idx+1)+'">'+(idx+1)+'</span>':'<i></i>')+'<b>'+escapeHtml(p.name)+'</b>'+(cat?'<em class="pn-fq-cat" style="--cc:'+cat.color+'" title="Categoria: os blocos deste plano contam em '+escapeHtml(cat.name)+'">'+escapeHtml(cat.name)+'</em>':'')+'</span>' +
+      '<button type="button" class="pn-fq-tri" data-fq-edit="'+p.id+'" title="Urgência · relevância · esforço do projeto — toque para mudar">'+pnPlanTriHtml(p)+'<span class="pn-fq-pen">'+pnIc('edit')+'</span></button>' +
+      (ed ? pnPlanEditHtml(p) : '') +
+      (f!=='depois' && prox ? '<span class="pn-fq-prox"><span>Próxima tarefa</span><b>'+escapeHtml(prox.title)+'</b></span>' : '') +
+      (f!=='depois' ? '<span class="pn-hub-nums"><span><b>'+open+'</b>em aberto</span><span><b>'+prog+'</b>em andamento</span>'+(late?'<span class="late"><b>'+late+'</b>atrasada'+(late>1?'s':'')+'</span>':'')+'<span><b>'+(wkMin?fmtDuration(wkMin):'0h')+'</b>na semana</span></span>' +
+        '<span class="pn-hub-bar"><i style="width:'+pct+'%"></i></span><span class="pn-hub-foot lay-stat">'+done+' de '+ts.length+' concluídas · '+pct+'%</span>'
+        : '<span class="pn-hub-foot lay-stat">'+open+' em aberto'+(late?' · <b class="late">'+late+' atrasada'+(late>1?'s':'')+'</b>':'')+' · '+pct+'% feito</span>') +
+      '<span class="pn-fq-ctl">' +
+        '<span class="pn-fq-seg" role="group" aria-label="Lugar na fila">'+PN_FILA_KEYS.map(function(k){ return '<button type="button" data-fq-mv="'+k+'" class="'+(k===f?'on':'')+'" title="'+PN_FILA[k].dica+'">'+PN_FILA[k].label+'</button>'; }).join('')+'</span>' +
+        '<button type="button" class="pn-fq-ar" data-fq-up '+(idx===0?'disabled':'')+' title="Subir na fila" aria-label="Subir">↑</button>' +
+        '<button type="button" class="pn-fq-ar" data-fq-dn '+(idx===lst.length-1?'disabled':'')+' title="Descer na fila" aria-label="Descer">↓</button>' +
+      '</span>' +
+    '</div>';
+  }
+  function pnSugestaoHtml(){
+    var s=pnFilaSugerida(), nm=function(id){ var p=pnPlanById(id); return p?escapeHtml(p.name):''; };
+    var mud=0; PN_FILA_KEYS.forEach(function(f){ s[f].forEach(function(id){ var p=pnPlanById(id); if(p && pnFilaOf(p)!==f) mud++; }); });
+    var linha=function(f){ return '<div class="pn-sug-l fq-'+f+'"><span class="pn-sug-k">'+PN_FILA[f].n+' · '+PN_FILA[f].label+'</span><span>'+(s[f].length?s[f].map(function(id, i){ var p=pnPlanById(id), muda=p&&pnFilaOf(p)!==f; return '<b'+(muda?' class="muda" title="Muda de lugar"':'')+'>'+nm(id)+(muda?' ←':'')+'</b>'; }).join(', '):'<em>nenhum</em>')+'</span></div>'; };
+    return '<div class="pn-sug" id="pn-sug"><div class="pn-sug-h"><b>Sugestão de ordem</b><span class="lay-tip">mais urgente + mais relevante primeiro; no empate, o mais leve.</span></div>' +
+      PN_FILA_KEYS.map(linha).join('') +
+      '<div class="pn-sug-acts">'+(mud?'<button class="btn primary small" id="pn-sug-ok">Usar esta ordem</button>':'<span class="lay-tip">Já está igual à sua fila. 👍</span>')+'<button class="btn small" id="pn-sug-x">'+(mud?'Deixar como está':'Fechar')+'</button></div></div>';
+  }
+  function pnPlansHubHtml(){
+    var dv=pnDivisao(), total=PN.tasks.filter(function(t){ return t.status!=='ok'; }).length;
+    var sec=PN_FILA_KEYS.map(function(f){
+      var lst=pnFilaList(f), pctTxt = f==='foco' ? dv[0]+'% do tempo' : f==='paralelo' ? dv[1]+'% do tempo' : 'fila de espera';
+      var vazio = f==='foco' ? 'Nada em Foco ainda. Toque em <b>Sugerir ordem</b> ou use o botão “Foco” num projeto.' : f==='paralelo' ? 'Nenhum projeto paralelo. Bom lugar para um estudo da carreira.' : 'Nada esperando.';
+      return '<section class="pn-fq-sec fq-'+f+'" data-fq-sec="'+f+'">' +
+        '<div class="pn-fq-h"><span class="pn-fq-big">'+PN_FILA[f].n+'</span><div><b>'+PN_FILA[f].label+'</b><span>'+pctTxt+(PN_FILA[f].max<99?' · até '+PN_FILA[f].max:'')+' · '+PN_FILA[f].dica+'</span></div><em>'+lst.length+'</em></div>' +
+        '<div class="pn-hub'+(f==='depois'?' compacto':'')+'">'+(lst.length ? lst.map(function(p, i){ return pnHubCardHtml(p, f, i); }).join('') : '<div class="pn-fq-vazio">'+vazio+'</div>') +
+          (f==='depois' ? '<button class="pn-hub-card add" id="pn-hub-new">'+pnIc('plus')+'Novo plano</button>' : '') + '</div>' +
+      '</section>';
     }).join('');
-    return '<div class="pn-wrap"><div class="pn-head"><div class="pn-crumbs"><span class="pn-plan-name" style="border:none;cursor:default;">Meus planos</span><span class="pn-summary">'+PN.plans.length+' plano'+(PN.plans.length!==1?'s':'')+' · '+PN.tasks.filter(function(t){ return t.status!=='ok'; }).length+' tarefas em aberto</span></div></div>' +
-      '<div class="pn-hub">'+cards+'<button class="pn-hub-card add" id="pn-hub-new">'+pnIc('plus')+'Novo plano</button></div></div>';
+    return '<div class="pn-wrap pn-fila"><div class="pn-head"><div class="pn-crumbs"><span class="pn-plan-name" style="border:none;cursor:default;">Meus planos</span><span class="pn-summary">'+PN.plans.length+' plano'+(PN.plans.length!==1?'s':'')+' · '+total+' tarefas em aberto</span></div>' +
+        '<div class="pn-fq-top"><span class="pn-fq-div" title="Como a semana se divide: Foco · Paralelo · Leves e o resto. Ajuste no Planejamento.">'+dv[0]+' · '+dv[1]+' · '+dv[2]+'</span><button class="btn small" id="pn-fq-sug" title="Ordenar por urgência + relevância (no empate, o mais leve)">✦ Sugerir ordem</button></div></div>' +
+      '<div class="pn-fq-lead lay-tip">A ordem de ataque: <b>1 · Foco</b> recebe a maior parte da semana, <b>2 · Paralelo</b> anda um pouco todo dia (pode ser um estudo), <b>3 · Depois</b> espera a vez. Arraste os cartões ou use os botões.</div>' +
+      (PN.sugOpen ? pnSugestaoHtml() : '') + sec + '</div>';
   }
   function pnWirePlansHub(app){
-    Array.prototype.forEach.call(app.querySelectorAll('[data-hub]'), function(b){ b.onclick=function(){ PN.planId=b.getAttribute('data-hub'); pnStore('pn-plan', PN.planId); PN.view='board'; PN.pop=null; render(); }; });
+    var abre=function(id){ PN.planId=id; pnStore('pn-plan', id); PN.view='board'; PN.pop=null; PN.hubEdit=null; render(); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-hub]'), function(c){
+      var id=c.getAttribute('data-hub');
+      c.onclick=function(e){ if(e.target.closest('button,select,label,.pn-fq-edit')) return; abre(id); };
+      c.onkeydown=function(e){ if((e.key==='Enter'||e.key===' ') && e.target===c){ e.preventDefault(); abre(id); } };
+      Array.prototype.forEach.call(c.querySelectorAll('[data-fq-mv]'), function(b){ b.onclick=function(){ var f=b.getAttribute('data-fq-mv'); var p=pnPlanById(id); if(p && pnFilaOf(p)===f) return; if(pnMoverFila(id, f)) showToast('"'+p.name+'" → '+PN_FILA[f].label, '↕'); }; });
+      var up=c.querySelector('[data-fq-up]'), dn=c.querySelector('[data-fq-dn]');
+      var mexe=function(d){ var p=pnPlanById(id), f=pnFilaOf(p), ids=pnFilaList(f).map(function(x){ return x.id; }), i=ids.indexOf(id), j=i+d; if(j<0||j>=ids.length) return; ids.splice(i,1); ids.splice(j,0,id); pnSalvarFila(f, ids); };
+      if(up) up.onclick=function(){ mexe(-1); }; if(dn) dn.onclick=function(){ mexe(1); };
+      var ed=c.querySelector('[data-fq-edit]'); if(ed) ed.onclick=function(){ PN.hubEdit = PN.hubEdit===id ? null : id; render(); };
+      Array.prototype.forEach.call(c.querySelectorAll('select[data-pf]'), function(s){ s.onchange=function(){ var o={}; o[s.getAttribute('data-pf')]=s.value; state.db.collection('planPlans').doc(id).update(o); }; });
+      /* Arrastar (PC): solta numa seção, na posição do cartão mais perto. No celular ficam os botões. */
+      c.addEventListener('dragstart', function(e){ if(e.target.closest('select')){ e.preventDefault(); return; } PN.fqDrag=id; c.classList.add('fq-dragging'); try{ e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed='move'; }catch(_){ } });
+      c.addEventListener('dragend', function(){ PN.fqDrag=null; c.classList.remove('fq-dragging'); Array.prototype.forEach.call(app.querySelectorAll('.fq-over'), function(x){ x.classList.remove('fq-over'); }); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-fq-sec]'), function(s){
+      var f=s.getAttribute('data-fq-sec');
+      var posDe=function(y){ var cs=Array.prototype.filter.call(s.querySelectorAll('[data-hub]'), function(x){ return x.getAttribute('data-hub')!==PN.fqDrag; }), k=0;
+        cs.forEach(function(x, i){ var r=x.getBoundingClientRect(); if(y>r.top+r.height/2) k=i+1; }); return k; };
+      s.addEventListener('dragover', function(e){ if(!PN.fqDrag) return; e.preventDefault(); s.classList.add('fq-over'); });
+      s.addEventListener('dragleave', function(e){ if(!s.contains(e.relatedTarget)) s.classList.remove('fq-over'); });
+      s.addEventListener('drop', function(e){ if(!PN.fqDrag) return; e.preventDefault(); s.classList.remove('fq-over'); var id=PN.fqDrag; PN.fqDrag=null; pnMoverFila(id, f, posDe(e.clientY)); });
+    });
+    var sg=app.querySelector('#pn-fq-sug'); if(sg) sg.onclick=function(){ PN.sugOpen=!PN.sugOpen; render(); };
+    var sok=app.querySelector('#pn-sug-ok'); if(sok) sok.onclick=function(){ var s=pnFilaSugerida(); PN_FILA_KEYS.forEach(function(f){ pnSalvarFila(f, s[f]); }); PN.sugOpen=false; showToast('Fila organizada: '+s.foco.map(function(id){ return pnPlanById(id).name; }).join(' e ')+' em Foco.', '✦'); render(); };
+    var sx=app.querySelector('#pn-sug-x'); if(sx) sx.onclick=function(){ PN.sugOpen=false; render(); };
     var nw=app.querySelector('#pn-hub-new'); if(nw) nw.onclick=function(){ pnCreatePlan('Novo plano'); };
   }
   function pnPlanMenuHtml(plan){
@@ -13962,8 +14208,8 @@ window.addEventListener('keydown', function(e){
   function pnSidebarPlansHtml(){
     if(!pnReady()) return '';
     return '<div class="sb-plans"><div class="sb-head" style="margin-bottom:4px;">Meus planos</div>' +
-      PN.plans.map(function(p){ var n=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }).length;
-        return '<button class="sb-plan'+(p.id===PN.planId && PN.view!=='mine' && PN.view!=='plans'?' on':'')+'" data-plan="'+p.id+'"><i style="background:'+p.color+'"></i><span class="n">'+escapeHtml(p.name)+'</span><em>'+n+'</em></button>'; }).join('') +
+      PN_FILA_KEYS.map(function(f){ return pnFilaList(f); }).reduce(function(a,b){ return a.concat(b); }, []).map(function(p){ var n=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }).length, f=pnFilaOf(p);
+        return '<button class="sb-plan'+(p.id===PN.planId && PN.view!=='mine' && PN.view!=='plans'?' on':'')+'" data-plan="'+p.id+'"><i style="background:'+p.color+'"></i><span class="n">'+escapeHtml(p.name)+'</span>'+(f!=='depois'?'<span class="sb-fq fq-'+f+'" title="'+PN_FILA[f].label+'">'+PN_FILA[f].label+'</span>':'')+'<em>'+n+'</em></button>'; }).join('') +
       '<button class="sb-plan add" id="sb-plan-new">+ Novo plano</button></div>';
   }
   function pnSidebarStatsHtml(){
@@ -14710,6 +14956,7 @@ window.addEventListener('keydown', function(e){
     if(state.view!=='pages' && window.__notas) window.__notas.hide();
 
     if(state.view!=='metas' && window.__metas) window.__metas.hide();
+    if(state.view==='metas' && MV.tab==='tempo'){ if(window.__metas){ if(state.db) window.__metas.init(state.db, MV_API); window.__metas.hide(); } app.removeAttribute('data-sec'); app.setAttribute('data-cfg','tempo'); renderTempo(app); if(PN.detailId) renderPlannerDetail(); renderModal(); scheduleTick(); return; }
     if(state.view==='metas'){ app.innerHTML=''; app.removeAttribute('data-cfg'); app.removeAttribute('data-sec'); if(window.__metas){ if(state.db) window.__metas.init(state.db, MV_API); window.__metas.show(MV.tab); } if(PN.detailId) renderPlannerDetail(); renderModal(); scheduleTick(); return; }
     if(state.view==='pages'){ app.innerHTML=''; app.removeAttribute('data-cfg'); app.removeAttribute('data-sec'); if(window.__notas) window.__notas.show(); if(PN.detailId) renderPlannerDetail(); renderModal(); scheduleTick(); return; }
     if(!state.dbReady){ app.innerHTML='<div class="panel"><div class="panel-body empty-hint">Conectando ao armazenamento…</div></div>'; return; }
@@ -14897,9 +15144,8 @@ window.addEventListener('keydown', function(e){
   var NAV_GROUPS = [
 
     ['Execução', ['plan']],
-    ['Calendário', ['day','week','month']],
-    ['Gerenciamento', ['categories']]
-  ];
+    ['Calendário', ['day','week','month']]
+  ];  // v186: Categorias (metas de tempo) foi para o app Metas, aba Tempo
   function renderSidebar(){
     var sb=document.getElementById('sidebar'); if(!sb) return;
     var defs=[['focus','Foco'],['plan','Planejamento'],['day','Dia'],['week','Semana'],['month','Mês'],['metrics','Painel'],['diagram','Diagramas'],['categories','Categorias'],['pages','Notas']];
@@ -15035,7 +15281,7 @@ window.addEventListener('keydown', function(e){
   }
 
   var TAB_MAIN=['plan','day','week','month'];
-  var TAB_MORE=['categories'];  // v182: o Painel virou botão geral (lateral)
+  var TAB_MORE=[];  // v182: o Painel virou botão geral; v186: Categorias foi para o Metas › Tempo
 
   var PL_TABS_BAR=[['pl-plans','Planos','plans'],['pl-board','Quadro','board'],['pl-grid','Grade','grid'],['pl-charts','Gráficos','charts'],['pl-mine','Minhas','mine']];
   var VIEW_NAMES={focus:'Foco',plan:'Planejamento',day:'Dia',week:'Semana',month:'Mês',metrics:'Painel',categories:'Categorias',routine:'Rotina',pages:'Notas',diagram:'Diagramas',planner:'Planner',settings:'Ajustes'};
@@ -15082,7 +15328,7 @@ window.addEventListener('keydown', function(e){
     }
     if(v==='metas'){
 
-      var MB=[['mapa','Mapa'],['bussola','Bússola'],['metas','Metas'],['missoes','Mini-metas'],['recompensas','Prêmios']];
+      var MB=[['mapa','Mapa'],['bussola','Bússola'],['metas','Metas'],['missoes','Mini-metas'],['tempo','Tempo'],['recompensas','Prêmios']];
       bar.innerHTML = MB.map(function(d){ var on=MV.tab===d[0];
         return '<button data-mv="'+d[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+tbSvg('mv-'+d[0])+'<span>'+d[1]+'</span></button>'; }).join('');
       [].forEach.call(bar.querySelectorAll('[data-mv]'), function(b){ b.onclick=function(){ setView('mv-'+b.getAttribute('data-mv')); window.scrollTo(0,0); }; });
@@ -15097,7 +15343,7 @@ window.addEventListener('keydown', function(e){
     bar.innerHTML = TAB_MAIN.map(function(t){
         return '<button data-tab="'+t+'" class="'+(v===t?'on':'')+'"'+(v===t?' aria-current="page"':'')+'>'+tbSvg(t)+'<span>'+VIEW_NAMES[t]+'</span></button>';
       }).join('') +
-      '<button data-tab="more" class="'+(inMore?'on':'')+'" aria-haspopup="dialog">'+tbSvg('more')+'<span>'+(inMore?VIEW_NAMES[v]:'Mais')+'</span></button>';
+      (TAB_MORE.length ? '<button data-tab="more" class="'+(inMore?'on':'')+'" aria-haspopup="dialog">'+tbSvg('more')+'<span>'+(inMore?VIEW_NAMES[v]:'Mais')+'</span></button>' : '');
     [].forEach.call(bar.querySelectorAll('[data-tab]'), function(b){ b.onclick=function(){
       var t=b.getAttribute('data-tab');
       if(t==='more'){ openMoreSheet(); return; }
@@ -15130,8 +15376,9 @@ window.addEventListener('keydown', function(e){
     try{ var x=JSON.parse(localStorage.getItem('agenda-ck')||'null'); if(x){ d.sw=Object.assign(d.sw,x.sw||{}); d.tm=Object.assign(d.tm,x.tm||{}); d.tab=x.tab||d.tab; } }catch(e){}
     return d; })();
 
-  var MV_TABS=['mapa','bussola','metas','missoes','recompensas','valores'];
-  var MV_NAMES={mapa:'Mapa',bussola:'Bússola',metas:'Metas',missoes:'Mini-metas',recompensas:'Recompensas',valores:'Valores',backup:'Backup',mais:'Mais'};
+  var MV_TABS=['mapa','bussola','metas','missoes','tempo','recompensas','valores'];
+  var MV_NAMES={mapa:'Mapa',bussola:'Bússola',metas:'Metas',missoes:'Mini-metas',tempo:'Tempo',recompensas:'Recompensas',valores:'Valores',backup:'Backup',mais:'Mais'};
+  TB_ICON['mv-tempo']='<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4 4 5.5 4 8.5s-4 4.5-4 8.5M16 3.5c0 4-4 5.5-4 8.5s4 4.5 4 8.5"/><path d="M9.5 18.5h5" stroke-width="2.4"/>';
   var MV_TAB_OF={}; MV_TABS.forEach(function(t){ MV_TAB_OF['mv-'+t]=t; });
   var MV={tab:(function(){ try{ var t=localStorage.getItem('agenda-mv-tab'); return MV_TABS.indexOf(t)>=0?t:'mapa'; }catch(e){ return 'mapa'; } })()};
   TB_ICON['mv-mapa']='<rect x="3.5" y="9" width="5" height="5" rx="1.4"/><rect x="15.5" y="4" width="5" height="5" rx="1.4"/><rect x="15.5" y="15" width="5" height="5" rx="1.4"/><path d="M8.5 11.5c3.5 0 3.5-5 7-5M8.5 11.5c3.5 0 3.5 6 7 6"/>';
@@ -15810,7 +16057,7 @@ window.addEventListener('keydown', function(e){
     var emptyMsgs = {
       real: 'Nenhum bloco com horário planejado pra esse dia ainda.',
       routine: 'Nenhuma hora reservada nesse dia ainda — reserve em Planejamento › Horas.',
-      goal: 'Nenhuma categoria com meta definida pra esse tipo de dia ainda — defina em Categorias.'
+      goal: 'Nenhuma categoria com meta definida pra esse tipo de dia ainda — defina em Metas › Tempo.'
     };
     return '<div class="panel pie-panel'+sideFoldCls('pie')+'" id="day-pie-panel" data-fold="pie" style="margin-bottom:12px;">' +
       '<div class="panel-head">'+sideFoldHead('pie','Distribuição do dia (24h)') +
@@ -16218,10 +16465,12 @@ window.addEventListener('keydown', function(e){
         barHtml = '<div class="hero-bar"><div class="hero-bar-fill" style="width:'+pct+'%;"></div></div>';
       }
     }
-    return '<div class="panel hero-current'+(paused?' paused':'')+'" id="hero-current" style="margin-bottom:12px; border-left:4px solid '+(paused?'var(--warning)':color)+';">' +
+    /* v186: o card inteiro ganha a cor da categoria (Estudo = roxo clarinho, como os cartões de Valores do Metas). Antes só a
+       faixa da esquerda mudava de cor e o Gabriel nem percebia que estava numa tarefa de estudo. Pausado continua neutro. */
+    return '<div class="panel hero-current'+(paused?' paused':' cat-tint')+'" id="hero-current" style="--vc:'+color+'; margin-bottom:12px; border-left:4px solid '+(paused?'var(--warning)':color)+';">' +
       '<div class="panel-body" style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">' +
         '<div>' +
-          '<div class="hero-tag" style="color:'+(paused?'var(--warning)':(over?'var(--critical)':'var(--accent)'))+';">'+(paused?'PAUSADA':'EM CURSO'+(over?' · ESTOUROU':''))+'</div>' +
+          '<div class="hero-tag" style="color:'+(paused?'var(--warning)':(over?'var(--critical)':'color-mix(in srgb,'+color+' 75%,var(--ink))'))+';">'+(paused?'PAUSADA':'EM CURSO'+(over?' · ESTOUROU':''))+(cat&&!paused?' · '+escapeHtml(cat.name).toUpperCase():'')+'</div>' +
           '<div class="hero-title">'+catIconPrefix(cat)+escapeHtml(b.title||(cat?cat.name:'Bloco'))+'</div>' +
           (b.project?'<div class="hero-project">'+escapeHtml(b.project)+pnHeroSuffix(b)+'</div>':'') +
           (b.note?'<div class="hero-note">'+escapeHtml(b.note)+'</div>':'') +
@@ -17246,7 +17495,7 @@ window.addEventListener('keydown', function(e){
     var cats = state.categories.filter(function(c){ return c.weeklyFreqDays || catWeeklyGoalMin(c); });
     var body;
     if(cats.length===0){
-      body = '<div class="sb-empty">Defina uma meta de horas por dia (útil e/ou fim de semana) ou uma meta de vezes por semana para cada categoria em Categorias, e o orçamento da semana aparece aqui.</div>';
+      body = '<div class="sb-empty">Defina uma meta de horas por dia (útil e/ou fim de semana) ou de vezes por semana para cada categoria em Metas › Tempo, e o orçamento da semana aparece aqui.</div>';
     } else {
       body = cats.map(function(c){
 
@@ -18013,6 +18262,74 @@ window.addEventListener('keydown', function(e){
     handle.addEventListener('dblclick', function(e){ e.preventDefault(); lsPut(o.key, null); render(); });
   }
 
+  /* v186 — Divisão 50/30/20 no Planejamento (onde o Gabriel monta a semana no domingo). Mede o tempo RESERVADO em blocos
+     nesta semana: Foco = blocos ligados a tarefas de planos em Foco; Paralelo = dos planos em Paralelo; "Leves e o resto" =
+     os outros blocos das mesmas categorias de trabalho/estudo (afazeres rápidos, manutenção, projetos em Depois).
+     Sono, lazer etc. ficam fora — a conta é só do tempo de projetos. O anel de fora é o que está reservado; o fino de
+     dentro é a meta. Não usa barras deitadas (ele não gosta). */
+  function filaDivDados(monday){
+    var fim=addDays(monday,7), catsProj={}, porPlano={}, tot={foco:0, paralelo:0, resto:0};
+    PN.plans.forEach(function(p){ catsProj[pnPlanCatId(p)]=1; });
+    (state.weekBlocks||[]).forEach(function(b){
+      if(!b.date || b.date<monday || b.date>=fim || b.isLoose || !b.plannedStart || !b.plannedEnd || b.status==='skipped' || !countsInMetrics(b)) return;
+      var m=minutesOf(b.plannedEnd)-minutesOf(b.plannedStart); if(m<=0) return;
+      var t=b.taskId?pnTaskById(b.taskId):null, p=t?pnPlanById(t.planId):null, f=p?pnFilaOf(p):null;
+      if(p){ porPlano[p.id]=(porPlano[p.id]||0)+m; }
+      if(f==='foco') tot.foco+=m; else if(f==='paralelo') tot.paralelo+=m;
+      else if(p || catsProj[b.categoryId]) tot.resto+=m;
+    });
+    return {tot:tot, porPlano:porPlano, soma:tot.foco+tot.paralelo+tot.resto};
+  }
+  function filaAnelSvg(vals, metas, cores){
+    var T=Math.PI*2, cx=70, a=-Math.PI/2, soma=vals.reduce(function(s,x){ return s+x; },0), out='', inn='';
+    var arc=function(r, a0, a1){ var x0=cx+r*Math.cos(a0), y0=cx+r*Math.sin(a0), x1=cx+r*Math.cos(a1), y1=cx+r*Math.sin(a1); return 'M'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+r+' '+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2); };
+    if(soma>0) vals.forEach(function(v, i){ if(!v) return; var s=v/soma*T; if(s>=T-0.001){ out+='<circle cx="70" cy="70" r="56" fill="none" stroke="'+cores[i]+'" stroke-width="16"/>'; a+=s; return; } out+='<path d="'+arc(56, a+0.03, a+s-0.03)+'" fill="none" stroke="'+cores[i]+'" stroke-width="16" stroke-linecap="round"/>'; a+=s; });
+    var ms=metas.reduce(function(s,x){ return s+x; },0)||1, b=-Math.PI/2;
+    metas.forEach(function(v, i){ if(!v) return; var s=v/ms*T; inn+='<path d="'+arc(40, b+0.05, b+s-0.05)+'" fill="none" stroke="'+cores[i]+'" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>'; b+=s; });
+    return '<svg class="fq-anel" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Divisão do tempo de projetos na semana">' +
+      '<circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="16"/>'+out+inn +
+      '<text x="70" y="70" text-anchor="middle" fill="currentColor" style="font:600 19px var(--serif)">'+fmtDuration(soma)+'</text>' +
+      '<text x="70" y="86" text-anchor="middle" fill="currentColor" fill-opacity=".55" style="font:600 9px var(--mono);letter-spacing:.06em">RESERVADO</text></svg>';
+  }
+  function filaDivHtml(monday){
+    if(!pnReady()){ subscribePlanner(); return ''; }
+    if(!PN.plans.length) return '';
+    var dv=pnDivisao(), d=filaDivDados(monday), foco=pnFilaList('foco'), par=pnFilaList('paralelo');
+    var fechado=lsNum('agenda-fila-div-fold', 0)===1, ed=state.filaDivEdit;
+    var cores=['var(--accent)','#7E8CA8','color-mix(in srgb, var(--ink) 28%, transparent)'];
+    var pct=function(m){ return d.soma ? Math.round(m*100/d.soma) : 0; };
+    var linha=function(i, nome, m, meta, planos, vazio){
+      var p=pct(m), dif=p-meta, st = !d.soma ? '' : (Math.abs(dif)<=7 ? '<span class="fq-st ok">no ponto</span>' : dif<0 ? '<span class="fq-st falta">falta '+(meta-p)+'%</span>' : '<span class="fq-st sobra">'+dif+'% a mais</span>');
+      return '<div class="fq-lin"><i style="background:'+cores[i]+'"></i><div class="fq-lin-t"><b>'+nome+'</b><span class="mono">'+fmtDuration(m)+' · '+p+'% <em>meta '+meta+'%</em></span>'+st+
+        (planos ? '<span class="fq-lin-p">'+planos+'</span>' : '')+(vazio||'')+'</div></div>';
+    };
+    var pl=function(lst){ return lst.map(function(x){ return '<span style="--pc:'+x.color+'">'+escapeHtml(x.name)+' · '+fmtDuration(d.porPlano[x.id]||0)+'</span>'; }).join(''); };
+    var avisos=par.filter(function(x){ return !(d.porPlano[x.id]); }).map(function(x){ return '<button class="fq-aviso" data-fq-res="'+x.id+'">Nenhum bloco para <b>'+escapeHtml(x.name)+'</b> esta semana · <u>reservar</u></button>'; })
+      .concat(foco.filter(function(x){ return !(d.porPlano[x.id]); }).map(function(x){ return '<button class="fq-aviso" data-fq-res="'+x.id+'">O Foco <b>'+escapeHtml(x.name)+'</b> ainda não tem bloco · <u>reservar</u></button>'; })).join('');
+    var corpo = '<div class="fq-div-b">' + filaAnelSvg([d.tot.foco, d.tot.paralelo, d.tot.resto], dv, cores) +
+      '<div class="fq-lins">' +
+        linha(0, '1 · Foco', d.tot.foco, dv[0], pl(foco), foco.length?'':'<span class="fq-lin-p lay-tip">Nenhum projeto em Foco — escolha em Planner › Meus planos.</span>') +
+        linha(1, '2 · Paralelo', d.tot.paralelo, dv[1], pl(par), par.length?'':'<span class="fq-lin-p lay-tip">Sem projeto paralelo.</span>') +
+        linha(2, '3 · Leves e o resto', d.tot.resto, dv[2], '', '<span class="fq-lin-p lay-tip">afazeres rápidos, manutenção e projetos em Depois</span>') +
+      '</div></div>' + (avisos?'<div class="fq-avisos">'+avisos+'</div>':'') +
+      (ed ? '<div class="fq-ed"><label>Foco<input type="number" min="0" max="100" step="5" id="fq-d0" value="'+dv[0]+'">%</label><label>Paralelo<input type="number" min="0" max="100" step="5" id="fq-d1" value="'+dv[1]+'">%</label><label>Leves<input type="number" min="0" max="100" step="5" id="fq-d2" value="'+dv[2]+'">%</label><button class="btn primary small" id="fq-d-ok">Salvar</button><button class="btn small" id="fq-d-x">Cancelar</button><span class="lay-tip" id="fq-d-msg">A soma precisa dar 100%.</span></div>' : '');
+    return '<div class="panel fq-div'+(fechado?' fechado':'')+'"><div class="panel-head"><button class="fq-fold" id="fq-fold" aria-expanded="'+(!fechado)+'" title="Recolher/abrir">'+(fechado?'›':'⌄')+'</button><h2>Projetos na semana · '+dv[0]+' / '+dv[1]+' / '+dv[2]+'</h2>' +
+      (fechado ? '<span class="fq-mini mono">Foco '+pct(d.tot.foco)+'% · Paralelo '+pct(d.tot.paralelo)+'% · resto '+pct(d.tot.resto)+'%</span>' : '<button class="btn small ghost" id="fq-d-ed">Ajustar divisão</button><button class="btn small ghost" id="fq-fila">Ver a fila</button>') +
+      '</div>'+(fechado?'':'<div class="panel-body">'+corpo+'</div>')+'</div>';
+  }
+  function filaDivWire(app){
+    var f=app.querySelector('#fq-fold'); if(f) f.onclick=function(){ try{ localStorage.setItem('agenda-fila-div-fold', lsNum('agenda-fila-div-fold',0)===1?'0':'1'); }catch(_){ } render(); };
+    var e=app.querySelector('#fq-d-ed'); if(e) e.onclick=function(){ state.filaDivEdit=!state.filaDivEdit; render(); };
+    var x=app.querySelector('#fq-d-x'); if(x) x.onclick=function(){ state.filaDivEdit=false; render(); };
+    var ok=app.querySelector('#fq-d-ok'); if(ok) ok.onclick=function(){
+      var v=[0,1,2].map(function(i){ return Math.max(0, Math.round(+app.querySelector('#fq-d'+i).value||0)); });
+      if(v[0]+v[1]+v[2]!==100){ var m=app.querySelector('#fq-d-msg'); if(m){ m.textContent='Está dando '+(v[0]+v[1]+v[2])+'% — precisa dar 100%.'; m.classList.add('erro'); } return; }
+      state.filaDivEdit=false; saveLayout({divisao:v}); showToast('Divisão da semana: '+v.join(' / '), '◔'); render(); };
+    var vf=app.querySelector('#fq-fila'); if(vf) vf.onclick=function(){ PN.view='plans'; setView('pl-plans'); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-fq-res]'), function(b){ b.onclick=function(){
+      var pid=b.getAttribute('data-fq-res'), t=PN.tasks.filter(function(t){ return t.planId===pid && t.status!=='ok'; }).sort(function(a,c){ return (pnScore(c)-pnScore(a)) || (a.order-c.order); })[0];
+      if(t) pnScheduleTask(t.id); else showToast('Esse plano não tem tarefa aberta. Crie uma no Planner para reservar.', 'ℹ'); }; });
+  }
   function renderPlan(app){
     if(state.planMode==='horas'){ renderHoras(app); return; }
 
@@ -18053,7 +18370,7 @@ window.addEventListener('keydown', function(e){
           '<div class="daytop-sub mono">SEMANA '+isoWeekNum(monday)+' · '+isoWeekYear(monday)+'</div></div>' +
         '<div class="daytop-nav">'+planCarryBtnHtml(monday)+planFwdBtnHtml(monday)+'<button class="btn qk-open" id="pl-quick" title="Tenho alguns minutos: mostrar as tarefas rápidas que cabem">⚡ Rápidas</button><button class="btn primary pl-newcheck" id="pl-newcheck" title="Novo afazer no &quot;sem dia&quot; desta semana — depois é só arrastar pro dia e período">+ Novo afazer</button><button class="navbtn" id="pl-prev">‹</button><button class="today-btn" id="pl-today">Esta semana</button><button class="navbtn" id="pl-next">›</button></div>' +
       '</div>' +
-      atrasoFaixaHtml(monday) + mvStripHtml('plan') +
+      atrasoFaixaHtml(monday) + mvStripHtml('plan') + filaDivHtml(monday) +
       '<div class="panel"><div class="plan-scroll"><div class="plan-grid" style="--pl-nd-w:'+lsNum('agenda-plan-nd-w', 132)+'px;">'+cells+'</div></div>' +
         '<div class="plan-legend lay-tip"><span>afazer = borda tracejada, arrasta pela alça ⋮⋮</span><span>bloco = barra colorida da categoria</span><span>📍 compromisso</span><span>clique numa célula vazia pra criar um afazer ali</span></div>' +
       '</div>';
@@ -18063,6 +18380,7 @@ window.addEventListener('keydown', function(e){
       widthAt:function(x, r){ return x - r.left; }});
 
     wirePlanMode(app); planModePill(app);
+    filaDivWire(app);
     mvStripWire(app); if(MVFIT) mvFitPaint(); atrasoFaixaWire(app);
     var plq=document.getElementById('pl-quick'); if(plq) plq.onclick=openQuick;
     document.getElementById('pl-newcheck').onclick=function(){ openModal({type:'createCheck', preDate:null, prePeriod:null}); };
@@ -18992,7 +19310,7 @@ window.addEventListener('keydown', function(e){
     var cats2 = state.categories.filter(function(c){ return c.id!==sleepId && (c.weeklyFreqDays || catWeeklyGoalMin(c)); });
     var r2;
     if(cats2.length<3){
-      r2 = '<div class="radar-card"><div class="radar-h">Meta × executado <span class="rd-scope">semana</span></div>'+vazioHtml('Ainda não dá pra comparar com as metas.', 'Aparece quando 3 categorias ou mais tiverem meta (tem '+cats2.length+'). Defina em Categorias.')+'</div>';
+      r2 = '<div class="radar-card"><div class="radar-h">Meta × executado <span class="rd-scope">semana</span></div>'+vazioHtml('Ainda não dá pra comparar com as metas.', 'Aparece quando 3 categorias ou mais tiverem meta (tem '+cats2.length+'). Defina em Metas › Tempo.')+'</div>';
     } else {
       var vals=[], pace=[], ax2=[], det2=[];
       var daysLeft = dates.filter(function(d){ return d>=today; }).length;
@@ -20485,7 +20803,7 @@ window.addEventListener('keydown', function(e){
   function cfgTitleHtml(){
     var sec=null; CFG_SECS.forEach(function(x){ if(x[0]===state.cfgSec) sec=x; });
     return sec ? '<button class="cfg-back" id="cfg-back">'+pnIc('left')+'Configurações</button><h1>'+sec[2]+'</h1><p>'+sec[3]+'</p>'
-      : '<h1>Configurações</h1><p>Ajustes do app inteiro. Categorias e metas ficam em Gerenciamento › Categorias.</p>';
+      : '<h1>Configurações</h1><p>Ajustes do app inteiro. Categorias e metas de horas ficam no app Metas, aba Tempo.</p>';
   }
 
   var cfgDepth=0;
@@ -20543,28 +20861,10 @@ window.addEventListener('keydown', function(e){
     Array.prototype.forEach.call(app.querySelectorAll('[data-cfgsec]'), function(b){ b.onclick=function(){ setCfgSec(app, b.getAttribute('data-cfgsec')); }; });
     var bk=app.querySelector('#cfg-back'); if(bk) bk.onclick=function(){ navBack(); };
   }
-  function renderCategories(app){
-    if(state.view==='settings') app.setAttribute('data-sec', state.cfgSec||'home');
-    app.innerHTML='<div class="cfg-set cfg-title">'+cfgTitleHtml()+'</div>' +
-      '<div class="panel cfg-cat"><div class="panel-head"><h2>Categorias</h2><button class="iconbtn" id="cat-add">+</button></div><div class="panel-body" id="cat-list"></div></div>' +
-      '<div class="cfg-cat">'+weekPieHtml()+'</div>' +
-      '<div class="cfg-set cfg-home">'+CFG_SECS.map(function(x){ var em=x[3]; if(x[0]==='conta'){ var ai=acctInfo(); if(ai.email) em='Conectado como '+escapeHtml(ai.email)+' · assinatura, privacidade e seus dados'; } return '<button class="cfg-row" data-cfgsec="'+x[0]+'"><span class="cfg-row-ic">'+pnIc(x[1])+'</span><span class="cfg-row-t"><b>'+x[2]+'</b><em>'+em+'</em></span>'+pnIc('chev')+'</button>'; }).join('')+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="conta">'+accountPanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="visual">'+layoutPanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="aparencia">'+appearancePanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="alertas">'+alertsPanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="descanso">'+restPanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="porques">'+whyPanelHtml()+'</div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="habitos"><div class="panel"><div class="panel-head"><h2>Hábitos diários</h2><button class="iconbtn" id="hab-add">+</button></div><div class="panel-body" id="hab-list"></div></div></div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="lembretes"><div class="panel"><div class="panel-head"><h2>Eventos do dia todo</h2><button class="iconbtn" id="rem-add">+</button></div><div class="panel-body" id="rem-list"></div></div></div>' +
-      '<div class="cfg-set cfg-sec" data-sec-p="calendario"><div class="panel"><div class="panel-head"><h2>Feriados extras</h2><button class="iconbtn" id="hol-add">+</button></div><div class="panel-body" id="hol-list"></div></div>' +
-        '<div class="panel"><div class="panel-head"><h2>Intervalos ocultáveis da grade</h2><button class="iconbtn" id="range-add">+</button></div><div class="panel-body" id="range-list"></div></div></div>';
-    wireCfgNav(app);
-    wireAlertsPanel(app);
-    wireAppearancePanel(app);
-    wireRestPanels(app);
-    wireLayoutPanel(app);
-    wireAccountPanel(app);
+  /* v186: a lista de categorias (nome, ícone, cor, metas de horas) também aparece no Metas › Tempo — a fiação saiu de
+     renderCategories para servir aos dois lugares. */
+  function catListWire(){
+    if(!document.getElementById('cat-list')) return;
     document.getElementById('cat-add').onclick=function(){
       if(!state.db) return;
       state.db.collection('categories').doc(uid()).set({name:'Nova categoria', color:COLOR_SWATCHES[state.categories.length % COLOR_SWATCHES.length], icon:null, order:state.categories.length});
@@ -20662,6 +20962,93 @@ window.addEventListener('keydown', function(e){
       row.querySelector('[data-act=icon-toggle]').onclick=function(e){ e.stopPropagation(); togglePicker(row.querySelector('.icon-pop')); };
       row.querySelector('[data-act=color-toggle]').onclick=function(e){ e.stopPropagation(); togglePicker(row.querySelector('.color-pop')); };
     });
+  }
+  /* v186 — Metas › Tempo. Pedido do Gabriel: as categorias da Agenda (Trabalho, Estudo, Sono…) com meta de horas por dia
+     ou de vezes por semana "são metas propriamente ditas" — então moram no app Metas, com o visual dos cartões de
+     Valores (tingidos pela cor), e conversam com as metas de vida: cada cartão mostra as metas do Metas cuja área tem o
+     mesmo nome da categoria. A edição (nome, ícone, cor, horas) continua a mesma lista de antes, logo abaixo. */
+  function tempoRing(frac, color, label, sub){
+    var r=30, c=36, T=Math.PI*2, p=Math.max(0, frac||0), arc='';
+    if(p>=0.999) arc='<circle cx="36" cy="36" r="30" fill="none" stroke="'+color+'" stroke-width="8"/>';
+    else if(p>0.005){ var a1=Math.min(p,1)*T-Math.PI/2, x=c+r*Math.cos(a1), y=c+r*Math.sin(a1); arc='<path d="M36 6 A30 30 0 '+(p>0.5?1:0)+' 1 '+x.toFixed(2)+' '+y.toFixed(2)+'" fill="none" stroke="'+color+'" stroke-width="8" stroke-linecap="round"/>'; }
+    return '<svg class="tp-ring" viewBox="0 0 72 72" width="76" height="76"><circle cx="36" cy="36" r="30" fill="none" stroke="'+color+'" stroke-opacity=".2" stroke-width="8"/>'+arc+
+      '<text x="36" y="39" text-anchor="middle" style="font:700 15px var(--sans)" fill="currentColor">'+label+'</text>'+(sub?'<text x="36" y="51" text-anchor="middle" style="font:600 7.5px var(--mono)" fill="currentColor" fill-opacity=".55">'+sub+'</text>':'')+'</svg>';
+  }
+  function tempoMetasDaCat(c){
+    var S=window.__metas && window.__metas.data && window.__metas.data(); if(!S || !S.areas) return [];
+    var ar=S.areas.filter(function(a){ return normText(a.name).trim()===normText(c.name).trim(); }).map(function(a){ return a.id; });
+    if(!ar.length) return [];
+    return (S.goals||[]).filter(function(g){ return ar.indexOf(g.areaId)>=0 && !g.done; });
+  }
+  function tempoCardHtml(c, perCat, monday){
+    var info=perCat[c.id]||{sch:0, done:0}, freq=catFreqProgress(c, monday), goal=catWeeklyGoalMin(c), ring, num, sub, meta;
+    if(freq){
+      ring=tempoRing(freq.done/freq.goal, c.color, freq.done+'/'+freq.goal, 'VEZES');
+      num='<b>'+freq.done+' de '+freq.goal+' vezes</b>'; sub=freq.done>=freq.goal?'<span class="ok">meta da semana batida ✓</span>':'faltam '+(freq.goal-freq.done)+' nesta semana';
+      meta=freq.goal+'× por semana';
+    } else if(goal){
+      var pc=Math.round(info.done*100/goal);
+      ring=tempoRing(info.done/goal, c.color, pc+'%', 'FEITO');
+      var falta=Math.max(goal-info.sch,0);
+      num='<b>'+fmtDuration(info.done)+' de '+fmtDuration(goal)+'</b>';
+      sub=info.done>=goal?'<span class="ok">meta da semana batida ✓</span>':(falta>0?'faltam '+fmtDuration(falta)+' para reservar':'tudo reservado · '+fmtDuration(info.sch)+' na agenda');
+      meta='dia útil '+fmtDuration(c.weekdayGoalMin||0)+' · fim de semana '+fmtDuration(c.weekendGoalMin||0);
+    } else {
+      ring=tempoRing(0, c.color, '—', 'SEM META'); num='<b>'+fmtDuration(info.done)+' feito</b>'; sub='sem meta definida'; meta='toque para definir uma meta';
+    }
+    var gs=tempoMetasDaCat(c);
+    return '<button class="tp-card" data-tp-cat="'+c.id+'" style="--vc:'+c.color+'">' +
+      '<span class="tp-top"><span class="tp-ic">'+(c.icon||'●')+'</span><b>'+escapeHtml(c.name)+'</b></span>' +
+      '<span class="tp-mid">'+ring+'<span class="tp-txt">'+num+'<span>'+sub+'</span></span></span>' +
+      '<span class="tp-meta">'+meta+'</span>' +
+      (gs.length?'<span class="tp-gs"><em>Metas de vida</em>'+gs.slice(0,3).map(function(g){ return '<span>'+escapeHtml(g.title)+'</span>'; }).join('')+(gs.length>3?'<span>+'+(gs.length-3)+'</span>':'')+'</span>':'') +
+    '</button>';
+  }
+  function renderTempo(app){
+    var monday=startOfWeek(state.selectedDate), perCat={};
+    weekDates(monday).forEach(function(d){ blocksForDate(d).forEach(function(b){
+      if(b.isLoose || !countsInMetrics(b) || !b.plannedStart || !b.plannedEnd) return;
+      var k=b.categoryId||'none', m=minutesOf(b.plannedEnd)-minutesOf(b.plannedStart); if(!perCat[k]) perCat[k]={sch:0, done:0};
+      perCat[k].sch+=m; if(b.status==='done') perCat[k].done+=m; }); });
+    var cats=state.categories.slice(), comMeta=cats.filter(function(c){ return c.weeklyFreqDays || catWeeklyGoalMin(c); });
+    var batidas=comMeta.filter(function(c){ var f=catFreqProgress(c, monday); if(f) return f.done>=f.goal; var g=catWeeklyGoalMin(c); return (perCat[c.id]||{done:0}).done>=g; }).length;
+    app.innerHTML='<div class="tp-wrap">' +
+      '<div class="tp-head"><div><h1>Metas de tempo</h1><p>Quanto da sua semana vai para cada parte da vida. É o que a Agenda reserva e o Painel mede — semana de '+longDateLabel(monday)+'.</p></div>' +
+        '<div class="tp-sum"><b>'+batidas+'</b><span>de '+comMeta.length+' metas batidas<br>nesta semana</span></div></div>' +
+      '<div class="tp-grid">'+cats.map(function(c){ return tempoCardHtml(c, perCat, monday); }).join('')+'</div>' +
+      weekPieHtml() +
+      '<div class="panel tp-edit" id="tp-edit"><div class="panel-head"><h2>Editar categorias e metas</h2><button class="iconbtn" id="cat-add" title="Nova categoria">+</button></div>' +
+        '<div class="panel-body"><div class="lay-tip" style="margin-bottom:10px;">Horas por dia útil (seg–sex) e por dia de fim de semana, <b>ou</b> vezes por semana (ex.: 3 treinos). O 📍 diz se compromissos contam na meta.</div><div id="cat-list"></div></div></div>' +
+    '</div>';
+    catListWire();
+    Array.prototype.forEach.call(app.querySelectorAll('[data-tp-cat]'), function(b){ b.onclick=function(){
+      var row=app.querySelector('.cat-row[data-id="'+b.getAttribute('data-tp-cat')+'"]'); if(!row) return;
+      row.scrollIntoView({block:'center', behavior:'smooth'}); row.classList.remove('tp-hl'); void row.offsetWidth; row.classList.add('tp-hl');
+      var inp=row.querySelector('[data-act=goal-weekday]'); if(inp) setTimeout(function(){ try{ inp.focus({preventScroll:true}); }catch(_){ } }, 350); }; });
+  }
+  function renderCategories(app){
+    if(state.view==='settings') app.setAttribute('data-sec', state.cfgSec||'home');
+    app.innerHTML='<div class="cfg-set cfg-title">'+cfgTitleHtml()+'</div>' +
+      '<div class="panel cfg-cat"><div class="panel-head"><h2>Categorias</h2><button class="iconbtn" id="cat-add">+</button></div><div class="panel-body" id="cat-list"></div></div>' +
+      '<div class="cfg-cat">'+weekPieHtml()+'</div>' +
+      '<div class="cfg-set cfg-home">'+CFG_SECS.map(function(x){ var em=x[3]; if(x[0]==='conta'){ var ai=acctInfo(); if(ai.email) em='Conectado como '+escapeHtml(ai.email)+' · assinatura, privacidade e seus dados'; } return '<button class="cfg-row" data-cfgsec="'+x[0]+'"><span class="cfg-row-ic">'+pnIc(x[1])+'</span><span class="cfg-row-t"><b>'+x[2]+'</b><em>'+em+'</em></span>'+pnIc('chev')+'</button>'; }).join('')+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="conta">'+accountPanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="visual">'+layoutPanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="aparencia">'+appearancePanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="alertas">'+alertsPanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="descanso">'+restPanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="porques">'+whyPanelHtml()+'</div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="habitos"><div class="panel"><div class="panel-head"><h2>Hábitos diários</h2><button class="iconbtn" id="hab-add">+</button></div><div class="panel-body" id="hab-list"></div></div></div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="lembretes"><div class="panel"><div class="panel-head"><h2>Eventos do dia todo</h2><button class="iconbtn" id="rem-add">+</button></div><div class="panel-body" id="rem-list"></div></div></div>' +
+      '<div class="cfg-set cfg-sec" data-sec-p="calendario"><div class="panel"><div class="panel-head"><h2>Feriados extras</h2><button class="iconbtn" id="hol-add">+</button></div><div class="panel-body" id="hol-list"></div></div>' +
+        '<div class="panel"><div class="panel-head"><h2>Intervalos ocultáveis da grade</h2><button class="iconbtn" id="range-add">+</button></div><div class="panel-body" id="range-list"></div></div></div>';
+    wireCfgNav(app);
+    wireAlertsPanel(app);
+    wireAppearancePanel(app);
+    wireRestPanels(app);
+    wireLayoutPanel(app);
+    wireAccountPanel(app);
+    catListWire();
     document.getElementById('range-add').onclick=addCollapseRange;
     var rangeList=document.getElementById('range-list');
     var ranges = state.collapseRanges||[];
@@ -21245,7 +21632,7 @@ window.addEventListener('keydown', function(e){
       (canEditTime && !appt ? '<div class="flex-toggle-field" style="margin-top:8px;"><label><input id="d-inflex" type="checkbox" '+(b.flexible===false?'checked':'')+'><span>Inadiável — avisa forte se passar da hora</span></label></div>' : '') +
 
       (canEditTime ? '<div class="appt-toggle-field"><label><input id="d-appt" type="checkbox" '+(appt?'checked':'')+'><span>📍 É um compromisso</span></label>' +
-        '<div class="appt-toggle-hint lay-tip">Sem cronômetro: só marcar feito ou não feito. Não conta nas métricas, a não ser que a categoria esteja com 📍 conta (em Categorias).</div>' +
+        '<div class="appt-toggle-hint lay-tip">Sem cronômetro: só marcar feito ou não feito. Não conta nas métricas, a não ser que a categoria esteja com 📍 conta (em Metas › Tempo).</div>' +
         (appt ? '<div style="margin-top:8px;">'+reminderEditorHtml('d-rem', b.reminders)+'</div>' : '') +
       '</div>' : '') +
       (canEditTime && isStartOverdue(b) && b.flexible!==false ?
@@ -21700,7 +22087,7 @@ window.addEventListener('keydown', function(e){
         '</div>' +
         '<div class="field"><label>Tags (opcional, separadas por vírgula)</label><input id="f-tags" type="text" placeholder="ex: obra JB, urgente" value="'+escapeHtml(preTags)+'"></div>' +
         '<div class="appt-toggle-field"'+(from && from.kind==='loose' ? ' style="display:none;"' : '')+'><label><input id="f-appt" type="checkbox"><span>📍 É um compromisso</span></label>' +
-          '<div class="appt-toggle-hint">Hora marcada, não tarefa: sem cronômetro, só marcar feito ou não feito. Não conta nas métricas, a não ser que a categoria esteja com 📍 conta (em Categorias).</div>' +
+          '<div class="appt-toggle-hint">Hora marcada, não tarefa: sem cronômetro, só marcar feito ou não feito. Não conta nas métricas, a não ser que a categoria esteja com 📍 conta (em Metas › Tempo).</div>' +
           '<div id="f-appt-rem" style="display:none; margin-top:8px;">'+reminderEditorHtml('f-rem', APPT_DEFAULT_REMINDERS)+'</div>' +
         '</div>' +
         '<div class="flex-toggle-field" id="f-inflex-wrap"><label><input id="f-inflex" type="checkbox"><span>Inadiável — avisa forte se passar da hora</span></label>' +
