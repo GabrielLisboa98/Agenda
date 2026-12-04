@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261202-1945';</script>
+<script>window.AGENDA_BUILD = '20261204-0100';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261202-1945"></script>
+<script src="cloud.js?v=20261204-0100"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1600,6 +1600,28 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .tp-gs span{font-size:.6667rem; font-weight:600; padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--vc) 18%, var(--surface-3));}
 .cat-row.tp-hl{animation:tpHl 1.6s ease-out;}
 @keyframes tpHl{0%,30%{box-shadow:0 0 0 3px var(--accent); border-radius:12px;} 100%{box-shadow:0 0 0 0 transparent;}}
+/* v187: pausas na agenda (hachurado), linha do tempo, motivo */
+.chip .pz{position:absolute; left:0!important; right:0!important; margin:0!important; width:auto!important; max-width:none!important; grid-column:1/-1; pointer-events:none; z-index:1;
+  background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 16%, transparent) 0 3px, transparent 3px 9px), color-mix(in srgb, var(--surface) 62%, transparent);
+  border-top:1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-bottom:1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.chip .pz span{font-size:.5556rem; font-weight:800; letter-spacing:.03em; color:var(--ink-soft); background:var(--surface); padding:1px 6px; border-radius:999px; white-space:nowrap;}
+.chip .pz.aberta{border-bottom:0;}
+.pz-linha{margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--surface-2); display:flex; flex-direction:column; gap:5px;}
+.pz-h{font-size:.7222rem; font-weight:700; color:var(--ink-soft); display:flex; gap:8px; align-items:baseline; margin-bottom:2px;}
+.pz-h span{font-weight:500; margin-left:auto;}
+.pz-l{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.7778rem;}
+.pz-l i{font-style:normal; width:18px; text-align:center; color:var(--accent);}
+.pz-l.p i{color:var(--warning);} .pz-l.p{padding:4px 0 4px 0; opacity:.95;}
+.pz-l b{font-weight:600; min-width:64px;}
+.pz-mot{font:inherit; font-size:.6944rem; font-weight:600; border:0; border-radius:999px; padding:3px 9px; background:color-mix(in srgb, var(--warning) 16%, transparent); color:var(--ink); cursor:pointer;}
+.pz-mot.vazio{background:transparent; border:1px dashed var(--border); color:var(--accent);}
+.pz-opts{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:6px;}
+.pz-opts button{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; font:inherit; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer;}
+.pz-opts button b{font-size:.8333rem; font-weight:600;} .pz-opts button span{font-size:.6667rem; color:var(--ink-soft);}
+.pz-opts button.on{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 1px var(--accent);}
+.pz-cats{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.pz-cat{font-size:.6944rem; font-weight:600; padding:3px 9px; border-radius:999px; background:color-mix(in srgb, var(--cc) 16%, transparent); color:color-mix(in srgb, var(--cc) 65%, var(--ink));}
 .pn-hub-buckets span{font-size:0.6667rem; color:var(--ink-soft); padding:2px 8px; border-radius:999px; background:var(--surface-3);}
 /* v186: fila de projetos — Foco (1) · Paralelo (2) · Depois (3). Foco ganha destaque, Depois fica compacto. */
 .pn-fq-top{display:flex; align-items:center; gap:8px; margin-left:auto;}
@@ -12026,6 +12048,7 @@ window.addEventListener('keydown', function(e){
     targetDurationMin:v.targetDurationMin||null, status:v.status||'pending',
     actualStart:v.actualStart||null, actualEnd:v.actualEnd||null, pausedAt:v.pausedAt||null,
     realStart:v.realStart||null, pausedMs:(typeof v.pausedMs==='number')?v.pausedMs:0,
+    pauses:Array.isArray(v.pauses)?v.pauses.filter(function(x){ return x && x.s; }):[],
     skipReason:v.skipReason||null, skipNote:v.skipNote||'',
     overlapEatenMin:v.overlapEatenMin||null, overlapAcknowledged:!!v.overlapAcknowledged, createdAt:v.createdAt||0,
     tags: v.tags||[],
@@ -12564,7 +12587,7 @@ window.addEventListener('keydown', function(e){
     var sc = (!opt || !opt.lateChoice) ? startChoiceNeeded(b) : null;
     if(sc){ closeModal(); showStartChoice(b, sc); return false; }
     whyOnStart(b && b.categoryId);
-    var late=startLateMin(b), patch={status:'running', actualStart:Date.now(), pausedAt:null, realStart:null, pausedMs:0};
+    var late=startLateMin(b), patch={status:'running', actualStart:Date.now(), pausedAt:null, realStart:null, pausedMs:0, pauses:[]};
     if(opt && opt.lateChoice==='rest'){
       var nw=new Date(); patch.plannedStartOrig=b.plannedStart; patch.plannedStart=timeOfMinutes(nw.getHours()*60+nw.getMinutes());
     }
@@ -12596,7 +12619,7 @@ window.addEventListener('keydown', function(e){
     if(b.lateMin!=null) return b.lateMin;
     return Math.max(0, Math.round((b.actualStart-parseDT(b.date,b.plannedStart).getTime())/60000));
   }
-  function cancelRun(b){ updateBlock(b.id, {status:'pending', actualStart:null, pausedAt:null, realStart:null, pausedMs:0}); closeModal(); }
+  function cancelRun(b){ updateBlock(b.id, {status:'pending', actualStart:null, pausedAt:null, realStart:null, pausedMs:0, pauses:[]}); closeModal(); }
 
   var SKIP_REASONS = [
     {id:'celular',      label:'Fui pro celular',      icon:'📱'},
@@ -12671,12 +12694,28 @@ window.addEventListener('keydown', function(e){
       var k=el.getAttribute('data-alert-kind'); if(k==='nearend' || k==='over'){ el.classList.remove('show'); setTimeout(function(){ el.remove(); }, 220); }
     });
   }
-  function pauseBlock(b){ if(b && b.status==='running'){ updateBlock(b.id, {status:'paused', pausedAt:Date.now(), realStart:b.realStart||b.actualStart}); dropEndPopups(b.id); } }
+  /* v187: cada pausa vira um registro {s: início, e: fim, mot: motivo, nota}. Pedido do Gabriel: pausando, a agenda mostrava
+     o bloco inteiro como feito de uma vez. Agora o bloco é desenhado do início real ao fim, com as pausas hachuradas por cima
+     ("pausada 14:20–14:50"), e pausas de 10 min ou mais pedem um motivo (vai para o Painel › Pausas).
+     O actualStart continua sendo empurrado pelo tempo parado — é ele que faz as métricas contarem só o tempo trabalhado. */
+  var PAUSA_MOTIVO_MIN = 10;
+  var PAUSA_MOTIVOS = [
+    ['interrupcao','Interrupção','alguém chamou, ligação'], ['descanso','Descanso','pausa de propósito'], ['comer','Comer / beber',''],
+    ['distracao','Celular / distração',''], ['imprevisto','Imprevisto','surgiu algo urgente'], ['outra','Fui fazer outra tarefa',''], ['outro','Outro','']
+  ];
+  function pausaMotivo(k){ for(var i=0;i<PAUSA_MOTIVOS.length;i++) if(PAUSA_MOTIVOS[i][0]===k) return PAUSA_MOTIVOS[i][1]; return k?'Outro':'Sem motivo'; }
+  function pausasFechadas(b){ return (b.pauses||[]).filter(function(x){ return x.s && x.e; }); }
+  function pauseBlock(b){ if(b && b.status==='running'){ var now=Date.now(); updateBlock(b.id, {status:'paused', pausedAt:now, realStart:b.realStart||b.actualStart, pauses:(b.pauses||[]).filter(function(x){ return x.e; }).concat([{s:now}])}); dropEndPopups(b.id); } }
   function resumeBlock(b){
     if(!b || b.status!=='paused') return;
-    var gap = Math.max(0, Date.now() - (b.pausedAt||Date.now()));
-    updateBlock(b.id, {status:'running', actualStart:b.actualStart + gap, pausedAt:null, realStart:b.realStart||b.actualStart, pausedMs:(b.pausedMs||0)+gap});
+    var now=Date.now(), gap = Math.max(0, now - (b.pausedAt||now));
+    var ps=(b.pauses||[]).map(function(x){ return Object.assign({}, x); });
+    var ult=ps.length?ps[ps.length-1]:null;
+    if(!ult || ult.e) { ult={s:b.pausedAt||now}; ps.push(ult); }  // bloco pausado antes da v187 (sem registro)
+    ult.e=now;
+    updateBlock(b.id, {status:'running', actualStart:b.actualStart + gap, pausedAt:null, realStart:b.realStart||b.actualStart, pausedMs:(b.pausedMs||0)+gap, pauses:ps});
     dropEndPopups(b.id);
+    if(gap >= PAUSA_MOTIVO_MIN*60000) setTimeout(function(){ openModal({type:'pausa', id:b.id, idx:ps.length-1}); }, 250);
   }
 
   function findNextForOverlap(dayList, refBlock){
@@ -12729,9 +12768,12 @@ window.addEventListener('keydown', function(e){
   }
   function completeNow(b){
     if(b.actualStart){
-      var start = b.actualStart;
-      if(b.status==='paused' && b.pausedAt) start = start + Math.max(0, Date.now() - b.pausedAt);
-      completeBlock(b, start, Date.now());
+      if(b.status==='paused' && b.pausedAt){
+        updateBlock(b.id, {pauses:pausasFechadas(b)});
+        completeBlock(b, b.actualStart, b.pausedAt);
+        return;
+      }
+      completeBlock(b, b.actualStart, Date.now());
       return;
     }
 
@@ -12754,7 +12796,7 @@ window.addEventListener('keydown', function(e){
 
   function completeWithDuration(b, minutes){
     var start = b.actualStart;
-    if(b.status==='paused' && b.pausedAt) start = start + Math.max(0, Date.now() - b.pausedAt);
+    if(b.status==='paused' && b.pausedAt){ start = start + Math.max(0, Date.now() - b.pausedAt); updateBlock(b.id, {pauses:pausasFechadas(b)}); }
     completeBlock(b, start, start + minutes*60000);
   }
 
@@ -16848,6 +16890,54 @@ window.addEventListener('keydown', function(e){
     });
   }
 
+  /* v187: início de verdade (antes das pausas). actualStart é empurrado a cada pausa para as contas de tempo trabalhado. */
+  function blocoInicioReal(b){ return ((b.pauses&&b.pauses.length) || b.pausedMs>0 || b.status==='paused') && b.realStart ? b.realStart : b.actualStart; }
+  function pausasNoChip(chip, b, sMin, top, height){
+    if(!(b.status==='done' || isActiveStatus(b.status)) || !b.pauses || !b.pauses.length) return;
+    b.pauses.forEach(function(x, i){
+      var e = x.e || (b.status==='paused' ? Date.now() : null); if(!e) return;
+      var ds=new Date(x.s), de=new Date(e);
+      var m0=ds.getHours()*60+ds.getMinutes(), m1=de.getHours()*60+de.getMinutes(); if(m1<=m0) return;
+      var y0=yForMinute(m0)-top, y1=yForMinute(m1)-top; y0=Math.max(0,y0); y1=Math.min(height,y1); if(y1-y0<2) return;
+      var z=document.createElement('div'); z.className='pz'+(x.e?'':' aberta'); z.style.top=y0+'px'; z.style.height=(y1-y0)+'px';
+      var mins=Math.round((e-x.s)/60000);
+      z.title='Pausada '+timeStr(ds)+'–'+(x.e?timeStr(de):'agora')+' ('+fmtDuration(mins)+')'+(x.mot?' · '+pausaMotivo(x.mot):'')+(x.nota?' · '+x.nota:'');
+      if(y1-y0>=15) z.innerHTML='<span>❚❚ pausada'+(y1-y0>=30?' '+timeStr(ds)+'–'+(x.e?timeStr(de):'agora'):'')+'</span>';
+      chip.appendChild(z);
+    });
+  }
+  /* Linha do tempo do bloco (detalhe): começou → pausas (com motivo) → continuou → terminou. */
+  function pausasLinhaHtml(b){
+    if(!b.pauses || !b.pauses.length) return b.pausedMs>=60000 ? '<div class="detail-time" style="margin-top:6px;">Ficou pausada '+fmtDuration(Math.round(b.pausedMs/60000))+' (antes de o app guardar cada pausa).</div>' : '';
+    var it=[['▶', 'Começou', timeStr(new Date(blocoInicioReal(b))), '']];
+    b.pauses.forEach(function(x, i){
+      var e=x.e||null, mins=Math.round(((e||Date.now())-x.s)/60000);
+      it.push(['❚❚', 'Pausada', timeStr(new Date(x.s))+'–'+(e?timeStr(new Date(e)):'agora')+' · '+fmtDuration(mins),
+        e ? '<button class="pz-mot'+(x.mot?'':' vazio')+'" data-act="pausa-mot" data-pausa-mot="'+i+'">'+(x.mot?escapeHtml(pausaMotivo(x.mot))+(x.nota?' · '+escapeHtml(x.nota):''):(mins>=PAUSA_MOTIVO_MIN?'Por quê? Toque para dizer':'+ motivo'))+'</button>' : '']);
+      if(e) it.push(['▶', 'Continuou', timeStr(new Date(e)), '']);
+    });
+    if(b.status==='done' && b.actualEnd) it.push(['✓', 'Terminou', timeStr(new Date(b.actualEnd)), '']);
+    var tot=b.pauses.reduce(function(a,x){ return a+((x.e||Date.now())-x.s); },0);
+    return '<div class="pz-linha"><div class="pz-h">Linha do tempo <span>pausada '+fmtDuration(Math.round(tot/60000))+' no total</span></div>'+it.map(function(r){
+      return '<div class="pz-l'+(r[0]==='❚❚'?' p':'')+'"><i>'+r[0]+'</i><b>'+r[1]+'</b><span class="mono">'+r[2]+'</span>'+r[3]+'</div>'; }).join('')+'</div>';
+  }
+  function buildPausaModal(modal, m){
+    var b=freshBlockById(m.id); if(!b || !b.pauses || !b.pauses[m.idx]){ closeModal(); return; }
+    var x=b.pauses[m.idx], mins=Math.round(((x.e||Date.now())-x.s)/60000), sel=x.mot||'';
+    modal.innerHTML='<div class="modal-head"><h3>Ficou pausada '+fmtDuration(mins)+'. Por quê?</h3><button class="iconbtn" data-act="close">✕</button></div><div class="modal-body">' +
+      '<div class="detail-time" style="margin:-4px 0 12px;">'+escapeHtml(b.title||'Bloco')+' · '+timeStr(new Date(x.s))+'–'+(x.e?timeStr(new Date(x.e)):'agora')+'. Sem culpa — é só para você enxergar o que mais interrompe.</div>' +
+      '<div class="pz-opts">'+PAUSA_MOTIVOS.map(function(o){ return '<button type="button" data-mot="'+o[0]+'" class="'+(o[0]===sel?'on':'')+'"><b>'+o[1]+'</b>'+(o[2]?'<span>'+o[2]+'</span>':'')+'</button>'; }).join('')+'</div>' +
+      '<div class="field" style="margin-top:12px;"><label>Anotação (opcional)</label><input type="text" id="pz-nota" maxlength="120" placeholder="ex.: minha mãe pediu ajuda" value="'+escapeHtml(x.nota||'')+'"></div>' +
+      '<div class="modal-actions"><button class="btn ghost" data-act="close">Agora não</button><button class="btn primary" id="pz-ok">Salvar</button></div></div>';
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-act=close]'), function(bt){ bt.onclick=closeModal; });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-mot]'), function(bt){ bt.onclick=function(){ sel=bt.getAttribute('data-mot'); Array.prototype.forEach.call(modal.querySelectorAll('[data-mot]'), function(y){ y.classList.toggle('on', y===bt); }); }; });
+    modal.querySelector('#pz-ok').onclick=function(){
+      var bb=freshBlockById(m.id); if(!bb) return closeModal();
+      var ps=(bb.pauses||[]).map(function(y){ return Object.assign({}, y); }); if(!ps[m.idx]) return closeModal();
+      ps[m.idx].mot=sel||'outro'; var n=modal.querySelector('#pz-nota').value.trim(); if(n) ps[m.idx].nota=n; else delete ps[m.idx].nota;
+      updateBlock(bb.id, {pauses:ps}); closeModal(); showToast('Motivo da pausa guardado: '+pausaMotivo(sel||'outro')+'.', '❚❚');
+    };
+  }
   function layoutChipsForDate(col, d){
     var list = blocksForDate(d);
     var blockItems = list.filter(function(b){
@@ -16856,12 +16946,12 @@ window.addEventListener('keydown', function(e){
     }).map(function(b){
       var sMin,eMin;
       if(b.status==='done'){
-        var sd=new Date(b.actualStart), ed=new Date(b.actualEnd);
+        var sd=new Date(blocoInicioReal(b)), ed=new Date(b.actualEnd);
         sMin=sd.getHours()*60+sd.getMinutes(); eMin=ed.getHours()*60+ed.getMinutes(); if(eMin<=sMin) eMin=sMin+10;
       } else if(isActiveStatus(b.status)){
-        var sd2=new Date(b.actualStart); sMin=sd2.getHours()*60+sd2.getMinutes();
+        var sd2=new Date(blocoInicioReal(b)); sMin=sd2.getHours()*60+sd2.getMinutes();
 
-        var now2=new Date(b.status==='paused' ? (b.pausedAt||Date.now()) : Date.now());
+        var now2=new Date();  // v187: pausado vai até agora, com a pausa em aberto hachurada
         eMin=now2.getHours()*60+now2.getMinutes(); if(eMin<=sMin) eMin=sMin+1;
       } else { sMin=minutesOf(b.plannedStart); eMin=b.plannedEnd?minutesOf(b.plannedEnd):sMin+30; }
       return {kind:'block', b:b, sMin:sMin, eMin:eMin};
@@ -16954,7 +17044,7 @@ window.addEventListener('keydown', function(e){
         extra = '<div class="s skip-s">'+xIcon()+' não feito</div>';
       } else if(b.status==='done'){
         var realMin=Math.round((b.actualEnd-b.actualStart)/60000);
-        extra = '<div class="s lay-stat">'+fmtDuration(realMin)+' ✓</div>';
+        extra = '<div class="s lay-stat">'+fmtDuration(realMin)+' ✓'+(b.pausedMs>=60000?' · pausou '+fmtDuration(Math.round(b.pausedMs/60000)):'')+'</div>';
       } else if(b.status==='skipped'){
         var sMeta=skipReasonMeta(b.skipReason);
         extra = '<div class="s skip-s">'+sMeta.icon+' '+escapeHtml(sMeta.label)+'</div>';
@@ -16967,12 +17057,13 @@ window.addEventListener('keydown', function(e){
       chip.title = (appt?'Compromisso · ':'')+(cat?cat.name:'')+' · '+timeLabel+(overdue?' · horário vencido (arrastar cria uma cópia, não move o original)':'')+
         (b.project?' · Projeto: '+b.project:'')+(b.note?' · Anotação: '+b.note:'')+
         ((b.tags&&b.tags.length)?' · #'+b.tags.join(' #'):'') + (offC ? ' · no horário reservado para '+offC.name : '');
+      pausasNoChip(chip, b, it.sMin, top, height);
       col.appendChild(chip);
       fitChipTime(chip, narrow);
       wireChipInteraction(chip, it);
       if(!isActiveStatus(b.status) && b.status!=='skipped'){
         wireQuickCheck(chip, function(){
-          if(b.status==='done'){ updateBlock(b.id, {status:'pending', actualStart:null, actualEnd:null, pausedAt:null}); }
+          if(b.status==='done'){ updateBlock(b.id, {status:'pending', actualStart:null, actualEnd:null, pausedAt:null, realStart:null, pausedMs:0, pauses:[]}); }
           else if(appt){ markApptDone(b); }
           else { completeBlock(b,parseDT(b.date,b.plannedStart).getTime(), parseDT(b.date,b.plannedEnd).getTime()); }
         });
@@ -18724,11 +18815,11 @@ window.addEventListener('keydown', function(e){
       pct: scheduled ? Math.round(done/scheduled*100) : null, perCat:perCat};
   }
   var PN_DRAG=false, PN_DRAG_PEND=false;
-  var PN_ORDEM_PADRAO=['resumo','noites','projetos','metas','planejado','conclusao','categorias','tempo','pontualidade','pulados','tags'];
+  var PN_ORDEM_PADRAO=['resumo','noites','projetos','metas','planejado','conclusao','categorias','tempo','pontualidade','pausas','pulados','tags'];
   /* v183: estado vazio claro (frase curta + dica pequena), sem cair no "mais" recolhido. */
   function vazioHtml(titulo, dica){ return '<div class="pnl-vazio"><b>'+titulo+'</b>'+(dica?'<span>'+dica+'</span>':'')+'</div>'; }
   /* v183: período escolhido por quadro (7 · 14 · 30 · 90 dias ou "Outro"), guardado no aparelho. */
-  var PER_OPTS=[7,14,30,90], PER_DEF={conclusao:14, pontualidade:30, pulados:30, tags:30};
+  var PER_OPTS=[7,14,30,90], PER_DEF={conclusao:14, pontualidade:30, pulados:30, tags:30, pausas:30};
   function perDias(k){ var d=PER_DEF[k]||30; try{ var v=+localStorage.getItem('agenda-per-'+k); return v>0 ? Math.min(365, v) : d; }catch(_){ return (state._per||{})[k]||d; } }
   function perSet(k, n){ n=Math.max(1, Math.min(365, Math.round(n)||0)); state._per=state._per||{}; state._per[k]=n; try{ localStorage.setItem('agenda-per-'+k, String(n)); }catch(_){} }
   function perCtlHtml(k, cur, opts, unit){
@@ -18739,7 +18830,7 @@ window.addEventListener('keydown', function(e){
   }
   function perDesde(n){ return addDays(todayStr(), -(n-1)); }
   function perBlocks(k){ var d=perDesde(perDias(k)), t=todayStr(); return state.metricsBlocks.filter(function(b){ return b.date>=d && b.date<=t; }); }
-  function perMaxDias(){ return Math.max(30, perDias('conclusao'), perDias('pontualidade'), perDias('pulados'), perDias('tags')); }
+  function perMaxDias(){ return Math.max(30, perDias('conclusao'), perDias('pontualidade'), perDias('pulados'), perDias('tags'), perDias('pausas')); }
   function wirePer(app){
     Array.prototype.forEach.call(app.querySelectorAll('.per-ctl'), function(c){
       var k=c.getAttribute('data-per');
@@ -18780,8 +18871,8 @@ window.addEventListener('keydown', function(e){
         '<div class="pnl-n"><b>'+(metas.length-feitas)+'</b><span>meta'+(metas.length-feitas===1?'':'s')+' em andamento'+(feitas?' · '+feitas+' concluída'+(feitas===1?'':'s'):'')+'</span></div>' +
       '</div></div></div></div>';
   }
-  var PNL_NOMES={resumo:'Resumo da semana', noites:'Suas noites', projetos:'Projetos', metas:'Metas', planejado:'Planejado e feito', conclusao:'Conclusão diária', categorias:'Por categoria', tempo:'Para onde foi o tempo', pontualidade:'Pontualidade', pulados:'O que não aconteceu', tags:'Horas por tag'};
-  var PNL_ICON={resumo:'week', noites:'routine', projetos:'pl-board', metas:'mv-metas', planejado:'plan', conclusao:'metrics', categorias:'categories', tempo:'focus', pontualidade:'ck-alarmes', pulados:'day', tags:'pages'};
+  var PNL_NOMES={resumo:'Resumo da semana', noites:'Suas noites', projetos:'Projetos', metas:'Metas', planejado:'Planejado e feito', conclusao:'Conclusão diária', categorias:'Por categoria', tempo:'Para onde foi o tempo', pontualidade:'Pontualidade', pausas:'Pausas', pulados:'O que não aconteceu', tags:'Horas por tag'};
+  var PNL_ICON={resumo:'week', noites:'routine', projetos:'pl-board', metas:'mv-metas', planejado:'plan', conclusao:'metrics', categorias:'categories', tempo:'focus', pontualidade:'ck-alarmes', pausas:'focus', pulados:'day', tags:'pages'};
   /* v183: no Painel, a lateral vira um índice dos quadros (na ordem que o Gabriel escolheu); tocar rola até o quadro. */
   function painelIndiceHtml(){
     return '<div class="sb-group" role="presentation"><span>Painel</span></div>' + painelOrdem().map(function(k){
@@ -19141,6 +19232,7 @@ window.addEventListener('keydown', function(e){
       categorias: '<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Esta semana por categoria</h2></div><div class="panel-body"><div class="sky-cat-grid">'+catHtml+'</div></div></div>',
       tempo: radarWeekHtml(todayW),
       pontualidade: punctualityHtml(),
+      pausas: pausasRollupHtml(),
       pulados: skipRollupHtml(),
       tags: tagRollupHtml()
     };
@@ -19389,6 +19481,27 @@ window.addEventListener('keydown', function(e){
         '</div></div>' : vazioHtml('Nenhum atraso acima de '+LATE_TOL_MIN+' min nesse período. 👏', '')) +
       '<div class="radar-foot">Blocos com horário que foram iniciados ou concluídos (compromissos fora). Antes de hoje o app não guardava o atraso no início — para esses, é estimado pelo horário de início e fica como "sem motivo".</div>' +
     '</div></div>';
+  }
+  /* v187: quanto tempo os blocos ficaram pausados e por quê (motivo pedido nas pausas de 10 min ou mais). */
+  function pausasRollupHtml(){
+    var n=perDias('pausas'), bl=perBlocks('pausas'), per={}, tot=0, qtd=0, longas=0, porCat={}, antigas=0;
+    bl.forEach(function(b){
+      if(b.pauses && b.pauses.length){
+        b.pauses.forEach(function(x){ if(!x.e) return; var m=Math.round((x.e-x.s)/60000); if(m<1) return;
+          var k=x.mot || (m>=PAUSA_MOTIVO_MIN?'sem':'curta'); if(!per[k]) per[k]={min:0, n:0}; per[k].min+=m; per[k].n++; tot+=m; qtd++; if(m>=PAUSA_MOTIVO_MIN) longas++;
+          var c=b.categoryId||'none'; porCat[c]=(porCat[c]||0)+m; });
+      } else if(b.pausedMs>=60000){ var m2=Math.round(b.pausedMs/60000); antigas+=m2; tot+=m2; }
+    });
+    var head='<div class="panel" style="margin-bottom:12px;"><div class="panel-head"><h2>Pausas</h2>'+perCtlHtml('pausas', n);
+    if(!tot) return head+'</div><div class="panel-body">'+vazioHtml('Nenhuma pausa nesse período.', 'Quando você pausa um bloco, cada pausa aparece aqui e na agenda (a parte hachurada).')+'</div></div>';
+    var cores={interrupcao:'#E39A2E', descanso:'var(--success)', comer:'#29A385', distracao:'var(--critical)', imprevisto:'#C0632F', outra:'var(--accent)', outro:'#8A8F98', sem:'color-mix(in srgb, var(--ink) 30%, transparent)', curta:'color-mix(in srgb, var(--ink) 18%, transparent)'};
+    var nome=function(k){ return k==='sem'?'Sem motivo':k==='curta'?'Curtas (<'+PAUSA_MOTIVO_MIN+' min)':pausaMotivo(k); };
+    var keys=Object.keys(per).sort(function(a,b){ return per[b].min-per[a].min; });
+    if(antigas){ per.antigas={min:antigas, n:0}; keys.push('antigas'); cores.antigas='color-mix(in srgb, var(--ink) 12%, transparent)'; }
+    var cols=pnColsHtml(keys.map(function(k){ return {label:k==='antigas'?'Sem registro':nome(k), title:(k==='antigas'?'Pausas de antes da v187':nome(k))+': '+fmtDuration(per[k].min)+(per[k].n?' em '+per[k].n+' pausa'+(per[k].n>1?'s':''):''), txt:fmtDuration(per[k].min), segs:[{v:per[k].min, color:cores[k]}]}; }));
+    var cats=Object.keys(porCat).sort(function(a,b){ return porCat[b]-porCat[a]; }).slice(0,4).map(function(c){ var ct=catById(c); return '<span class="pz-cat" style="--cc:'+(ct?ct.color:'#8A8F98')+'">'+escapeHtml(ct?ct.name:'Sem categoria')+' · '+fmtDuration(porCat[c])+'</span>'; }).join('');
+    return head+'<span class="mono" style="font-size:.7rem; color:var(--ink-soft); margin-left:auto;">'+fmtDuration(tot)+' pausadas'+(qtd?' · '+qtd+' pausa'+(qtd>1?'s':'')+' · média '+fmtDuration(Math.round((tot-antigas)/Math.max(qtd,1))):'')+'</span></div>' +
+      '<div class="panel-body"><div class="chart-sub">Tempo parado no meio dos blocos, somado por motivo. Pausas de '+PAUSA_MOTIVO_MIN+' min ou mais pedem o porquê quando você continua.'+(longas?' '+longas+' foram longas.':'')+'</div>'+cols+(cats?'<div class="pz-cats">'+cats+'</div>':'')+'</div></div>';
   }
   function skipRollupHtml(){
     var nS=perDias('pulados'), blS=perBlocks('pulados');
@@ -19836,7 +19949,7 @@ window.addEventListener('keydown', function(e){
     state.db.collection('blocks').doc(uid()).set({
       categoryId:catId||null, title:title||'', date:todayStr(), isLoose:true,
       plannedStart:null, plannedEnd:null, targetDurationMin:targetMin||null,
-      status:'running', actualStart:Date.now(), actualEnd:null, pausedAt:null, realStart:null, pausedMs:0,
+      status:'running', actualStart:Date.now(), actualEnd:null, pausedAt:null, realStart:null, pausedMs:0, pauses:[],
       overlapEatenMin:null, overlapAcknowledged:false, createdAt:Date.now(),
       tags: extra.tags||[], project: extra.project||'', note: extra.note||'',
       taskId: pnLinkPatch(extra.taskId).taskId, hasTask: pnLinkPatch(extra.taskId).hasTask
@@ -21436,6 +21549,7 @@ window.addEventListener('keydown', function(e){
     else if(m.type==='carryFwd') buildCarryFwdModal(modal, m);
     else if(m.type==='quick') buildQuickModal(modal, m);
     else if(m.type==='dayEvent') buildDayEventModal(modal, m);
+    else if(m.type==='pausa') buildPausaModal(modal, m);
   }
 
   function buildNightModal(modal, dstr){
@@ -21740,7 +21854,8 @@ window.addEventListener('keydown', function(e){
       var plannedLabel = b.isLoose ? (b.targetDurationMin?fmtDuration(b.targetDurationMin):'sem meta') : (b.plannedStart+' – '+b.plannedEnd);
       var plannedSub = plannedMs!=null ? fmtDuration(plannedMs/60000) : '';
       var realSub = fmtDuration(elapsedMs/60000) + (over && plannedMs!=null ? (' · +'+fmtDuration((elapsedMs-plannedMs)/60000)) : '');
-      body += boxPairHtml('Planejado', plannedLabel, plannedSub, 'Real', timeStr(new Date(b.actualStart))+' – '+(isPaused?'pausada':'agora'), realSub, over);
+      body += boxPairHtml('Planejado', plannedLabel, plannedSub, 'Real', timeStr(new Date(blocoInicioReal(b)))+' – '+(isPaused?'pausada':'agora'), realSub, over);
+      body += pausasLinhaHtml(b);
       if(isPaused){
         body += '<div class="detail-time" style="margin-top:8px; color:var(--warning); font-weight:700;">❚❚ pausada desde '+timeStr(new Date(b.pausedAt||Date.now()))+' — o tempo parado não conta como tempo trabalhado.</div>';
       } else if(over){
@@ -21792,7 +21907,7 @@ window.addEventListener('keydown', function(e){
         else if(delta>0) deltaHtml='<span class="badge '+(delta>20?'critical':'warning')+'">+'+delta+'min</span>';
         else deltaHtml='<span class="badge success">'+delta+'min</span>';
       }
-      body += '<div class="detail-time">Duração real: <b class="mono">'+fmtDuration(realMin)+'</b> '+deltaHtml+'</div>' +
+      body += '<div class="detail-time">Duração real: <b class="mono">'+fmtDuration(realMin)+'</b> '+deltaHtml+(b.pausedMs>=60000?' <span class="lay-stat">· trabalhando; parou '+fmtDuration(Math.round(b.pausedMs/60000))+'</span>':'')+'</div>' + pausasLinhaHtml(b) +
         '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
           '<button class="btn small ghost" data-act="adjust-open">✎ Ajustar duração real</button>' +
         '</div>';
@@ -21951,6 +22066,7 @@ window.addEventListener('keydown', function(e){
           state.forgotFor=null; completeWithDuration(b, forgotMins);
         }
         else if(act==='adjust-open'){ state.forgotFor=b.id; renderModalOnly(); }
+        else if(act==='pausa-mot'){ openModal({type:'pausa', id:b.id, idx:parseInt(btn.getAttribute('data-pausa-mot'),10)}); }
         else if(act==='adjust-cancel'){ state.forgotFor=null; renderModalOnly(); }
         else if(act==='adjust-pick'){ adjustDoneDuration(b, parseInt(btn.getAttribute('data-min'),10)); }
         else if(act==='adjust-exact'){
