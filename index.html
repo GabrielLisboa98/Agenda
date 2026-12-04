@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261204-1700';</script>
+<script>window.AGENDA_BUILD = '20261204-1800';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261204-1700"></script>
+<script src="cloud.js?v=20261204-1800"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1689,7 +1689,13 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 @media (max-width:560px){ .rt-grid{--lblw:132px;} .rt-lbl span{display:none;} .rt-estes{grid-template-columns:1fr;} }
 /* v190: Metas › Tempo — áreas, valores, arrastar, tabela */
 .tp-grip{cursor:grab; color:var(--ink-faint); font-size:1rem; padding:0 2px; touch-action:none; user-select:none;}
-.tp-card.tp-arr{pointer-events:none; opacity:.7; box-shadow:0 16px 34px -14px rgba(0,0,0,.4); transform:scale(1.02);}
+.ord-arr{pointer-events:none; position:relative; z-index:6; transition:none!important; box-shadow:0 22px 44px -16px rgba(0,0,0,.45), 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent)!important; background:linear-gradient(var(--glass-bg-strong, var(--surface)), var(--glass-bg-strong, var(--surface))), var(--sky-base, var(--bg))!important; border-radius:14px; cursor:grabbing;}
+.ord-box{user-select:none; -webkit-user-select:none;} body.ord-on, body.ord-on *{cursor:grabbing!important;}
+.ord-vaga{outline:2px dashed color-mix(in srgb, var(--accent) 40%, transparent); outline-offset:-2px;}
+.cat-grip{cursor:grab; color:var(--ink-faint); font-size:1rem; line-height:1; padding:6px 2px; touch-action:none; user-select:none; text-align:center;} .cat-grip:hover{color:var(--ink);}
+.cat-eh-area{display:inline-flex; align-items:center; gap:6px; font-size:.7222rem; font-weight:700; color:var(--ink-soft); padding:6px 10px; border-radius:999px; background:color-mix(in srgb, var(--ac, var(--accent)) 12%, transparent);} .cat-eh-area i{width:8px; height:8px; border-radius:50%; background:var(--ac, var(--accent));}
+.cat-row input[readonly]{cursor:default;}
+.tp-mig .panel-body{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.8333rem;} .tp-mig .panel-body>span{flex:1 1 260px;}
 .tp-area{margin-left:auto; font-style:normal; font-size:.6111rem; font-weight:700; padding:2px 8px; border-radius:999px; background:color-mix(in srgb, var(--ac) 22%, var(--surface-3)); color:color-mix(in srgb, var(--ac) 60%, var(--ink));}
 .tp-area.sem{--ac:#999; color:var(--ink-faint);}
 .tp-vals{display:flex; flex-wrap:wrap; gap:4px; align-items:center;} .tp-vals em{font-style:normal; font-size:.6111rem; font-weight:700; color:var(--ink-faint); margin-right:2px;}
@@ -1704,11 +1710,43 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .tp-cv-acts{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px;}
 .tp-th{display:none;}
 @media (min-width:900px){
-  .tp-th{display:grid; grid-template-columns:52px minmax(120px,1fr) 160px 250px 116px 44px 52px; gap:8px; padding:0 6px 6px; border-bottom:1px solid var(--border); font-size:.6111rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft);}
-  .tp-tabela .cat-row{display:grid!important; grid-template-columns:52px minmax(120px,1fr) 160px 250px 116px 44px 52px; gap:8px; align-items:center; padding:6px; border-bottom:1px solid var(--border-soft);}
+  .tp-th{display:grid; grid-template-columns:22px 40px minmax(150px,1.4fr) minmax(170px,1fr) minmax(196px,1fr) minmax(108px,.6fr) 40px 40px; gap:8px; padding:0 6px 6px; border-bottom:1px solid var(--border); font-size:.6111rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft);}
+  .tp-tabela .cat-row{display:grid!important; grid-template-columns:22px 40px minmax(150px,1.4fr) minmax(170px,1fr) minmax(196px,1fr) minmax(108px,.6fr) 40px 40px; gap:8px; align-items:center; padding:6px; border-bottom:1px solid var(--border-soft);}
   .tp-tabela .cat-row:nth-child(even){background:color-mix(in srgb, var(--ink) 3%, transparent);}
 }
+.tp-th .tp-th-m{display:flex; gap:6px; justify-content:center;} .tp-th .tp-th-m i{font-style:normal; width:58px; text-align:center;}
+.tp-th>span:nth-child(n+6){text-align:center;}
+@media (min-width:900px){
+  .tp-tabela .cat-row{padding:4px 8px!important; border-radius:12px;}
+  .tp-tabela .cat-row .goal-field-label{display:none;}
+  .tp-tabela .cat-row .goal-group, .tp-tabela .cat-row .appt-count, .tp-tabela .cat-row>.picker:nth-last-child(2), .tp-tabela .cat-row [data-act=del]{justify-self:center;}
+  .tp-tabela .cat-area{max-width:230px; width:100%;}
+  .tp-tabela .cat-eh-area{justify-self:start;}
+}
+@media (max-width:899px){
+  .tp-tabela .cat-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 4px;}
+  .tp-tabela .cat-row input[type=text]{flex:1 1 120px;}
+  .tp-tabela .cat-area{flex:1 1 100%;}
+  .tp-tabela .cat-row .goal-group{margin-left:0;}
+  .tp-tabela .cat-row .goal-field .goal-input{width:44px!important; min-height:32px;}
+  .tp-tabela .cat-row .goal-field-label{font-size:10px!important; letter-spacing:0;}
+  .tp-tabela .cat-row .goal-group{gap:4px;}
+  .tp-tabela .cat-row .appt-count{font-size:12px!important; height:26px;}
+  .tp-tabela .cat-row .appt-count{padding:0 8px;}
+  .tp-tabela .cat-row [data-act=del]{margin-left:auto; min-width:30px!important; min-height:30px!important; width:30px; height:30px; padding:0!important;}
+  .tp-tabela .cat-row .color-trigger{width:28px; height:28px;}
+}
 .tp-leg{display:grid; gap:6px; margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--surface-2); font-size:.7222rem; color:var(--ink-soft); line-height:1.45;} .tp-leg b{color:var(--ink);}
+.pn-why{display:flex; flex-wrap:wrap; gap:4px; align-items:center; text-align:left; font:inherit; font-size:.7222rem; border:0; padding:6px 10px; border-radius:12px; background:color-mix(in srgb, var(--pc, var(--accent)) 8%, transparent); color:var(--ink); cursor:pointer;}
+.pn-why em{font-style:normal; font-weight:800; font-size:.6111rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-right:4px;}
+.pn-why span{padding:2px 8px; border-radius:999px; background:var(--surface-2);}
+.pn-why.vazio{background:transparent; border:1px dashed var(--border); color:var(--accent); font-weight:700;}
+.pw-g{margin:0 0 10px;} .pw-t{font-size:.6667rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin:0 0 4px;}
+.pw-o{display:flex; gap:8px; align-items:flex-start; padding:6px 4px; font-size:.8333rem; border-radius:8px;} .pw-o input{margin-top:3px;}
+.pw-novo{margin-top:12px; padding-top:10px; border-top:1px solid var(--border-soft); display:flex; flex-direction:column; gap:8px;}
+.pw-novo input, .pw-novo select{font:inherit; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--ink);}
+.pw-sug{display:flex; flex-wrap:wrap; gap:6px;} .pw-sug button{font:inherit; font-size:.7222rem; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--ink); cursor:pointer;}
+.rt-bar.empurrada{box-shadow:0 0 0 2px color-mix(in srgb, #E39A2E 50%, transparent);}
 .pn-hub-buckets span{font-size:0.6667rem; color:var(--ink-soft); padding:2px 8px; border-radius:999px; background:var(--surface-3);}
 /* v186: fila de projetos — Foco (1) · Paralelo (2) · Depois (3). Foco ganha destaque, Depois fica compacto. */
 .pn-fq-top{display:flex; align-items:center; gap:8px; margin-left:auto;}
@@ -13147,7 +13185,7 @@ window.addEventListener('keydown', function(e){
     unsubPn = [
       db.collection('planPlans').onSnapshot(function(snap){
         PN.plans = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, name:v.name||'Sem nome', color:v.color||PN_PLAN_COLORS[0], order:v.order||0, labels:Array.isArray(v.labels)?v.labels:PN_DEFAULT_LABELS.slice(), categoryId:v.categoryId||null, createdAt:v.createdAt||'',
-          fila:PN_FILA[v.fila]?v.fila:'depois', filaOrd:typeof v.filaOrd==='number'?v.filaOrd:(v.order||0)+1000, rtIni:v.rtIni||'', rtFim:v.rtFim||'', urg:PN_URG[v.urg]?v.urg:'', rel:PN_REL[v.rel]?v.rel:'', esf:PN_ESF[v.esf]?v.esf:''}; })
+          fila:PN_FILA[v.fila]?v.fila:'depois', filaOrd:typeof v.filaOrd==='number'?v.filaOrd:(v.order||0)+1000, rtIni:v.rtIni||'', rtFim:v.rtFim||'', porques:Array.isArray(v.porques)?v.porques:[], urg:PN_URG[v.urg]?v.urg:'', rel:PN_REL[v.rel]?v.rel:'', esf:PN_ESF[v.esf]?v.esf:''}; })
           .sort(function(a,b){ return a.order-b.order || (a.createdAt<b.createdAt?-1:1); });
         PN.ready.plans = true; after();
       }, function(){ PN.ready.plans=true; after(); }),
@@ -13464,6 +13502,7 @@ window.addEventListener('keydown', function(e){
     var lst=pnFilaList(f);
     return '<div class="pn-hub-card fq-'+f+'" data-hub="'+p.id+'" draggable="true" tabindex="0" role="button" aria-label="Abrir '+escapeHtml(p.name)+'" style="--pc:'+p.color+'">' +
       '<span class="pn-hub-top">'+(f!=='depois'?'<span class="pn-fq-n" title="'+PN_FILA[f].label+' nº '+(idx+1)+'">'+(idx+1)+'</span>':'<i></i>')+'<b>'+escapeHtml(p.name)+'</b>'+(cat?'<em class="pn-fq-cat" style="--cc:'+cat.color+'" title="Categoria: os blocos deste plano contam em '+escapeHtml(cat.name)+'">'+escapeHtml(cat.name)+'</em>':'')+'</span>' +
+      pnPorqueHtml(p, f==='depois') +
       '<button type="button" class="pn-fq-tri" data-fq-edit="'+p.id+'" title="Urgência · relevância · esforço do projeto — toque para mudar">'+pnPlanTriHtml(p)+'<span class="pn-fq-pen">'+pnIc('edit')+'</span></button>' +
       (ed ? pnPlanEditHtml(p) : '') +
       (f!=='depois' && prox ? '<span class="pn-fq-prox"><span>Próxima tarefa</span><b>'+escapeHtml(prox.title)+'</b></span>' : '') +
@@ -13513,30 +13552,36 @@ window.addEventListener('keydown', function(e){
     Object.keys(cats).forEach(function(id){ var c=catById(id); if(!c) return; var m=catWeeklyGoalMin(c)||0; if(m>0){ tot+=m; nomes.push(c.name+' '+fmtDuration(m)); } });
     return {min: tot || 20*60, origem: tot ? nomes.join(' + ') : 'padrão 20h (defina metas de horas em Metas › Tempo)', padrao: !tot};
   }
-  /* Simulação semana a semana: faixa Foco (Foco e depois a fila do Depois, na ordem) e faixa Paralelo. Quando o Paralelo
-     acaba, a fatia dele vai para o Foco (a semana não fica ociosa). */
-  function rtPrevisao(){
+  /* Simulação semana a semana (v191: com ajustes empurrando, como no MS Project).
+     Duas faixas: Foco (os planos em Foco e, depois deles, a fila do Depois, NA ORDEM) e Paralelo. Cada faixa tem "vagas"
+     (Foco = nº de planos em Foco, mínimo 1; Paralelo = nº em Paralelo) e os planos ocupam as vagas em sequência — o próximo
+     só entra quando o anterior libera a vaga (término → início, a dependência padrão do MS Project).
+     Ajuste manual do Gabriel (arrastar/esticar a barra): rtIni = não começa antes dessa semana (a vaga fica parada
+     esperando, e por isso empurra quem vem depois); rtFim = espalha as horas que faltam até essa semana (ocupa a vaga
+     por mais tempo, empurrando os seguintes). semAjuste=true calcula a previsão "pura", que aparece tracejada. */
+  function rtPrevisao(semAjuste){
     var dv=pnDivisao(), C=rtCapacidade().min, capF=C*dv[0]/100, capP=C*dv[1]/100;
     var foco=pnFilaList('foco'), par=pnFilaList('paralelo'), dep=pnFilaList('depois');
-    var resto={}, res={}; PN.plans.forEach(function(p){ resto[p.id]=pnPlanRestanteMin(p); res[p.id]={ini:-1, fim:-1, sem:[]}; });
-    var filaF=foco.concat(dep).filter(function(p){ return resto[p.id]>0; }), filaP=par.filter(function(p){ return resto[p.id]>0; });
-    var slots=Math.max(1, foco.length);
-    for(var w=0; w<52 && (filaF.length||filaP.length); w++){
-      var cf=capF, cp=capP;
-      if(!filaP.length){ cf+=cp; cp=0; }
-      var usa=function(lista, cap, n){
-        var ativos=lista.slice(0, n), sobra=cap;
-        // divide igual; quem precisa de menos devolve a sobra aos outros
-        for(var it=0; it<3 && ativos.length && sobra>0.5; it++){
-          var cada=sobra/ativos.length; sobra=0;
-          ativos.forEach(function(p){ var g=Math.min(cada, resto[p.id]); if(g<=0) return; resto[p.id]-=g; res[p.id].sem[w]=(res[p.id].sem[w]||0)+g; if(res[p.id].ini<0) res[p.id].ini=w; sobra+=cada-g; });
-          ativos=ativos.filter(function(p){ return resto[p.id]>0.5; });
-        }
-        return sobra;
-      };
-      var sobraP=usa(filaP, cp, filaP.length); cf+=sobraP;
-      usa(filaF, cf, slots);
-      [filaF, filaP].forEach(function(L){ for(var i=L.length-1;i>=0;i--){ if(resto[L[i].id]<=0.5){ res[L[i].id].fim=w; L.splice(i,1); } } });
+    var resto={}, res={}, iniW={}, fimW={};
+    PN.plans.forEach(function(p){ resto[p.id]=pnPlanRestanteMin(p); res[p.id]={ini:-1, fim:-1, sem:[]};
+      if(!semAjuste){ iniW[p.id]=p.rtIni ? rtSemanaIdx(p.rtIni)-RT_ANTES : null; fimW[p.id]=p.rtFim ? rtSemanaIdx(p.rtFim)-RT_ANTES : null; } });
+    var faixas=[{fila:foco.concat(dep).filter(function(p){ return resto[p.id]>0; }), vagas:Math.max(1, foco.length), cap:capF},
+                {fila:par.filter(function(p){ return resto[p.id]>0; }), vagas:Math.max(1, par.length), cap:capP}];
+    for(var w=0; w<52 && (faixas[0].fila.length||faixas[1].fila.length); w++){
+      var sobraP=0;
+      faixas.forEach(function(F, fi){
+        var cap = F.cap + (fi===0 ? 0 : 0);
+        if(fi===1 && !F.fila.length) return;
+        var ativos=F.fila.slice(0, F.vagas), porVaga=cap/F.vagas;
+        ativos.forEach(function(p){
+          if(iniW[p.id]!=null && w<iniW[p.id]) return;               // ajustado para começar depois: a vaga espera
+          var quer = fimW[p.id]!=null && fimW[p.id]>=w ? resto[p.id]/(fimW[p.id]-w+1) : resto[p.id];
+          var g=Math.min(porVaga, quer, resto[p.id]); if(g<=0) return;
+          resto[p.id]-=g; res[p.id].sem[w]=(res[p.id].sem[w]||0)+g; if(res[p.id].ini<0) res[p.id].ini=w;
+        });
+        for(var i=F.fila.length-1;i>=0;i--){ if(resto[F.fila[i].id]<=0.5){ res[F.fila[i].id].fim=w; F.fila.splice(i,1); } }
+      });
+      if(!faixas[1].fila.length && faixas[1].cap>0){ faixas[0].cap+=faixas[1].cap; faixas[1].cap=0; }  // Paralelo acabou: a fatia vai para o Foco
     }
     return {res:res, capF:capF, capP:capP, C:C, foco:foco, par:par, dep:dep};
   }
@@ -13572,7 +13617,7 @@ window.addEventListener('keydown', function(e){
     var pct=metaMin?Math.min(100, Math.round(res*100/metaMin)):0;
     return '<div class="rt-este fq-'+f+'" style="--pc:'+p.color+'">' +
       '<div class="rt-este-k">'+PN_FILA[f].n+' · '+PN_FILA[f].label+' · meta '+fmtDuration(Math.round(metaMin))+' nesta semana</div>' +
-      '<div class="rt-este-n"><b>'+escapeHtml(p.name)+'</b>'+(cat?'<em class="pn-fq-cat" style="--cc:'+cat.color+'">'+escapeHtml(cat.name)+'</em>':'')+'</div>' +
+      '<div class="rt-este-n"><b>'+escapeHtml(p.name)+'</b>'+(cat?'<em class="pn-fq-cat" style="--cc:'+cat.color+'">'+escapeHtml(cat.name)+'</em>':'')+'</div>' + pnPorqueHtml(p, false) +
       (nx ? '<button class="rt-prox" data-rt-task="'+nx.t.id+'"><span>Próxima tarefa</span><b>'+escapeHtml(nx.t.title)+'</b><span class="rt-tris">'+pnTriHtmlTask(nx.t)+'</span><small><b>Por quê?</b> '+escapeHtml(nx.porque)+'</small></button>' : '<div class="rt-prox vazio">Sem tarefa aberta neste plano.</div>') +
       '<div class="rt-res"><span class="rt-ring" style="--p:'+pct+'"><i>'+pct+'%</i></span><span>Reservado <b>'+fmtDuration(Math.round(res))+'</b> de '+fmtDuration(Math.round(metaMin))+(falta>0?' · faltam '+fmtDuration(Math.round(falta)):' · meta da semana coberta ✓')+'</span>' +
         (nx && falta>0 ? '<button class="btn small" data-rt-res="'+nx.t.id+'">Reservar</button>' : '')+'</div>' +
@@ -13586,7 +13631,7 @@ window.addEventListener('keydown', function(e){
     return s; }
   function pnRoteiroHtml(){
     if(!PN.plans.length) return '<div class="pn-wrap"><div class="pn-empty"><h2>Roteiro</h2><p>Crie um plano em Meus planos para ver o roteiro.</p></div></div>';
-    var dv=pnDivisao(), cap=rtCapacidade(), pv=rtPrevisao(), foco=pv.foco, par=pv.par;
+    var dv=pnDivisao(), cap=rtCapacidade(), pv=rtPrevisao(), pv0=rtPrevisao(true), foco=pv.foco, par=pv.par;
     var este = foco.map(function(p){ return rtEsteCardHtml(p, 'foco', pv.capF/Math.max(1,foco.length)); }).concat(par.map(function(p){ return rtEsteCardHtml(p, 'paralelo', pv.capP/Math.max(1,par.length)); })).join('');
     var N=RT_ANTES+RT_SEMANAS, hoje=RT_ANTES;
     // cabeçalho das semanas
@@ -13607,18 +13652,21 @@ window.addEventListener('keydown', function(e){
     var ordem=foco.concat(par, pv.dep), linhas='';
     ordem.forEach(function(p){
       var f=pnFilaOf(p), r=pv.res[p.id], feito=rtFeitoPorSemana(p), resto=pnPlanRestanteMin(p);
+      var r0=pv0.res[p.id];
       var pi = r.ini>=0 ? r.ini+hoje : -1, pf = r.fim>=0 ? r.fim+hoje : (r.ini>=0 ? N+10 : -1);
-      var aj = !!(p.rtIni||p.rtFim), ai = p.rtIni ? rtSemanaIdx(p.rtIni) : pi, af = p.rtFim ? rtSemanaIdx(p.rtFim) : pf;
-      if(aj && ai<0 && pi<0){ ai=hoje; }
+      var bi = r0.ini>=0 ? r0.ini+hoje : -1, bf = r0.fim>=0 ? r0.fim+hoje : (r0.ini>=0 ? N+10 : -1);
+      var aj = !!(p.rtIni||p.rtFim), mudou = (pi!==bi || pf!==bf), emp = !aj && mudou && pi>bi ? pi-bi : 0;
+      var ai=pi, af=pf;
+      if(aj && ai<0 && p.rtIni){ ai=rtSemanaIdx(p.rtIni); af=p.rtFim?rtSemanaIdx(p.rtFim):ai; }
       var barra='';
       var mk=function(i0, i1, cls, txt, drag){ if(i0<0||i1<i0) return ''; var a=Math.max(0,i0), b=Math.min(N-1,i1); if(b<a) return '';
         if((b-a+1)*RT_W-6<150) cls+=' curta';
         return '<div class="rt-bar '+cls+'"'+(drag?' data-rt-bar="'+p.id+'" data-i0="'+i0+'" data-i1="'+i1+'"':'')+' style="left:'+(a*RT_W+3)+'px; width:'+((b-a+1)*RT_W-6)+'px">'+(i0<a?'<span class="rt-cut l">‹</span>':'')+'<span class="rt-bar-t">'+txt+'</span>'+(i1>b?'<span class="rt-cut r">›</span>':'')+(drag?'<span class="rt-h" data-rt-h="1" title="Puxe para mudar quando termina"></span>':'')+'</div>'; };
-      if(aj && pi>=0) barra+=mk(pi, pf, 'fantasma', '', false);
-      var txt = resto<=0 ? 'sem horas restantes' : (r.ini<0 && !aj ? '' : (f==='foco'?'Foco':f==='paralelo'?'Paralelo':'previsão')+' · faltam '+fmtDuration(Math.round(resto)) + (r.fim<0 && !aj ? ' · além de 1 ano' : ''));
-      barra+=mk(ai, af, 'fq-'+f+(aj?' ajustada':''), txt, true);
+      if(mudou && bi>=0) barra+=mk(bi, bf, 'fantasma', '', false);
+      var txt = resto<=0 ? 'sem horas restantes' : (ai<0 ? '' : (f==='foco'?'Foco':f==='paralelo'?'Paralelo':'previsão')+' · faltam '+fmtDuration(Math.round(resto)) + (emp?' · empurrado '+emp+' sem.':'') + (r.fim<0 && ai>=0 ? ' · além de 1 ano' : ''));
+      barra+=mk(ai, af, 'fq-'+f+(aj?' ajustada':'')+(emp?' empurrada':''), txt, true);
       var marcas=''; Object.keys(feito).forEach(function(i){ i=+i; if(i<0||i>=N) return; marcas+='<span class="rt-feito" style="left:'+(i*RT_W+RT_W/2)+'px" title="Feito na semana de '+fmtDateShort(rtSemanaData(i))+': '+fmtDuration(Math.round(feito[i]))+'">'+fmtDuration(Math.round(feito[i]))+'</span>'; });
-      var quando = aj ? 'ajustado: '+fmtDateShort(rtSemanaData(Math.max(0,ai)))+(af<N+10&&af>=0?' → '+fmtDateShort(addDays(rtSemanaData(af),6)):'') : r.ini<0 ? (resto<=0?'sem tarefas abertas':'sem previsão') : (r.ini===0?'agora':'começa ~'+fmtDateShort(rtSemanaData(pi)))+(r.fim>=0?' · termina ~'+fmtDateShort(addDays(rtSemanaData(pf),6)):'');
+      var quando = (aj?'ajustado · ':emp?'empurrado · ':'') + (ai<0 ? (resto<=0?'sem tarefas abertas':'sem previsão') : (ai===hoje?'agora':'começa ~'+fmtDateShort(rtSemanaData(ai)))+(af>=0&&af<N+10?' · termina ~'+fmtDateShort(addDays(rtSemanaData(af),6)):''));
       linhas+='<div class="rt-row"><div class="rt-lbl" style="--pc:'+p.color+'"><i></i><div><b data-rt-plan="'+p.id+'">'+escapeHtml(p.name)+'</b><span>'+(f!=='depois'?'<em class="sb-fq fq-'+f+'">'+PN_FILA[f].label+'</em> ':'')+quando+'</span>'+(aj?'<button class="rt-reset" data-rt-reset="'+p.id+'" title="Voltar para a previsão automática">↺ previsão</button>':'')+'</div></div>' +
         '<div class="rt-trk" style="width:'+(N*RT_W)+'px">'+barra+marcas+'</div></div>';
     });
@@ -13637,12 +13685,37 @@ window.addEventListener('keydown', function(e){
         '</div></div></section>' +
     '</div>';
   }
+  /* v191: o Assistente lê o Roteiro. O app manda um resumo em texto (o mesmo cálculo da tela) junto com a conversa;
+     a função "assistente" do Supabase acrescenta isso às instruções. Curto de propósito (cada palavra é paga). */
+  function rtResumoTexto(){
+    try{
+      if(!pnReady() || !PN.plans.length) return '';
+      var dv=pnDivisao(), pv=rtPrevisao(), cap=rtCapacidade(), L=[];
+      L.push('ROTEIRO DO PLANNER (hoje '+todayStr()+'). Capacidade de projetos: '+fmtDuration(pv.C)+'/semana ('+cap.origem+'); divisão Foco/Paralelo/Leves '+dv.join('/')+'.');
+      var linha=function(p, f, meta){
+        var nx=pnProximaTarefa(p), ws=pnPlanPorques(p).map(function(w){ return w.text; }), r=pv.res[p.id], resto=pnPlanRestanteMin(p);
+        var s='- ['+PN_FILA[f].label+'] '+p.name+': faltam '+fmtDuration(Math.round(resto));
+        if(meta!=null) s+=', meta desta semana '+fmtDuration(Math.round(meta))+', reservado '+fmtDuration(Math.round(rtReservadoSemana(p, RT_ANTES)));
+        if(r.ini>=0) s+=', previsão '+fmtDateShort(rtSemanaData(r.ini+RT_ANTES))+(r.fim>=0?' a '+fmtDateShort(addDays(rtSemanaData(r.fim+RT_ANTES),6)):' (mais de 1 ano)');
+        if(p.rtIni||p.rtFim) s+=' (ajustado à mão)';
+        if(nx) s+='. Próxima tarefa: "'+nx.t.title+'" (id '+nx.t.id+') — '+nx.porque;
+        if(ws.length) s+=' Por quê do projeto: '+ws.join('; ')+'.';
+        return s;
+      };
+      pv.foco.forEach(function(p){ L.push(linha(p,'foco', pv.capF/Math.max(1,pv.foco.length))); });
+      pv.par.forEach(function(p){ L.push(linha(p,'paralelo', pv.capP/Math.max(1,pv.par.length))); });
+      pv.dep.slice(0,8).forEach(function(p){ L.push(linha(p,'depois', null)); });
+      L.push('Regras: a ordem vem da fila (Foco, Paralelo, Depois); dentro do projeto, urgência+relevância, depois o que está em andamento, depois o mais leve. Sugira, não mude a fila sem pedir.');
+      return L.join('\n');
+    }catch(_){ return ''; }
+  }
   function pnRoteiroWire(app){
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-task]'), function(b){ b.onclick=function(){ pnOpenDetail ? pnOpenDetail(b.getAttribute('data-rt-task')) : null; }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-res]'), function(b){ b.onclick=function(e){ e.stopPropagation(); pnScheduleTask(b.getAttribute('data-rt-res')); }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-plan]'), function(b){ b.onclick=function(){ PN.planId=b.getAttribute('data-rt-plan'); pnStore('pn-plan', PN.planId); setView('pl-board'); }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-reset]'), function(b){ b.onclick=function(){ state.db.collection('planPlans').doc(b.getAttribute('data-rt-reset')).update({rtIni:'', rtFim:''}); }; });
     var fl=app.querySelector('#rt-fila'); if(fl) fl.onclick=function(){ setView('pl-plans'); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-pn-why]'), function(b){ b.onclick=function(){ openModal({type:'pnPorque', id:b.getAttribute('data-pn-why')}); }; });
     var dvb=app.querySelector('#rt-div'); if(dvb) dvb.onclick=function(){ state.rtDivEdit=!state.rtDivEdit; render(); };
     var x=app.querySelector('#fq-d-x'); if(x) x.onclick=function(){ state.rtDivEdit=false; render(); };
     var ok=app.querySelector('#fq-d-ok'); if(ok) ok.onclick=function(){
@@ -13666,6 +13739,41 @@ window.addEventListener('keydown', function(e){
         bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
       });
     });
+  }
+  /* v191 — Porquês do projeto. Pedido: cada plano do Planner com o seu "por quê" (às vezes é só dinheiro, às vezes está ligado
+     a algo maior). Usa os MESMOS porquês do Metas (vida/app.whys, por área da vida) — escolhe um existente ou cria um novo,
+     que passa a existir no Metas também. O plano guarda só os ids (planPlans.porques). */
+  function pnWhys(){ try{ var S=window.__metas&&window.__metas.data&&window.__metas.data(); return (S&&S.whys)||[]; }catch(_){ return []; } }
+  function pnPlanPorques(p){ var W=pnWhys(), by={}; W.forEach(function(w){ by[w.id]=w; }); return (p.porques||[]).map(function(id){ return by[id]; }).filter(Boolean); }
+  function pnPorqueHtml(p, curto){
+    var ws=pnPlanPorques(p);
+    if(!ws.length) return '<button class="pn-why vazio" data-pn-why="'+p.id+'">+ Por que este projeto?</button>';
+    return '<button class="pn-why" data-pn-why="'+p.id+'" title="Toque para mudar"><em>Por quê</em>'+ws.slice(0, curto?1:3).map(function(w){ return '<span>'+escapeHtml(w.text)+'</span>'; }).join('')+(curto&&ws.length>1?'<span>+'+(ws.length-1)+'</span>':'')+'</button>';
+  }
+  function buildPnPorqueModal(modal, m){
+    var p=pnPlanById(m.id); if(!p){ closeModal(); return; }
+    var W=pnWhys(), sel={}; (p.porques||[]).forEach(function(id){ sel[id]=1; });
+    var temas={}; W.forEach(function(w){ var t=w.tema||'Outros'; (temas[t]=temas[t]||[]).push(w); });
+    var areas=[]; try{ areas=(window.__metas.data().areas||[]).map(function(a){ return a.name; }); }catch(_){ }
+    var cat=catById(pnPlanCatId(p)), area=(cat&&cat.areaId&&tempoArea(cat))||null;
+    modal.innerHTML='<div class="modal-head"><h3>Por que “'+escapeHtml(p.name)+'”?</h3><button class="iconbtn" data-act="close">✕</button></div><div class="modal-body">' +
+      '<div class="detail-time" style="margin:-4px 0 12px;">Marque os porquês que valem para este projeto (são os mesmos do Metas). Pode ser só “ganhar dinheiro” — tudo bem.</div>' +
+      (W.length ? Object.keys(temas).map(function(t){ return '<div class="pw-g"><div class="pw-t">'+escapeHtml(t)+'</div>'+temas[t].map(function(w){ return '<label class="pw-o"><input type="checkbox" value="'+w.id+'"'+(sel[w.id]?' checked':'')+'> <span>'+escapeHtml(w.text)+'</span></label>'; }).join('')+'</div>'; }).join('') : '<div class="lay-tip">Você ainda não tem porquês no Metas. Crie o primeiro aqui embaixo.</div>') +
+      '<div class="pw-novo"><div class="pw-t">Novo porquê</div><div class="pw-sug">'+['Ganhar dinheiro','Construir meu portfólio','Aprender','Ajudar alguém que eu gosto','Reconhecimento pelo meu trabalho'].map(function(s){ return '<button type="button" data-pw-sug="'+escapeHtml(s)+'">'+escapeHtml(s)+'</button>'; }).join('')+'</div>' +
+        '<input type="text" id="pw-txt" maxlength="160" placeholder="ex.: ganhar dinheiro para a viagem de julho">' +
+        '<select id="pw-tema">'+areas.map(function(a){ return '<option'+(area&&area.name===a?' selected':'')+'>'+escapeHtml(a)+'</option>'; }).join('')+'<option value="Outros"'+(!areas.length?' selected':'')+'>Outros</option></select></div>' +
+      '<div class="modal-actions"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn primary" id="pw-ok">Salvar</button></div></div>';
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-act=close]'), function(b){ b.onclick=closeModal; });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-pw-sug]'), function(b){ b.onclick=function(){ modal.querySelector('#pw-txt').value=b.getAttribute('data-pw-sug'); modal.querySelector('#pw-txt').focus(); }; });
+    modal.querySelector('#pw-ok').onclick=async function(){
+      var ids=Array.prototype.filter.call(modal.querySelectorAll('.pw-o input'), function(i){ return i.checked; }).map(function(i){ return i.value; });
+      var txt=modal.querySelector('#pw-txt').value.trim();
+      if(txt){
+        var nid='w'+uid().slice(0,8), tema=modal.querySelector('#pw-tema').value||'Outros';
+        try{ var ref=state.db.collection('vida').doc('app'), snap=await ref.get(), S=(snap.exists&&snap.data())||{}; var whys=(S.whys||[]).concat([{id:nid, tema:tema, text:txt, values:[]}]); await ref.update({whys:whys}); ids.push(nid); }catch(_){ showToast('Não consegui salvar o porquê novo no Metas.', '⚠'); }
+      }
+      state.db.collection('planPlans').doc(p.id).update({porques:ids}); closeModal();
+    };
   }
   function pnPlansHubHtml(){
     var dv=pnDivisao(), total=PN.tasks.filter(function(t){ return t.status!=='ok'; }).length;
@@ -13694,6 +13802,7 @@ window.addEventListener('keydown', function(e){
       var mexe=function(d){ var p=pnPlanById(id), f=pnFilaOf(p), ids=pnFilaList(f).map(function(x){ return x.id; }), i=ids.indexOf(id), j=i+d; if(j<0||j>=ids.length) return; ids.splice(i,1); ids.splice(j,0,id); pnSalvarFila(f, ids); };
       if(up) up.onclick=function(){ mexe(-1); }; if(dn) dn.onclick=function(){ mexe(1); };
       var ed=c.querySelector('[data-fq-edit]'); if(ed) ed.onclick=function(){ PN.hubEdit = PN.hubEdit===id ? null : id; render(); };
+      var wy=c.querySelector('[data-pn-why]'); if(wy) wy.onclick=function(e){ e.stopPropagation(); openModal({type:'pnPorque', id:id}); };
       Array.prototype.forEach.call(c.querySelectorAll('select[data-pf]'), function(s){ s.onchange=function(){ var o={}; o[s.getAttribute('data-pf')]=s.value; state.db.collection('planPlans').doc(id).update(o); }; });
       /* Arrastar (PC): solta numa seção, na posição do cartão mais perto. No celular ficam os botões. */
       c.addEventListener('dragstart', function(e){ if(e.target.closest('select')){ e.preventDefault(); return; } PN.fqDrag=id; c.classList.add('fq-dragging'); try{ e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed='move'; }catch(_){ } });
@@ -13719,6 +13828,7 @@ window.addEventListener('keydown', function(e){
       '<div class="pn-menu-note">Categoria na Agenda</div>' +
       '<div style="padding:0 8px 8px;"><select id="pn-plan-cat" class="pn-plan-cat">'+state.categories.map(function(c){ return '<option value="'+c.id+'"'+(c.id===pnPlanCatId(plan)?' selected':'')+'>'+escapeHtml(c.name)+'</option>'; }).join('')+'</select>' +
       '<div class="pn-menu-note lay-tip" style="padding:5px 3px 0;">Blocos ligados às tarefas deste plano entram nessa categoria.</div></div>' +
+      '<button id="pn-plan-why">'+pnIc('flag')+'Por que este projeto?</button>' +
       '<button id="pn-plan-new">'+pnIc('plus')+'Novo plano</button>' +
       '<button class="danger" id="pn-plan-del">'+pnIc('trash')+'Excluir este plano</button>' +
     '</div>';
@@ -14124,6 +14234,7 @@ window.addEventListener('keydown', function(e){
     var pcat=app.querySelector('#pn-plan-cat'); if(pcat) pcat.onchange=function(){ state.db.collection('planPlans').doc(plan.id).update({categoryId:pcat.value}); showToast('Blocos de "'+plan.name+'" → '+((catById(pcat.value)||{}).name||''), '🗂'); };
     Array.prototype.forEach.call(app.querySelectorAll('[data-pc]'), function(b){ b.onclick=function(e){ e.stopPropagation(); state.db.collection('planPlans').doc(plan.id).update({color:b.getAttribute('data-pc')}); }; });
     var np=app.querySelector('#pn-plan-new'); if(np) np.onclick=function(e){ e.stopPropagation(); PN.pop=null; pnCreatePlan('Novo plano'); };
+    var pw=app.querySelector('#pn-plan-why'); if(pw) pw.onclick=function(e){ e.stopPropagation(); PN.pop=null; var pl=pnPlan(); render(); if(pl) openModal({type:'pnPorque', id:pl.id}); };
     var dp=app.querySelector('#pn-plan-del');
     if(dp){ wireArmConfirm(dp, 'Clique de novo para excluir tudo', function(){
       var id=plan.id; PN.pop=null;
@@ -15135,6 +15246,8 @@ window.addEventListener('keydown', function(e){
   function cfgApp(){ return isFloatView(state.view) ? (document.getElementById('fw-body')||document.getElementById('app')) : document.getElementById('app'); }
   function render(){
     if(PN_DRAG){ PN_DRAG_PEND=true; return; }   // arrastando um quadro do Painel: redesenhar agora derrubaria o arraste
+    if(document.body.classList.contains('ord-on')){ clearTimeout(state._ordR); state._ordR=setTimeout(render, 250); return; }  // v191: arrastando categoria
+    try{ catAreasMigrar(); }catch(_){ }
     var fv=isFloatView(state.view) ? state.view : null;
     if(fv){
       var under=state.floatUnder && !isFloatView(state.floatUnder) ? state.floatUnder : (state.lastAgendaView||'day');
@@ -18134,7 +18247,8 @@ window.addEventListener('keydown', function(e){
       row.querySelector('[data-act=del]').onclick=function(){ deleteCheck(id); };
       row.addEventListener('contextmenu', function(e){ e.preventDefault(); e.stopPropagation(); planCheckMenu(item, e.clientX, e.clientY); });
       var grip=row.querySelector('.drag-grip');
-      if(grip) wireListDrag(grip, {kind:'check', id:item.id, title:item.title, durMin:60, row:row});
+      // v191: o afazer arrastado para a grade vira bloco com o tempo que ele já tem ("quanto tempo leva"); sem tempo, 1h
+      if(grip) wireListDrag(grip, {kind:'check', id:item.id, title:item.title, durMin:(+item.est>0?+item.est:60), row:row});
     });
   }
 
@@ -21161,7 +21275,11 @@ window.addEventListener('keydown', function(e){
     AI.busy=true; aiSave(); aiDraw();
     try{
       try{ await C.sync.run(); }catch(_){ }   // sobe o que mudou aqui antes: a assistente lê a agenda do servidor
-      var r=await C.fn('assistente', {messages:c.api, modo:aiModo(), ultimo_nivel:c.nivel||''});
+      /* v191: o Roteiro vai junto da última mensagem como texto extra (assim não precisa mexer na função do Supabase).
+         Só na cópia enviada: o histórico salvo fica com a mensagem original. Custa poucos centavos de centavo no Haiku. */
+      var envio=c.api.slice(), ctxR=rtResumoTexto(), ult=envio[envio.length-1];
+      if(ctxR && ult && ult.role==='user' && typeof ult.content==='string') envio[envio.length-1]={role:'user', content:[{type:'text', text:ult.content}, {type:'text', text:'(Contexto automático do app — use se ajudar, não precisa citar)\n'+ctxR}]};
+      var r=await C.fn('assistente', {messages:envio, modo:aiModo(), ultimo_nivel:c.nivel||''});
       if(r && r.nivel) c.nivel=r.nivel;
       c.api=c.api.concat((r&&r.novas)||[]);
       c.log.push({w:'ai', t:(r&&r.texto)||'', a:(r&&r.acoes)||[], n:(r&&r.nivel)||''});
@@ -21251,8 +21369,10 @@ window.addEventListener('keydown', function(e){
     };
     var list=document.getElementById('cat-list');
     if(state.categories.length===0){ list.innerHTML='<div class="empty-hint">Nenhuma categoria ainda.</div>'; return; }
-    list.innerHTML = state.categories.map(function(c){
+    list.innerHTML = state.categories.slice().sort(function(a,b){ return (a.order||0)-(b.order||0); }).map(function(c){
+      var eh=catEhArea(c);
       return '<div class="cat-row" data-id="'+c.id+'">' +
+        '<span class="cat-grip" data-cat-grip title="Arraste para mudar a ordem" aria-label="Arrastar">⠿</span>' +
         '<div class="picker">' +
           '<button type="button" class="icon-trigger" data-act="icon-toggle" title="Ícone da categoria">'+(c.icon||'—')+'</button>' +
           '<div class="picker-pop icon-pop">' +
@@ -21260,8 +21380,9 @@ window.addEventListener('keydown', function(e){
             ICON_CHOICES.map(function(ic){ return '<button data-act="icon" data-icon="'+ic+'" class="'+(ic===c.icon?'sel':'')+'">'+ic+'</button>'; }).join('') +
           '</div>' +
         '</div>' +
-        '<input type="text" value="'+escapeHtml(c.name)+'" data-act="name">' +
-        '<select class="cat-area" data-act="area" title="Área da vida (Metas) que esta categoria representa">'+tempoAreaOpts(c.areaId)+'</select>' +
+        '<input type="text" value="'+escapeHtml(c.name)+'" data-act="name"'+(eh?' readonly title="É uma área da vida: o nome vem do Metas (mude lá)"':'')+'>' +
+        (eh ? '<span class="cat-eh-area" style="--ac:'+(eh.color||c.color)+'" title="Esta categoria é a própria área da vida"><i></i>Área da vida</span>'
+            : '<select class="cat-area" data-act="area" title="A qual área da vida esta categoria extra pertence (ex.: Sono → Saúde)">'+tempoAreaOpts(c.areaId)+'</select>') +
         '<div class="goal-group" title="Meta de horas por dia">' +
           '<div class="goal-field"><input type="number" class="goal-input" min="0" max="24" step="0.5" placeholder="0" title="Meta por dia útil (segunda a sexta), em horas" data-act="goal-weekday" value="'+(c.weekdayGoalMin?(c.weekdayGoalMin/60):'')+'"><span class="goal-field-label">seg-sex</span></div>' +
           '<div class="goal-field"><input type="number" class="goal-input" min="0" max="24" step="0.5" placeholder="0" title="Meta por dia de fim de semana (sábado e domingo), em horas" data-act="goal-weekend" value="'+(c.weekendGoalMin?(c.weekendGoalMin/60):'')+'"><span class="goal-field-label">sáb-dom</span></div>' +
@@ -21274,10 +21395,11 @@ window.addEventListener('keydown', function(e){
         '</div>' +
         '<button class="btn ghost small" data-act="del" title="Apagar esta categoria">✕</button></div>';
     }).join('');
+    arrastaOrdem(list, '.cat-row', '[data-cat-grip]', function(ids){ salvarOrdemCats(ids); });
     Array.prototype.forEach.call(list.querySelectorAll('.cat-row'), function(row){
       var id=row.getAttribute('data-id');
       var ar=row.querySelector('[data-act=area]'); if(ar) ar.addEventListener('change', function(){ state.db.collection('categories').doc(id).update({areaId:ar.value}); });
-      row.querySelector('[data-act=name]').addEventListener('change', function(e){ state.db.collection('categories').doc(id).update({name:e.target.value.trim()||'Categoria'}); });
+      row.querySelector('[data-act=name]').addEventListener('change', function(e){ if(e.target.readOnly) return; state.db.collection('categories').doc(id).update({name:e.target.value.trim()||'Categoria'}); });
       var acBtn=row.querySelector('[data-act=appt-counts]');
       if(acBtn) acBtn.addEventListener('click', function(){ var cur=catById(id); state.db.collection('categories').doc(id).update({apptCounts:!(cur&&cur.apptCounts)}); });
 
@@ -21356,10 +21478,13 @@ window.addEventListener('keydown', function(e){
     return '<svg class="tp-ring" viewBox="0 0 72 72" width="76" height="76"><circle cx="36" cy="36" r="30" fill="none" stroke="'+color+'" stroke-opacity=".2" stroke-width="8"/>'+arc+
       '<text x="36" y="39" text-anchor="middle" style="font:700 15px var(--sans)" fill="currentColor">'+label+'</text>'+(sub?'<text x="36" y="51" text-anchor="middle" style="font:600 7.5px var(--mono)" fill="currentColor" fill-opacity=".55">'+sub+'</text>':'')+'</svg>';
   }
+  /* v191: categoria que É uma área da vida (mesmo nome da área do Metas). Essas não escolhem área — elas são a área.
+     As demais (ex.: Sono) são extras e escolhem a área a que pertencem (Sono → Saúde). */
+  function catEhArea(c){ if(!c) return null; var A=tempoAreas(), n=normText(c.name||'').trim(); for(var i=0;i<A.length;i++) if(normText(A[i].name).trim()===n) return A[i]; return null; }
   function tempoS(){ try{ return (window.__metas && window.__metas.data && window.__metas.data()) || null; }catch(_){ return null; } }
   function tempoAreas(){ var S=tempoS(); return (S && S.areas) || []; }
-  function tempoArea(c){ var A=tempoAreas(); if(c.areaId){ for(var i=0;i<A.length;i++) if(A[i].id===c.areaId) return A[i]; } return null; }
-  function tempoAreaOpts(sel){ return '<option value="">— sem área (ex.: sono e descanso)</option>'+tempoAreas().map(function(a){ return '<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+escapeHtml(a.name)+'</option>'; }).join(''); }
+  function tempoArea(c){ var A=tempoAreas(), eh=catEhArea(c); if(eh) return eh; if(c.areaId){ for(var i=0;i<A.length;i++) if(A[i].id===c.areaId) return A[i]; } return null; }
+  function tempoAreaOpts(sel){ return '<option value="">— escolha a área</option>'+tempoAreas().map(function(a){ return '<option value="'+a.id+'"'+(a.id===sel?' selected':'')+'>'+escapeHtml(a.name)+'</option>'; }).join(''); }
   /* valores que a categoria serve = valores das metas (não concluídas) da área ligada */
   function tempoValoresDaCat(c){
     var S=tempoS(); if(!S) return []; var ids={}, out=[];
@@ -21391,7 +21516,7 @@ window.addEventListener('keydown', function(e){
     }
     var gs=tempoMetasDaCat(c), ar=tempoArea(c), vals=tempoValoresDaCat(c);
     return '<button class="tp-card" data-tp-cat="'+c.id+'" style="--vc:'+c.color+'">' +
-      '<span class="tp-top"><span class="tp-grip" data-tp-grip title="Arraste para mudar a ordem">⠿</span><span class="tp-ic">'+(c.icon||'●')+'</span><b>'+escapeHtml(c.name)+'</b>'+(ar?'<em class="tp-area" style="--ac:'+(ar.color||c.color)+'">'+escapeHtml(ar.name)+'</em>':'<em class="tp-area sem">sem área</em>')+'</span>' +
+      '<span class="tp-top"><span class="tp-grip" data-tp-grip title="Arraste para mudar a ordem">⠿</span><span class="tp-ic">'+(c.icon||'●')+'</span><b>'+escapeHtml(c.name)+'</b>'+(catEhArea(c)?'':ar?'<em class="tp-area" style="--ac:'+(ar.color||c.color)+'">em '+escapeHtml(ar.name)+'</em>':'<em class="tp-area sem">sem área</em>')+'</span>' +
       (vals.length?'<span class="tp-vals"><em>Serve a</em>'+vals.map(function(v){ return '<span>'+escapeHtml(v)+'</span>'; }).join('')+'</span>':'') +
       '<span class="tp-mid">'+ring+'<span class="tp-txt">'+num+'<span>'+sub+'</span></span></span>' +
       '<span class="tp-meta">'+meta+'</span>' +
@@ -21403,7 +21528,7 @@ window.addEventListener('keydown', function(e){
      na mesma categoria. As áreas que ainda não têm categoria ganham uma nova. Sono fica à parte ("sem área").
      Tudo numa ação só — Ctrl+Z desfaz. */
   var TEMPO_PALPITE=[[/estud|educa|curso|aula|leitur|aprend/,'educa'],[/trabalh|obra|projet|cliente|freela|escrit/,'trabalh'],[/lazer|recrea|divers|hobby|jogo|filme|serie/,'recrea'],
-    [/saud|exerc|treino|cross|academ|corrid|medic/,'saud'],[/famil|pais|irmao/,'famil'],[/amig/,'amiz'],[/espirit|orac|igrej|fe\b|medita/,'espirit'],
+    [/saud|exerc|treino|cross|academ|corrid|medic/,'saud'],[/famil|pais|irmao/,'famil'],[/amig|amiz/,'amiz'],[/espirit|orac|igrej|fe\b|medita/,'espirit'],
     [/estet|arte|desenh|pintur|musica|criat/,'estet'],[/comunid|volunt/,'comunid'],[/casa|ambient|organiz|limpez/,'ambient'],[/namor|relac|parceir/,'relac'],[/filh|parental/,'parental']];
   function tempoPalpite(nome){
     var n=normText(nome||''), A=tempoAreas(); if(/sono|dormir|descans/.test(n)) return '';
@@ -21437,24 +21562,112 @@ window.addEventListener('keydown', function(e){
       state.tpConv=false; showToast('Categorias ligadas às áreas da vida.', '✓');
     };
   }
-  /* arrastar os cartões para mudar a ordem (vale também na lista de categorias e no resto do app) */
-  function tempoDragWire(app){
-    var grid=app.querySelector('.tp-grid'); if(!grid) return;
-    Array.prototype.forEach.call(grid.querySelectorAll('[data-tp-grip]'), function(gr){
+  /* v191 — arrastar para mudar a ordem, com animação (pedido do Gabriel: "falta uma animaçãozinha melhor").
+     Técnica FLIP: o item segurado segue o dedo/mouse (levantado, com sombra) e os vizinhos DESLIZAM para abrir a vaga,
+     em vez de pular. Serve para os cartões (grade) e para as linhas da tabela "Editar categorias".
+     Sem pointer capture: mover o item no DOM soltaria a captura — por isso os eventos ficam na janela. */
+  function arrastaOrdem(box, itemSel, gripSel, onFim){
+    if(!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll(gripSel), function(gr){
+      gr.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); });
       gr.addEventListener('pointerdown', function(e){
-        e.preventDefault(); e.stopPropagation(); var card=gr.closest('.tp-card'); if(!card) return;
-        dragActive=true; card.classList.add('tp-arr');  // sem pointer capture: mover o cartão no DOM soltaria a captura
-        var mv=function(ev){ var el=document.elementFromPoint(ev.clientX, ev.clientY), alvo=el&&el.closest('.tp-card');
-          if(alvo && alvo!==card && alvo.parentNode===grid){ var r=alvo.getBoundingClientRect(), antes=(ev.clientY<r.top+r.height/2) || (ev.clientY<r.bottom && ev.clientX<r.left+r.width/2);
-            grid.insertBefore(card, antes?alvo:alvo.nextSibling); } };
-        var up=function(){ window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); card.classList.remove('tp-arr'); dragActive=false;
-          var ids=Array.prototype.map.call(grid.querySelectorAll('.tp-card'), function(x){ return x.getAttribute('data-tp-cat'); });
-          ids.forEach(function(id, i){ var c=catById(id); if(c && c.order!==i) state.db.collection('categories').doc(id).update({order:i}); });
-          setTimeout(render, 30); };
+        if(e.button>0) return;
+        var item=gr.closest(itemSel); if(!item || item.parentNode!==box) return;
+        e.preventDefault(); e.stopPropagation();
+        var r0=item.getBoundingClientRect(), offX=e.clientX-r0.left, offY=e.clientY-r0.top, lx=e.clientX, ly=e.clientY, mexeu=false, anim=[];
+        var irmaos=function(){ return Array.prototype.filter.call(box.children, function(x){ return x!==item && x.matches(itemSel); }); };
+        var segue=function(){ item.style.transform='none'; var r=item.getBoundingClientRect(); item.style.transform='translate('+(lx-offX-r.left)+'px,'+(ly-offY-r.top)+'px) scale(1.02)'; };
+        var flip=function(mudar){
+          var ir=irmaos(), antes=ir.map(function(x){ return x.getBoundingClientRect(); });
+          mudar();
+          ir.forEach(function(x, k){ var a=antes[k], b2=x.getBoundingClientRect(), dx=a.left-b2.left, dy=a.top-b2.top; if(!dx && !dy) return;
+            x.style.transition='none'; x.style.transform='translate('+dx+'px,'+dy+'px)'; void x.offsetWidth;
+            x.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)'; x.style.transform='';
+            x.__ordAte=Date.now()+260; anim.push(x); });
+        };
+        var tm=null;
+        var mv=function(ev){
+          lx=ev.clientX; ly=ev.clientY;
+          if(!mexeu){ if(Math.abs(lx-e.clientX)<4 && Math.abs(ly-e.clientY)<4) return; mexeu=true; dragActive=true; item.classList.add('ord-arr'); box.classList.add('ord-box'); document.body.classList.add('ord-on');
+            tm=setInterval(checa, 90); }  // confere de novo mesmo parado: o vizinho que ainda deslizava pode virar alvo
+          checa();
+        };
+        var checa=function(){
+          // perto da borda da tela, rola sozinho (lista maior que a tela, celular)
+          var vh=window.innerHeight, sc=document.scrollingElement, cont=box.closest('.main, #app, .app-main') || sc;
+          var passo = ly<90 ? -14 : ly>vh-70 ? 14 : 0; if(passo){ (cont.scrollBy?cont:sc).scrollBy(0, passo); if(cont!==sc) sc.scrollBy(0, passo); }
+          var el=document.elementFromPoint(lx, ly), alvo=el && el.closest && el.closest(itemSel);
+          // um vizinho ainda deslizando não conta como alvo (senão ele volta e a lista "pisca")
+          if(alvo && alvo!==item && alvo.parentNode===box && !(alvo.__ordAte>Date.now())){
+            var lst=Array.prototype.slice.call(box.children), ia=lst.indexOf(item), ib=lst.indexOf(alvo);
+            flip(function(){ box.insertBefore(item, ib>ia ? alvo.nextSibling : alvo); });
+          }
+          segue();
+        };
+        var up=function(){
+          clearInterval(tm); if(mexeu) checa();
+          window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+          document.body.classList.remove('ord-on');
+          if(!mexeu) return;
+          // pousa: volta deslizando para a vaga
+          item.style.transition='transform .2s cubic-bezier(.2,.8,.2,1)'; item.style.transform='';
+          setTimeout(function(){ item.classList.remove('ord-arr'); box.classList.remove('ord-box'); item.style.transition=''; anim.concat([item]).forEach(function(x){ x.style.transition=''; x.style.transform=''; });
+            dragActive=false;
+            var ids=Array.prototype.filter.call(box.children, function(x){ return x.matches(itemSel); }).map(function(x){ return x.getAttribute('data-id') || x.getAttribute('data-tp-cat'); });
+            if(onFim) onFim(ids); }, 210);
+        };
         window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
       });
-      gr.addEventListener('click', function(e){ e.stopPropagation(); });
     });
+  }
+  function salvarOrdemCats(ids){
+    ids.forEach(function(id, i){ var c=catById(id); if(c && c.order!==i) state.db.collection('categories').doc(id).update({order:i}); });
+    setTimeout(render, 30);
+  }
+  function tempoDragWire(app){ arrastaOrdem(app.querySelector('.tp-grid'), '.tp-card', '[data-tp-grip]', salvarOrdemCats); }
+
+  /* v191 — "deixe as categorias iguais às áreas da vida" (Gabriel, 04/12). Uma vez só por conta: cada área do Metas
+     passa a ter a sua categoria. Se já existe uma categoria com o mesmo nome, ela é ligada; se existe uma parecida
+     (Estudo → Educação), ela é RENOMEADA (os blocos antigos continuam nela); se não existe, é criada. As que sobram
+     (Sono, Pessoal…) ficam como extras e escolhem a área a que pertencem. Guarda como era em settings/catAreas para o
+     botão "Desfazer a troca". */
+  function catAreasMigrar(){
+    if(state.catMigOk || !state.db || !state.categories || !state.categories.length) return;
+    var A=tempoAreas(); if(A.length<2) return;
+    state.catMigOk=true;
+    state.db.collection('settings').doc('catAreas').get().then(function(s){
+      var d=s && s.exists ? s.data() : null; state.catAreasDoc=d;
+      if(d && d.feito) return;
+      var cats=state.categories.slice().sort(function(a,b){ return (a.order||0)-(b.order||0); }), usada={}, prev=[], criadas=[], feitas={};
+      var nn=function(x){ return normText(x||'').trim(); };
+      A.forEach(function(a){ var c=cats.filter(function(x){ return !usada[x.id] && nn(x.name)===nn(a.name); })[0]; if(!c) return;
+        usada[c.id]=1; feitas[a.id]=1; if(c.areaId!==a.id){ prev.push({id:c.id, name:c.name, areaId:c.areaId||''}); state.db.collection('categories').doc(c.id).update({areaId:a.id}); } });
+      A.forEach(function(a){ if(feitas[a.id]) return;
+        var c=cats.filter(function(x){ return !usada[x.id] && tempoPalpite(x.name)===a.id; })[0];
+        if(c){ usada[c.id]=1; prev.push({id:c.id, name:c.name, areaId:c.areaId||''}); state.db.collection('categories').doc(c.id).update({name:a.name, areaId:a.id}); return; }
+        var id=uid(); criadas.push(id);
+        state.db.collection('categories').doc(id).set({name:a.name, color:a.color||COLOR_SWATCHES[(cats.length+criadas.length)%COLOR_SWATCHES.length], icon:null, order:cats.length+criadas.length, areaId:a.id});
+      });
+      var doc={feito:true, em:Date.now(), prev:prev, criadas:criadas, fechado:!(prev.length||criadas.length)};
+      state.catAreasDoc=doc; state.db.collection('settings').doc('catAreas').set(doc);
+      if(prev.length||criadas.length) showToast('Categorias agora são as áreas da vida.', '✓');
+      render();
+    }).catch(function(){ state.catMigOk=false; });
+  }
+  function catMigBannerHtml(){
+    var d=state.catAreasDoc; if(!d || !d.feito || d.fechado) return '';
+    var ren=(d.prev||[]).filter(function(p){ var c=catById(p.id); return c && c.name!==p.name; }).map(function(p){ var c=catById(p.id); return escapeHtml(p.name)+' → '+escapeHtml(c.name); });
+    return '<div class="panel tp-mig"><div class="panel-body"><span><b>Suas categorias agora são as áreas da vida.</b> '+(ren.length?'Renomeadas: '+ren.join(', ')+'. ':'')+((d.criadas||[]).length?'Criadas: '+(d.criadas||[]).map(function(id){ var c=catById(id); return c?escapeHtml(c.name):''; }).filter(Boolean).join(', ')+'. ':'')+'Extras como Sono escolhem a área na tabela abaixo.</span>' +
+      '<button class="btn small" id="mig-ok">Ok</button><button class="btn small ghost" id="mig-undo">Desfazer a troca</button></div></div>';
+  }
+  function catMigWire(app){
+    var d=state.catAreasDoc, ref=state.db && state.db.collection('settings').doc('catAreas');
+    var ok=app.querySelector('#mig-ok'); if(ok) ok.onclick=function(){ d.fechado=true; ref.set(d); render(); };
+    var un=app.querySelector('#mig-undo'); if(un) un.onclick=function(){
+      (d.prev||[]).forEach(function(p){ state.db.collection('categories').doc(p.id).update({name:p.name, areaId:p.areaId||''}); });
+      var usadas={}; (state.metricsRaw||[]).concat(state.weekBlocks||[]).forEach(function(b){ usadas[b.categoryId]=1; });
+      (d.criadas||[]).forEach(function(id){ if(!usadas[id]) state.db.collection('categories').doc(id).delete(); });
+      d.fechado=true; d.desfeito=true; ref.set(d); showToast('Categorias voltaram como eram.', '↺'); render(); };
   }
   function renderTempo(app){
     var monday=startOfWeek(state.selectedDate), perCat={};
@@ -21467,17 +21680,18 @@ window.addEventListener('keydown', function(e){
     app.innerHTML='<div class="tp-wrap">' +
       '<div class="tp-head"><div><h1>Metas de tempo</h1><p>Quanto da sua semana vai para cada parte da vida. É o que a Agenda reserva e o Painel mede — semana de '+longDateLabel(monday)+'.</p></div>' +
         '<div class="tp-sum"><b>'+batidas+'</b><span>de '+comMeta.length+' metas batidas<br>nesta semana</span></div></div>' +
-      (state.tpConv ? tempoConvHtml() : (tempoAreas().length && state.categories.some(function(c){ return !c.areaId && !/sono|dormir|descans/.test(normText(c.name)); }) ? '<div class="panel tp-conv-cta"><div class="panel-body"><span><b>Suas categorias ainda não estão ligadas às 12 áreas da vida.</b> Troque de uma vez (nada é apagado).</span><button class="btn small primary" id="tp-conv">Trocar pelas áreas</button></div></div>' : '')) +
+      catMigBannerHtml() +
+      (state.tpConv ? tempoConvHtml() : (state.catAreasDoc && state.catAreasDoc.feito && tempoAreas().some(function(a){ return !state.categories.some(function(c){ return catEhArea(c)===a; }); }) ? '<div class="panel tp-conv-cta"><div class="panel-body"><span><b>Suas categorias ainda não estão ligadas às 12 áreas da vida.</b> Troque de uma vez (nada é apagado).</span><button class="btn small primary" id="tp-conv">Trocar pelas áreas</button></div></div>' : '')) +
       '<div class="tp-grid">'+cats.slice().sort(function(a,b){ return (a.order||0)-(b.order||0); }).map(function(c){ return tempoCardHtml(c, perCat, monday); }).join('')+'</div>' +
       weekPieHtml() +
       '<div class="panel tp-edit" id="tp-edit"><div class="panel-head"><h2>Editar categorias e metas</h2><button class="btn small" id="cat-add" title="Nova categoria">+ Nova categoria</button></div>' +
-        '<div class="panel-body"><div class="tp-th" aria-hidden="true"><span>Ícone</span><span>Nome</span><span>Área da vida</span><span>Meta: horas por dia (seg–sex · sáb–dom) ou vezes por semana</span><span>Compromissos</span><span>Cor</span><span>Apagar</span></div><div id="cat-list" class="tp-tabela"></div>' +
-        '<div class="tp-leg"><div><b>Área da vida</b> — a área do Metas que a categoria representa; é por ela que o cartão mostra as metas e os valores ligados. Categoria nova: escolha a área aqui.</div>' +
+        '<div class="panel-body"><div class="tp-th" aria-hidden="true"><span></span><span>Ícone</span><span>Nome</span><span>Área da vida</span><span class="tp-th-m" title="Meta: horas por dia útil, horas por dia de fim de semana, ou vezes por semana"><i>h seg–sex</i><i>h sáb–dom</i><i>×/sem.</i></span><span>Compromisso</span><span>Cor</span><span></span></div><div id="cat-list" class="tp-tabela"></div>' +
+        '<div class="tp-leg"><div><b>⠿</b> — segure e arraste para mudar a ordem. <b>Área da vida</b> — as categorias com o nome de uma área <b>são</b> a área (o nome vem do Metas). Uma categoria extra (ex.: Sono) escolhe a área a que pertence (Sono → Saúde); é por ela que aparecem as metas e os valores ligados.</div>' +
         '<div><b>Meta</b> — horas por dia útil e por dia de fim de semana <b>ou</b> quantas vezes por semana (ex.: 3 treinos). Preencha um dos dois jeitos.</div>' +
         '<div><b>📍 Compromissos — conta / não conta</b> — bloco marcado como compromisso (hora marcada, ex.: aula, consulta) entra ou não na meta de horas desta categoria.</div>' +
         '<div><b>Cor</b> — a bolinha muda a cor da categoria na agenda. <b>✕ Apagar</b> — apaga a categoria (pede confirmação; Ctrl+Z desfaz).</div></div></div></div>' +
     '</div>';
-    catListWire(); tempoDragWire(app); tempoConvWire(app);
+    catListWire(); tempoDragWire(app); tempoConvWire(app); catMigWire(app);
     var cv=app.querySelector('#tp-conv'); if(cv) cv.onclick=function(){ state.tpConv=true; render(); };
     Array.prototype.forEach.call(app.querySelectorAll('[data-tp-cat]'), function(b){ b.onclick=function(){
       var row=app.querySelector('.cat-row[data-id="'+b.getAttribute('data-tp-cat')+'"]'); if(!row) return;
@@ -21894,6 +22108,7 @@ window.addEventListener('keydown', function(e){
     else if(m.type==='quick') buildQuickModal(modal, m);
     else if(m.type==='dayEvent') buildDayEventModal(modal, m);
     else if(m.type==='pausa') buildPausaModal(modal, m);
+    else if(m.type==='pnPorque') buildPnPorqueModal(modal, m);
   }
 
   function buildNightModal(modal, dstr){
