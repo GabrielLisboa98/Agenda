@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261204-1615';</script>
+<script>window.AGENDA_BUILD = '20261204-1700b';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261204-1615"></script>
+<script src="cloud.js?v=20261204-1700b"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1656,12 +1656,12 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .rt-trk{position:relative; flex:none;}
 .rt-cab{min-height:38px;}
 .rt-wks{display:flex; height:100%;}
-.rt-wk{flex:none; width:64px; display:flex; flex-direction:column; justify-content:flex-end; padding:0 0 4px 6px; border-left:1px solid var(--border-soft); font-size:.6111rem; color:var(--ink-soft);}
+.rt-wk{flex:none; width:var(--rw,64px); position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:0 0 4px 6px; border-left:1px solid var(--border-soft); font-size:.6111rem; color:var(--ink-soft);}
 .rt-wk b{font-size:.8333rem; color:var(--ink);} .rt-wk span{text-transform:capitalize; font-weight:700; min-height:1em;}
 .rt-wk.passado b{color:var(--ink-faint);} .rt-wk.hoje b{color:var(--accent);}
 .rt-caprow{min-height:128px;}
 .rt-caps{display:flex; height:100%; align-items:flex-end; padding-bottom:6px;}
-.rt-cap{flex:none; width:64px; display:flex; flex-direction:column; align-items:center; gap:2px;}
+.rt-cap{flex:none; width:var(--rw,64px); display:flex; flex-direction:column; align-items:center; gap:2px;}
 .rt-cap-v{font:700 .5556rem/1 var(--mono); color:var(--ink-soft); min-height:.7rem;}
 .rt-cap-c{position:relative; width:26px; display:flex; flex-direction:column; justify-content:flex-end; border-radius:6px; background:color-mix(in srgb, var(--ink) 5%, transparent); overflow:visible;}
 .rt-cap-c i{display:block; width:100%;} .rt-cap-c i:last-of-type{border-radius:6px 6px 0 0;} .rt-cap-c i.d:first-child{border-radius:0 0 6px 6px;}
@@ -1682,6 +1682,33 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .rt-feito{position:absolute; top:4px; transform:translateX(-50%); font:700 .5556rem/1 var(--mono); padding:2px 5px; border-radius:999px; background:var(--success); color:#fff; z-index:2; white-space:nowrap;}
 .rt-hoje{position:absolute; top:0; bottom:0; width:0; border-left:2px solid var(--critical); z-index:2; pointer-events:none;}
 .rt-hoje span{position:absolute; top:2px; left:-16px; font-size:.5556rem; font-weight:800; color:#fff; background:var(--critical); padding:1px 5px; border-radius:4px;}
+.rt-tl-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 2px 8px;}
+.rt-zoom{display:inline-flex; padding:3px; border-radius:999px; background:var(--surface-2); gap:2px;}
+.rt-zoom button{border:0; background:transparent; font:inherit; font-size:.7222rem; font-weight:700; padding:5px 12px; border-radius:999px; color:var(--ink-soft); cursor:pointer;}
+.rt-zoom button.on{background:var(--glass-bg-strong, var(--surface)); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12);}
+.rt-tl-bar .lay-tip{flex:1 1 220px;}
+.rt-scroll{position:relative; -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 90px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 90px), transparent); overscroll-behavior-x:contain;}
+.rt-guias{position:absolute; top:0; bottom:0; left:var(--lblw); pointer-events:none; z-index:0;
+  background-image:repeating-linear-gradient(to right, color-mix(in srgb, var(--ink) 9%, transparent) 0 1px, transparent 1px var(--rw));}
+.rt-grid.z-dia .rt-guias{background-image:repeating-linear-gradient(to right, color-mix(in srgb, var(--ink) 14%, transparent) 0 1px, transparent 1px var(--rw)), repeating-linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 0 1px, transparent 1px calc(var(--rw) / 7));}
+.rt-fds{position:absolute; top:0; bottom:0; background:color-mix(in srgb, var(--ink) 3.5%, transparent);}
+.rt-mesl{position:absolute; top:0; bottom:0; border-left:1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);}
+.rt-wk-d{display:flex; margin-top:2px;} .rt-wk-d i{flex:1; font-style:normal; text-align:center; font-size:.5556rem; line-height:1.15; color:var(--ink-soft);} .rt-wk-d i b{display:block; font-size:.7222rem; color:var(--ink);}
+.rt-wk-d i.fds{color:var(--ink-faint);} .rt-wk-d i.hj b{color:#fff; background:var(--critical); border-radius:6px; margin:0 3px;}
+.rt-grid.z-dia .rt-wk{padding-left:0;} .rt-grid.z-dia .rt-wk>span{padding-left:6px;} .rt-grid.z-dia .rt-wk>b{display:none;}
+.rt-grid.z-mes .rt-wk{padding-left:2px; border-left-color:transparent;} .rt-grid.z-mes .rt-wk b{font-size:.5556rem; color:var(--ink-faint);} .rt-grid.z-mes .rt-wk span{white-space:nowrap; overflow:visible;}
+.rt-grid.z-mes .rt-cap-c{width:12px;} .rt-grid.z-mes .rt-cap-v{display:none;} .rt-grid.z-mes .rt-feito{font-size:0; width:8px; height:8px; padding:0;}
+.rt-bar-d{font:600 .6111rem/1 var(--mono); opacity:.8; margin-right:2px;}
+.rt-abre{flex:none; width:22px; height:30px; border:0; border-radius:6px; background:color-mix(in srgb, var(--pc) 22%, transparent); color:var(--ink); font-size:.75rem; cursor:pointer; padding:0;}
+.rt-sub{min-height:34px; background:color-mix(in srgb, var(--ink) 2.5%, transparent);} .rt-sub .rt-lbl{padding-left:22px;} .rt-sub .rt-lbl b{font-size:.7222rem; font-weight:600;} .rt-sub .rt-lbl span{font-size:.5833rem;}
+.rt-n{flex:none; font-style:normal; font:800 .6111rem/1 var(--mono); width:18px; height:18px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--pc) 25%, transparent);}
+.rt-tbar{top:7px; height:18px; cursor:default; font-size:.6111rem; opacity:.85;}
+.rt-acordo{margin:0 0 14px;} .rt-acordo .panel-body{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; font-size:.7778rem;} .rt-acordo .panel-body>span{flex:1 1 320px;}
+.rt-acordo-l{flex:1 1 100%; display:grid; gap:2px; max-height:220px; overflow:auto; font:600 .6667rem/1.5 var(--mono); color:var(--ink-soft);}
+.rt-tip{position:fixed; z-index:60; max-width:320px; padding:12px 14px; border-radius:14px; background:var(--glass-bg-strong, var(--surface)); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border:1px solid var(--glass-border, var(--border)); box-shadow:0 18px 40px -16px rgba(0,0,0,.45); font-size:.7222rem; line-height:1.45; color:var(--ink); pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s;}
+.rt-tip.on{opacity:1; transform:none;}
+.rt-tip h4{margin:0 0 4px; font-size:.8333rem;} .rt-tip .k{display:block; font-size:.6111rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-top:7px;}
+.rt-tip .dt{font-family:var(--mono); font-weight:700;}
 .rt-ed{margin:0 0 14px; padding:12px; border-radius:14px; background:var(--surface-2);}
 .rt-atalho .panel-body{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:.7778rem;}
 .rt-at-t{font-weight:700;} .rt-at-i{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:color-mix(in srgb, var(--pc) 12%, var(--surface-2));}
@@ -13360,7 +13387,7 @@ window.addEventListener('keydown', function(e){
     if(!pnReady()){ app.innerHTML='<div class="panel"><div class="panel-body empty-hint">Carregando o Planner…</div></div>'; return; }
     var plan = pnPlan();
     if(PN.view==='plans'){ app.innerHTML=pnPlansHubHtml(); pnWirePlansHub(app); return; }
-    if(PN.view==='roteiro'){ var rsx=(app.querySelector('.rt-scroll')||{}).scrollLeft; app.innerHTML=pnRoteiroHtml(); pnRoteiroWire(app); var rs=app.querySelector('.rt-scroll'); if(rs){ if(rsx!=null) rs.scrollLeft=rsx; else rs.scrollLeft=(RT_ANTES-1)*RT_W; } return; }
+    if(PN.view==='roteiro'){ var rsx=(app.querySelector('.rt-scroll')||{}).scrollLeft; app.innerHTML=pnRoteiroHtml(); pnRoteiroWire(app); var rs=app.querySelector('.rt-scroll'); if(rs){ if(state.rtCentro!=null){ var lw=parseInt(getComputedStyle(app.querySelector('.rt-grid')).getPropertyValue('--lblw'))||200; rs.scrollLeft=Math.max(0, state.rtCentro*RT_W-(rs.clientWidth-lw)/2); state.rtCentro=null; } else if(rsx!=null) rs.scrollLeft=rsx; else rs.scrollLeft=(RT_ANTES-1)*RT_W; } return; }
     if(PN.view!=='mine' && !plan){
       app.innerHTML = '<div class="pn-empty"><h2>Seu primeiro plano</h2><p>Um plano reúne buckets, tarefas e rótulos de um conjunto de projetos — como o "Gerenciamento de Projetos" do Planner. Nesta mesma Agenda, as tarefas vão virar blocos e as horas vão somar sozinhas.</p><button class="btn primary" id="pn-first">Criar plano</button></div>';
       document.getElementById('pn-first').onclick=function(){ pnCreatePlan('Gerenciamento de Projetos'); };
@@ -13541,7 +13568,24 @@ window.addEventListener('keydown', function(e){
      Horas que faltam = horas estimadas das tarefas abertas (campo "Horas estimadas" ou, vazio, pelo esforço: Leve 1h,
      Médio 3h, Pesado 8h) menos o que já foi trabalhado nelas. Capacidade = metas de horas por semana (Metas › Tempo) das
      categorias usadas pelos planos. */
-  var PN_ESF_H={l:1, m:3, p:8}, RT_W=64, RT_ANTES=3, RT_SEMANAS=16;
+  var PN_ESF_H={l:1, m:3, p:8}, RT_W=64, RT_ANTES=3, RT_SEMANAS=26;
+  /* v193 — zoom da linha do tempo (largura de uma SEMANA em px). Dia = dá para ler cada dia; Mês = visão longa. */
+  var RT_ZOOM={dia:{w:196, n:'Dia'}, semana:{w:64, n:'Semana'}, mes:{w:24, n:'Mês'}}, RT_ZOOM_K=['dia','semana','mes'];
+  function rtZoomAtual(){ var z=state.rtZoom || (function(){ try{ return localStorage.getItem('rt-zoom'); }catch(_){ return null; } })(); return RT_ZOOM[z]?z:'semana'; }
+  var RT_DIAS=['seg','ter','qua','qui','sex','sáb','dom'];
+  function rtDataLonga(d){ var x=new Date(d+'T12:00:00'); return RT_DIAS[(x.getDay()+6)%7]+' '+fmtDateShort(d); }
+  /* Por que o plano está onde está na fila — em frase (pedido: "por que o Casa Nova ficou no Foco? qual vem depois?") */
+  function rtPorqueFila(p){
+    var f=pnFilaOf(p), lst=pnFilaList(f), pos=lst.indexOf(p)+1, tri=pnPlanTri(p), sug=pnFilaSugerida(), partes=[];
+    if(tri.urg) partes.push('urgência '+PN_URG[tri.urg].label.toLowerCase()); if(tri.rel) partes.push('relevância '+PN_REL[tri.rel].label.toLowerCase()); if(tri.esf) partes.push('esforço '+PN_ESF[tri.esf].label.toLowerCase());
+    var nota = partes.length ? partes.join(', ')+(tri.auto&&(tri.auto.urg||tri.auto.rel)?' (vindo das tarefas)':'') : 'sem urgência/relevância marcadas';
+    var sugF = sug.foco.indexOf(p.id)>=0?'foco':sug.paralelo.indexOf(p.id)>=0?'paralelo':'depois';
+    var txt = f==='foco' ? 'Está em Foco (nº '+pos+' da fila) porque você o colocou aqui. ' : f==='paralelo' ? 'Está em Paralelo: anda junto com o Foco, com a fatia menor da semana. ' : 'Está no Depois, posição '+pos+': começa quando o Foco liberar a vaga. ';
+    txt += 'Nota: '+nota+'. ';
+    if(sugF===f) txt += 'É também o que a sugestão (urgência + relevância, empate → mais leve) indicaria.';
+    else { var alvo=sug.foco.map(pnPlanById).filter(Boolean)[0]; txt += 'Pela sugestão automática ficaria em '+PN_FILA[sugF].label+(f==='foco'&&alvo&&alvo.id!==p.id?' — o sugerido para Foco seria “'+alvo.name+'”':'')+'.'; }
+    return txt;
+  }
   function pnTaskHrsEst(t){ return +t.horas>0 ? +t.horas : (t.esf && PN_ESF_H[t.esf] ? PN_ESF_H[t.esf] : 2); }
   function pnHorasTxt(h){ h=Math.round(h*2)/2; return (h%1 ? String(h).replace('.',',') : h)+'h'; }
   function pnTaskFeitoMin(id){ return pnTaskHours(id).total||0; }
@@ -13570,7 +13614,7 @@ window.addEventListener('keydown', function(e){
       if(!semAjuste){ iniW[p.id]=p.rtIni ? rtSemanaIdx(p.rtIni)-RT_ANTES : null; fimW[p.id]=p.rtFim ? rtSemanaIdx(p.rtFim)-RT_ANTES : null; } });
     var faixas=[{fila:foco.concat(dep).filter(function(p){ return resto[p.id]>0; }), vagas:Math.max(1, foco.length), cap:capF},
                 {fila:par.filter(function(p){ return resto[p.id]>0; }), vagas:Math.max(1, par.length), cap:capP}];
-    for(var w=0; w<52 && (faixas[0].fila.length||faixas[1].fila.length); w++){
+    for(var w=0; w<160 && (faixas[0].fila.length||faixas[1].fila.length); w++){
       var sobraP=0;
       faixas.forEach(function(F, fi){
         var cap = F.cap + (fi===0 ? 0 : 0);
@@ -13587,6 +13631,18 @@ window.addEventListener('keydown', function(e){
       if(!faixas[1].fila.length && faixas[1].cap>0){ faixas[0].cap+=faixas[1].cap; faixas[1].cap=0; }  // Paralelo acabou: a fatia vai para o Foco
     }
     return {res:res, capF:capF, capP:capP, C:C, foco:foco, par:par, dep:dep};
+  }
+  function pnOrdTarefas(a,b){ var ea=a.esf?PN_ESF[a.esf].lvl:2, eb=b.esf?PN_ESF[b.esf].lvl:2;
+      return (pnScore(b)-pnScore(a)) || ((b.status==='and')-(a.status==='and')) || (ea-eb) || ((a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0) || (a.order-b.order); }
+  /* v193 — sequência das tarefas DENTRO do plano (pedido: "a sequência do plano Estudos, do plano IA…"):
+     a mesma ordem da "próxima tarefa", encaixada nas horas que a previsão dá ao plano em cada semana. */
+  function rtTarefasSeq(p, r){
+    var ts=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }).sort(pnOrdTarefas), out=[], w=Math.max(0, r.ini), sobra=r.ini>=0?(r.sem[w]||0):0;
+    ts.forEach(function(t){ var est=pnTaskHrsEst(t)*60, need=Math.max(est-pnTaskFeitoMin(t.id), Math.min(30, est)), ini=-1;
+      if(r.ini<0){ out.push({t:t, ini:-1, fim:-1, min:need}); return; }
+      while(need>0.5 && w<200){ if(sobra<=0.5){ w++; sobra=r.sem[w]||0; if(w>r.sem.length+2) break; continue; } if(ini<0) ini=w; var g=Math.min(sobra, need); sobra-=g; need-=g; }
+      out.push({t:t, ini:ini<0?w:ini, fim:w, min:est}); });
+    return out;
   }
   function pnProximaTarefa(p){
     var ts=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; });
@@ -13632,15 +13688,74 @@ window.addEventListener('keydown', function(e){
     if(t.esf) s+='<span class="pn-tri">'+estIcon(PN_ESF[t.esf].est)+PN_ESF[t.esf].label+'</span>';
     s+='<span class="pn-tri">≈'+pnHorasTxt(pnTaskHrsEst(t))+'</span>';
     return s; }
+  var RT_TIPS={};
+  /* v193 — o acordo de 30/11 (Gabriel): no Projeto Tio Márcio fica só o que foi até 08/10 às 17h; tudo depois disso foi
+     trabalho nas Famílias de paisagismo e vai para lá. O app acha os blocos (só os ligados ao Márcio, depois do corte) e
+     mostra quantos são e quantas horas; nada muda sem o "Mover agora". Ctrl+Z desfaz. */
+  var ACORDO_CORTE={d:'2026-10-08', h:'17:00'};
+  function acordoFamAlvos(){
+    var nn=function(s){ return normText(s||''); };
+    var planM=PN.plans.filter(function(p){ return /marcio/.test(nn(p.name)); })[0];
+    var tasksM=PN.tasks.filter(function(t){ return /marcio/.test(nn(t.title)) || (planM && t.planId===planM.id); });
+    var planF=PN.plans.filter(function(p){ return /famil/.test(nn(p.name)) && /paisag/.test(nn(p.name)); })[0];
+    var taskF=PN.tasks.filter(function(t){ return /famil/.test(nn(t.title)) && /paisag/.test(nn(t.title)) && t.status!=='ok' && (!planF || t.planId===planF.id); })[0];
+    var idsM={}; tasksM.forEach(function(t){ if(!taskF || t.id!==taskF.id) idsM[t.id]=1; });
+    var hora=function(b){ return b.plannedStart || (b.actualStart?timeStr(new Date(b.actualStart)):'00:00'); };
+    var blocos=PN.sessions.filter(function(b){ return idsM[b.taskId] && b.status!=='skipped' && (b.date>ACORDO_CORTE.d || (b.date===ACORDO_CORTE.d && hora(b)>=ACORDO_CORTE.h)); });
+    return {blocos:blocos, planF:planF, taskF:taskF, planM:planM, tasksM:tasksM, min:blocos.reduce(function(s,b){ return s+pnBlockMin(b); },0)};
+  }
+  function acordoFamHtml(){
+    if(!pnReady() || !PN.ready.sessions) return '';
+    if(!state.acordoFamLido && state.db){ state.acordoFamLido=true; state.db.collection('settings').doc('acordoFamilias').get().then(function(s){ state.acordoFam=s&&s.exists?s.data():{}; render(); }).catch(function(){ state.acordoFam={}; }); return ''; }
+    if(!state.acordoFam || state.acordoFam.feito || state.acordoFam.fechado) return '';
+    var a=acordoFamAlvos(); if(!a.blocos.length || !a.tasksM.length) return '';
+    var lista=a.blocos.slice().sort(function(x,y){ return (x.date+(x.plannedStart||'')).localeCompare(y.date+(y.plannedStart||'')); });
+    return '<div class="panel rt-acordo"><div class="panel-body"><span><b>Acordo de 30/11:</b> o que foi registrado no Tio Márcio depois de <b>08/10 às 17h</b> foi trabalho nas Famílias de paisagismo. Achei <b>'+a.blocos.length+' blocos</b> ('+fmtDuration(Math.round(a.min))+', de '+fmtDateShort(lista[0].date)+' a '+fmtDateShort(lista[lista.length-1].date)+') para passar para <b>'+escapeHtml(a.taskF?a.taskF.title:(a.planF?a.planF.name:'uma tarefa nova “Famílias de paisagismo”'))+'</b>.</span>' +
+      '<button class="btn small primary" id="acordo-ok">Mover agora</button><button class="btn small ghost" id="acordo-ver">'+(state.acordoVer?'Esconder':'Ver os blocos')+'</button><button class="btn small ghost" id="acordo-x">Não mover</button>' +
+      (state.acordoVer?'<div class="rt-acordo-l">'+lista.map(function(b){ var t=pnTaskById(b.taskId); return '<span>'+rtDataLonga(b.date)+' '+(b.plannedStart||'')+' · '+fmtDuration(Math.round(pnBlockMin(b)))+' · '+escapeHtml(b.title||(t?t.title:''))+'</span>'; }).join('')+'</div>':'')+'</div></div>';
+  }
+  function acordoFamWire(app){
+    var ref=state.db && state.db.collection('settings').doc('acordoFamilias');
+    var x=app.querySelector('#acordo-x'); if(x) x.onclick=function(){ state.acordoFam={fechado:true}; ref.set({fechado:true, em:Date.now()}); render(); };
+    var v=app.querySelector('#acordo-ver'); if(v) v.onclick=function(){ state.acordoVer=!state.acordoVer; render(); };
+    var ok=app.querySelector('#acordo-ok'); if(ok) ok.onclick=function(){
+      var a=acordoFamAlvos(), alvo=a.taskF ? a.taskF.id : null;
+      if(!alvo){ var plano=a.planF || (a.tasksM[0] && pnPlanById(a.tasksM[0].planId)) || a.planM; if(!plano) return; alvo=pnNewTask(plano, null, 'Famílias de paisagismo'); }
+      a.blocos.forEach(function(b){ state.db.collection('blocks').doc(b.id).update({taskId:alvo, hasTask:true}); });
+      state.acordoFam={feito:true}; ref.set({feito:true, em:Date.now(), blocos:a.blocos.map(function(b){ return {id:b.id, de:b.taskId}; }), para:alvo});
+      showToast(a.blocos.length+' blocos ('+fmtDuration(Math.round(a.min))+') foram para Famílias de paisagismo.', '✓'); render(); };
+  }
+  /* dica ao passar o mouse/tocar: datas exatas, ritmo, por que está nesse lugar da fila, próxima tarefa, quem vem depois */
+  function rtTipHtml(p, f, pv, ai, af, dIni, dFim, resto, aj, emp, N){
+    var nx=pnProximaTarefa(p), ws=pnPlanPorques(p), r=pv.res[p.id];
+    var faixa = f==='paralelo' ? pv.par : pv.foco.concat(pv.dep), i=faixa.indexOf(p), prox=i>=0 ? faixa.slice(i+1).filter(function(x){ return pv.res[x.id].ini>=0; })[0] : null;
+    var sem = r.sem.filter(function(x){ return x>0; }), ritmo = sem.length ? sem.reduce(function(a,b){ return a+b; },0)/sem.length : 0;
+    var s='<h4>'+escapeHtml(p.name)+'</h4><span class="sb-fq fq-'+f+'">'+PN_FILA[f].label+'</span>'+(aj?' · <b>ajustado à mão</b>':emp?' · <b>empurrado '+emp+' sem.</b>':'');
+    s+='<span class="k">Quando</span>'+(dIni ? 'Começa <span class="dt">'+rtDataLonga(dIni)+'</span>'+(dFim?' · termina <span class="dt">'+rtDataLonga(dFim)+'</span>':' · termina depois de 3 anos') : (resto<=0?'Sem horas restantes.':'Sem previsão.'));
+    if(resto>0) s+='<br>Faltam <b>'+fmtDuration(Math.round(resto))+'</b>'+(ritmo?' · ~'+fmtDuration(Math.round(ritmo))+' por semana':'');
+    s+='<span class="k">Por que aqui</span>'+escapeHtml(rtPorqueFila(p));
+    if(nx) s+='<span class="k">Próxima tarefa</span><b>'+escapeHtml(nx.t.title)+'</b> — '+escapeHtml(nx.porque);
+    if(prox) s+='<span class="k">Depois dele'+(f==='paralelo'?' (Paralelo)':'')+'</span>'+escapeHtml(prox.name)+' · começa <span class="dt">'+rtDataLonga(rtSemanaData(pv.res[prox.id].ini+RT_ANTES))+'</span>';
+    if(ws.length) s+='<span class="k">Por quê do projeto</span>'+ws.map(function(w){ return escapeHtml(w.text); }).join(' · ');
+    return s;
+  }
   function pnRoteiroHtml(){
     if(!PN.plans.length) return '<div class="pn-wrap"><div class="pn-empty"><h2>Roteiro</h2><p>Crie um plano em Meus planos para ver o roteiro.</p></div></div>';
     var dv=pnDivisao(), cap=rtCapacidade(), pv=rtPrevisao(), pv0=rtPrevisao(true), foco=pv.foco, par=pv.par;
     var este = foco.map(function(p){ return rtEsteCardHtml(p, 'foco', pv.capF/Math.max(1,foco.length)); }).concat(par.map(function(p){ return rtEsteCardHtml(p, 'paralelo', pv.capP/Math.max(1,par.length)); })).join('');
-    var N=RT_ANTES+RT_SEMANAS, hoje=RT_ANTES;
-    // cabeçalho das semanas
-    var cab='', mesAnt='';
-    for(var i=0;i<N;i++){ var d=rtSemanaData(i), dt=new Date(d+'T12:00:00'), mes=dt.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
-      cab+='<div class="rt-wk'+(i===hoje?' hoje':'')+(i<hoje?' passado':'')+'"><span>'+(mes!==mesAnt?mes:'')+'</span><b>'+dt.getDate()+'</b></div>'; mesAnt=mes; }
+    var zk=rtZoomAtual(); RT_W=RT_ZOOM[zk].w; RT_SEMANAS=Math.max(26, state.rtSem||26);
+    var N=RT_ANTES+RT_SEMANAS, hoje=RT_ANTES, hojeStr=todayStr();
+    RT_TIPS={};
+    // cabeçalho: mês + número da semana; no zoom Dia, cada dia com a letra do dia da semana
+    var cab='', mesAnt='', guias='';
+    for(var i=0;i<N;i++){ var d=rtSemanaData(i), dt=new Date(d+'T12:00:00'), mes=dt.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+(dt.getMonth()===0||i===0?' '+String(dt.getFullYear()).slice(2):'');
+      var dias=''; if(zk==='dia'){ for(var k=0;k<7;k++){ var dk=addDays(d,k), xk=new Date(dk+'T12:00:00'); dias+='<i class="'+(k>=5?'fds':'')+(dk===hojeStr?' hj':'')+'">'+RT_DIAS[k]+'<b>'+xk.getDate()+'</b></i>'; } }
+      var mesB=mes.split(' ')[0];
+      cab+='<div class="rt-wk'+(i===hoje?' hoje':'')+(i<hoje?' passado':'')+'"><span>'+(mesB!==mesAnt?mes:'')+'</span><b>'+dt.getDate()+'</b>'+(dias?'<div class="rt-wk-d">'+dias+'</div>':'')+'</div>';
+      if(zk!=='mes') guias+='<span class="rt-fds" style="left:'+(i*RT_W+RT_W*5/7)+'px; width:'+(RT_W*2/7)+'px"></span>';
+      // linha forte na virada do mês (no dia certo)
+      for(var k2=0;k2<7;k2++){ var dd=addDays(d,k2); if(dd.slice(8)==='01') guias+='<span class="rt-mesl" style="left:'+Math.round(i*RT_W+k2*RT_W/7)+'px"></span>'; }
+      mesAnt=mesB; }
     // capacidade por semana (colunas em pé): reservado/feito em projetos por fila × linha da capacidade de projetos
     var capProj=pv.C*(dv[0]+dv[1])/100, cols='', maxH=Math.max(capProj, 60);
     var porSem=[]; for(var i2=0;i2<N;i2++) porSem.push({foco:0,par:0,dep:0});
@@ -13664,23 +13779,35 @@ window.addEventListener('keydown', function(e){
       var barra='';
       var mk=function(i0, i1, cls, txt, drag){ if(i0<0||i1<i0) return ''; var a=Math.max(0,i0), b=Math.min(N-1,i1); if(b<a) return '';
         if((b-a+1)*RT_W-6<150) cls+=' curta';
-        return '<div class="rt-bar '+cls+'"'+(drag?' data-rt-bar="'+p.id+'" data-i0="'+i0+'" data-i1="'+i1+'"':'')+' style="left:'+(a*RT_W+3)+'px; width:'+((b-a+1)*RT_W-6)+'px">'+(i0<a?'<span class="rt-cut l">‹</span>':'')+'<span class="rt-bar-t">'+txt+'</span>'+(i1>b?'<span class="rt-cut r">›</span>':'')+(drag?'<span class="rt-h" data-rt-h="1" title="Puxe para mudar quando termina"></span>':'')+'</div>'; };
+        return '<div class="rt-bar '+cls+'"'+(drag?' data-rt-tip="'+p.id+'"':'')+(drag?' data-rt-bar="'+p.id+'" data-i0="'+i0+'" data-i1="'+i1+'"':'')+' style="left:'+(a*RT_W+3)+'px; width:'+((b-a+1)*RT_W-6)+'px">'+(i0<a?'<span class="rt-cut l">‹</span>':'')+'<span class="rt-bar-t">'+txt+'</span>'+(i1>b?'<span class="rt-cut r">›</span>':'')+(drag?'<span class="rt-h" data-rt-h="1" title="Puxe para mudar quando termina"></span>':'')+'</div>'; };
       if(mudou && bi>=0) barra+=mk(bi, bf, 'fantasma', '', false);
-      var txt = resto<=0 ? 'sem horas restantes' : (ai<0 ? '' : (f==='foco'?'Foco':f==='paralelo'?'Paralelo':'previsão')+' · faltam '+fmtDuration(Math.round(resto)) + (emp?' · empurrado '+emp+' sem.':'') + (r.fim<0 && ai>=0 ? ' · além de 1 ano' : ''));
+      var dIni = ai>=0 ? rtSemanaData(ai) : '', dFim = af>=0 && af<N+10 ? addDays(rtSemanaData(af),6) : '';
+      var txt = resto<=0 ? 'sem horas restantes' : (ai<0 ? '' : '<span class="rt-bar-d">'+fmtDateShort(dIni)+(dFim?' → '+fmtDateShort(dFim):' →')+'</span>'+(f==='foco'?'Foco':f==='paralelo'?'Paralelo':'previsão')+' · faltam '+fmtDuration(Math.round(resto)) + (emp?' · empurrado '+emp+' sem.':'') + (r.fim<0 && ai>=0 ? ' · além de 3 anos' : ''));
+      RT_TIPS[p.id]=rtTipHtml(p, f, pv, ai, af, dIni, dFim, resto, aj, emp, N);
       barra+=mk(ai, af, 'fq-'+f+(aj?' ajustada':'')+(emp?' empurrada':''), txt, true);
       var marcas=''; Object.keys(feito).forEach(function(i){ i=+i; if(i<0||i>=N) return; marcas+='<span class="rt-feito" style="left:'+(i*RT_W+RT_W/2)+'px" title="Feito na semana de '+fmtDateShort(rtSemanaData(i))+': '+fmtDuration(Math.round(feito[i]))+'">'+fmtDuration(Math.round(feito[i]))+'</span>'; });
-      var quando = (aj?'ajustado · ':emp?'empurrado · ':'') + (ai<0 ? (resto<=0?'sem tarefas abertas':'sem previsão') : (ai===hoje?'agora':'começa ~'+fmtDateShort(rtSemanaData(ai)))+(af>=0&&af<N+10?' · termina ~'+fmtDateShort(addDays(rtSemanaData(af),6)):''));
-      linhas+='<div class="rt-row"><div class="rt-lbl" style="--pc:'+p.color+'"><i></i><div><b data-rt-plan="'+p.id+'">'+escapeHtml(p.name)+'</b><span>'+(f!=='depois'?'<em class="sb-fq fq-'+f+'">'+PN_FILA[f].label+'</em> ':'')+quando+'</span>'+(aj?'<button class="rt-reset" data-rt-reset="'+p.id+'" title="Voltar para a previsão automática">↺ previsão</button>':'')+'</div></div>' +
+      var quando = (aj?'ajustado · ':emp?'empurrado · ':'') + (ai<0 ? (resto<=0?'sem tarefas abertas':'sem previsão') : (ai===hoje?'agora':'começa '+rtDataLonga(rtSemanaData(ai)))+(af>=0&&af<N+10?' · termina '+rtDataLonga(addDays(rtSemanaData(af),6)):''));
+      var nT=PN.tasks.filter(function(t){ return t.planId===p.id && t.status!=='ok'; }).length, ab=!!(state.rtAbertos||{})[p.id];
+      linhas+='<div class="rt-row'+(ab?' aberto':'')+'"><div class="rt-lbl" style="--pc:'+p.color+'" data-rt-tip="'+p.id+'">'+(nT?'<button class="rt-abre" data-rt-abre="'+p.id+'" title="'+(ab?'Esconder':'Ver')+' a sequência das tarefas" aria-expanded="'+ab+'">'+(ab?'▾':'▸')+'</button>':'<i></i>')+'<div><b data-rt-plan="'+p.id+'">'+escapeHtml(p.name)+'</b><span>'+(f!=='depois'?'<em class="sb-fq fq-'+f+'">'+PN_FILA[f].label+'</em> ':'')+quando+'</span>'+(aj?'<button class="rt-reset" data-rt-reset="'+p.id+'" title="Voltar para a previsão automática">↺ previsão</button>':'')+'</div></div>' +
         '<div class="rt-trk" style="width:'+(N*RT_W)+'px">'+barra+marcas+'</div></div>';
+      if((state.rtAbertos||{})[p.id] && r.ini>=0){
+        rtTarefasSeq(p, r).forEach(function(q, n){
+          var a=q.ini>=0?q.ini+hoje:-1, b=q.fim>=0?q.fim+hoje:-1, d0=a>=0?rtSemanaData(a):'', d1=b>=0?addDays(rtSemanaData(b),6):'';
+          var bar = a<0 ? '' : '<div class="rt-bar rt-tbar fq-'+f+((b-a+1)*RT_W-6<150?' curta':'')+'" style="left:'+(Math.max(0,a)*RT_W+3)+'px; width:'+(Math.max(1,Math.min(N-1,b)-Math.max(0,a)+1)*RT_W-6)+'px"><span class="rt-bar-t"><span class="rt-bar-d">'+fmtDateShort(d0)+' → '+fmtDateShort(d1)+'</span>≈'+pnHorasTxt(q.min/60)+'</span></div>';
+          linhas+='<div class="rt-row rt-sub"><div class="rt-lbl" style="--pc:'+p.color+'"><em class="rt-n">'+(n+1)+'</em><div><b data-rt-task="'+q.t.id+'" title="'+escapeHtml(q.t.title)+'">'+escapeHtml(q.t.title)+'</b><span>'+(q.t.status==='and'?'em andamento · ':'')+(d0?rtDataLonga(d0)+' → '+rtDataLonga(d1):'')+'</span></div></div><div class="rt-trk" style="width:'+(N*RT_W)+'px">'+bar+'</div></div>';
+        });
+      }
     });
     return '<div class="pn-wrap rt">' +
       '<div class="pn-head"><div class="pn-crumbs"><span class="pn-plan-name" style="border:none;cursor:default;">Roteiro</span><span class="pn-summary">o que fazer agora, por quê, e quando cada projeto acontece</span></div>' +
         '<div class="pn-fq-top"><button class="btn small ghost" id="rt-div" title="Como a semana se divide entre Foco, Paralelo e o resto">Divisão '+dv.join(' / ')+'</button><button class="btn small ghost" id="rt-fila">Mudar a fila</button></div></div>' +
       (state.rtDivEdit ? '<div class="fq-ed rt-ed"><label>Foco<input type="number" min="0" max="100" step="5" id="fq-d0" value="'+dv[0]+'">%</label><label>Paralelo<input type="number" min="0" max="100" step="5" id="fq-d1" value="'+dv[1]+'">%</label><label>Leves e o resto<input type="number" min="0" max="100" step="5" id="fq-d2" value="'+dv[2]+'">%</label><button class="btn primary small" id="fq-d-ok">Salvar</button><button class="btn small" id="fq-d-x">Cancelar</button><span class="lay-tip" id="fq-d-msg">A soma precisa dar 100%.</span></div>' : '') +
+      acordoFamHtml() +
       '<section class="rt-sec"><h3>Esta semana</h3><div class="rt-cap-txt">Sua semana tem <b>'+fmtDuration(pv.C)+'</b> para projetos ('+escapeHtml(cap.origem)+'): <b>'+fmtDuration(Math.round(pv.capF))+'</b> Foco · <b>'+fmtDuration(Math.round(pv.capP))+'</b> Paralelo · <b>'+fmtDuration(Math.round(pv.C*dv[2]/100))+'</b> leves e o resto.</div>' +
         '<div class="rt-estes">'+(este||'<div class="pn-fq-vazio">Nada em Foco ou Paralelo. Use <b>Mudar a fila</b>.</div>')+'</div></section>' +
       '<section class="rt-sec"><h3>Linha do tempo</h3><div class="lay-tip rt-dica">A barra é a <b>previsão</b>: sai das horas que faltam e da sua semana. Arraste a barra para mudar quando começa, puxe a ponta direita para mudar quando termina. Os números em cima são as <b>horas feitas de verdade</b> em cada semana. As colunas mostram quanto da semana está reservado para projetos; a linha tracejada é a meta ('+fmtDuration(Math.round(capProj))+').</div>' +
-        '<div class="rt-scroll"><div class="rt-grid" style="width:calc(var(--lblw) + '+(N*RT_W)+'px)">' +
+        '<div class="rt-tl-bar"><span class="rt-zoom" role="group" aria-label="Zoom">'+RT_ZOOM_K.map(function(k){ return '<button data-rt-zoom="'+k+'" class="'+(k===zk?'on':'')+'">'+RT_ZOOM[k].n+'</button>'; }).join('')+'</span><button class="btn small ghost" id="rt-hoje-btn">Hoje</button><button class="btn small ghost" id="rt-abre-todos">▸ Tarefas de todos</button><span class="lay-tip">Roda do mouse anda no tempo · Ctrl + roda dá zoom · passe o mouse (ou toque) numa barra para ver datas e o porquê.</span></div>' +
+        '<div class="rt-scroll"><div class="rt-grid z-'+zk+'" style="--rw:'+RT_W+'px; width:calc(var(--lblw) + '+(N*RT_W)+'px)"><div class="rt-guias" style="width:'+(N*RT_W)+'px">'+guias+'</div>' +
           '<div class="rt-row rt-cab"><div class="rt-lbl"></div><div class="rt-trk" style="width:'+(N*RT_W)+'px"><div class="rt-wks">'+cab+'</div></div></div>' +
           '<div class="rt-row rt-caprow"><div class="rt-lbl"><div><b>Semana</b><span><i class="lg f"></i>Foco <i class="lg p"></i>Paralelo <i class="lg d"></i>outros</span></div></div><div class="rt-trk" style="width:'+(N*RT_W)+'px"><div class="rt-caps">'+cols+'</div></div></div>' +
           linhas +
@@ -13716,8 +13843,11 @@ window.addEventListener('keydown', function(e){
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-task]'), function(b){ b.onclick=function(){ pnOpenDetail ? pnOpenDetail(b.getAttribute('data-rt-task')) : null; }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-res]'), function(b){ b.onclick=function(e){ e.stopPropagation(); pnScheduleTask(b.getAttribute('data-rt-res')); }; });
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-plan]'), function(b){ b.onclick=function(){ PN.planId=b.getAttribute('data-rt-plan'); pnStore('pn-plan', PN.planId); setView('pl-board'); }; });
+    Array.prototype.forEach.call(app.querySelectorAll('[data-rt-abre]'), function(b){ b.onclick=function(e){ e.stopPropagation(); var id=b.getAttribute('data-rt-abre'); state.rtAbertos=state.rtAbertos||{}; state.rtAbertos[id]=!state.rtAbertos[id]; render(); }; });
+    var abreTodos=app.querySelector('#rt-abre-todos'); if(abreTodos) abreTodos.onclick=function(){ var todos=PN.plans.every(function(p){ return (state.rtAbertos||{})[p.id]; }); state.rtAbertos={}; if(!todos) PN.plans.forEach(function(p){ state.rtAbertos[p.id]=true; }); render(); };
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-reset]'), function(b){ b.onclick=function(){ state.db.collection('planPlans').doc(b.getAttribute('data-rt-reset')).update({rtIni:'', rtFim:''}); }; });
     var fl=app.querySelector('#rt-fila'); if(fl) fl.onclick=function(){ setView('pl-plans'); };
+    acordoFamWire(app);
     Array.prototype.forEach.call(app.querySelectorAll('[data-pn-why]'), function(b){ b.onclick=function(){ openModal({type:'pnPorque', id:b.getAttribute('data-pn-why')}); }; });
     var dvb=app.querySelector('#rt-div'); if(dvb) dvb.onclick=function(){ state.rtDivEdit=!state.rtDivEdit; render(); };
     var x=app.querySelector('#fq-d-x'); if(x) x.onclick=function(){ state.rtDivEdit=false; render(); };
@@ -13725,18 +13855,46 @@ window.addEventListener('keydown', function(e){
       var v=[0,1,2].map(function(i){ return Math.max(0, Math.round(+app.querySelector('#fq-d'+i).value||0)); });
       if(v[0]+v[1]+v[2]!==100){ var m=app.querySelector('#fq-d-msg'); if(m){ m.textContent='Está dando '+(v[0]+v[1]+v[2])+'% — precisa dar 100%.'; m.classList.add('erro'); } return; }
       state.rtDivEdit=false; saveLayout({divisao:v}); render(); };
+    /* v193 — zoom, "Hoje", roda do mouse anda no tempo, Ctrl+roda dá zoom, rolar até o fim carrega mais semanas, dicas */
+    var sc=app.querySelector('.rt-scroll');
+    var mudaZoom=function(k){ if(!RT_ZOOM[k] || k===rtZoomAtual()) return;
+      var lbl=parseInt(getComputedStyle(app.querySelector('.rt-grid')).getPropertyValue('--lblw'))||200;
+      state.rtCentro = sc ? (sc.scrollLeft + (sc.clientWidth-lbl)/2)/RT_W : null;   // semana no meio da tela, para manter o lugar
+      state.rtZoom=k; try{ localStorage.setItem('rt-zoom', k); }catch(_){ } render(); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-rt-zoom]'), function(b){ b.onclick=function(){ mudaZoom(b.getAttribute('data-rt-zoom')); }; });
+    var hb=app.querySelector('#rt-hoje-btn'); if(hb && sc) hb.onclick=function(){ sc.scrollTo({left:Math.max(0,(RT_ANTES-1)*RT_W), behavior:'smooth'}); };
+    if(sc){
+      sc.addEventListener('wheel', function(e){
+        if(e.ctrlKey || e.metaKey){ e.preventDefault(); var z=RT_ZOOM_K.indexOf(rtZoomAtual()); if(state._rtZt && Date.now()-state._rtZt<250) return; state._rtZt=Date.now(); mudaZoom(RT_ZOOM_K[Math.max(0, Math.min(2, z+(e.deltaY>0?1:-1)))]); return; }
+        if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ e.preventDefault(); sc.scrollLeft += e.deltaY; }
+      }, {passive:false});
+      sc.addEventListener('scroll', function(){
+        if(sc.scrollLeft + sc.clientWidth > sc.scrollWidth - 4*RT_W && (state.rtSem||26) < 156 && !state._rtMais){
+          state._rtMais=true; state.rtSem=(state.rtSem||26)+13; setTimeout(function(){ state._rtMais=false; render(); }, 60); }
+      }, {passive:true});
+    }
+    var tip=document.querySelector('.rt-tip'); if(!tip){ tip=document.createElement('div'); tip.className='rt-tip'; document.body.appendChild(tip); }
+    var poeDica=function(id, x, y){ if(!RT_TIPS[id]){ tip.classList.remove('on'); return; } tip.innerHTML=RT_TIPS[id];
+      var w=tip.offsetWidth||300, hh=tip.offsetHeight||160, L=Math.min(window.innerWidth-w-8, x+14), T=y+16+hh>window.innerHeight ? y-hh-12 : y+16;
+      tip.style.left=Math.max(8,L)+'px'; tip.style.top=Math.max(8,T)+'px'; tip.classList.add('on'); };
+    Array.prototype.forEach.call(app.querySelectorAll('[data-rt-tip]'), function(el){
+      el.addEventListener('pointermove', function(e){ if(e.pointerType==='touch' || dragActive) return; poeDica(el.getAttribute('data-rt-tip'), e.clientX, e.clientY); });
+      el.addEventListener('pointerleave', function(e){ if(e.pointerType!=='touch') tip.classList.remove('on'); });
+    });
+    window.__rtDica=function(id, x, y){ poeDica(id, x, y); clearTimeout(state._rtTipT); state._rtTipT=setTimeout(function(){ tip.classList.remove('on'); }, 5000); };
+    if(!state._rtTipFora){ state._rtTipFora=true; document.addEventListener('pointerdown', function(e){ var t=document.querySelector('.rt-tip'); if(t && !(e.target.closest && e.target.closest('[data-rt-tip]'))) t.classList.remove('on'); }, true); }
     /* arrastar a barra (mover) ou a ponta (esticar), em semanas */
     Array.prototype.forEach.call(app.querySelectorAll('[data-rt-bar]'), function(bar){
       bar.addEventListener('pointerdown', function(e){
         if(e.button>0) return; e.preventDefault();
         var id=bar.getAttribute('data-rt-bar'), i0=+bar.getAttribute('data-i0'), i1=+bar.getAttribute('data-i1'), ponta=!!e.target.closest('[data-rt-h]');
         if(i1>RT_ANTES+RT_SEMANAS+5) i1=i0+3;
-        var x0=e.clientX, l0=bar.offsetLeft, w0=bar.offsetWidth, d=0; dragActive=true;
+        var x0=e.clientX, y0=e.clientY, l0=bar.offsetLeft, w0=bar.offsetWidth, d=0; dragActive=true;
         try{ bar.setPointerCapture(e.pointerId); }catch(_){ }
         bar.classList.add('arrastando');
         var mv=function(ev){ d=Math.round((ev.clientX-x0)/RT_W); if(ponta){ bar.style.width=Math.max(RT_W-6, w0+d*RT_W)+'px'; } else { bar.style.left=(l0+d*RT_W)+'px'; } };
         var up=function(){ bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); dragActive=false; bar.classList.remove('arrastando');
-          if(!d){ render(); return; }
+          if(!d){ if(window.__rtDica) window.__rtDica(id, x0, y0); bar.style.left=''; bar.style.width=''; return; }   // toque sem arrastar = mostra a dica
           var n0=ponta?i0:i0+d, n1=ponta?Math.max(i0, i1+d):i1+d;
           state.db.collection('planPlans').doc(id).update({rtIni:rtSemanaData(n0), rtFim:addDays(rtSemanaData(n1),6)}); };
         bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
