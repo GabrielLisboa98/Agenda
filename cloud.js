@@ -175,7 +175,58 @@
   }
 
   /* ================= escrita local ================= */
+  /* v188 — Desfazer/Refazer (Ctrl+Z / Ctrl+Shift+Z) para o app inteiro. Pedido do Gabriel: apagou ou mexeu sem querer,
+     quer voltar atrás quantas vezes precisar. Como TODA escrita do app passa por aqui (Agenda, Planner, Notas, Metas),
+     guardamos o valor ANTERIOR do documento antes de gravar. Escritas seguidas (menos de 700 ms entre elas) viram uma ação só
+     — apagar um plano apaga tarefas e colunas juntas, e um Ctrl+Z volta tudo. Só entra no histórico o que acontece logo depois
+     de um toque/clique/tecla da pessoa (até 4 s), para que gravações automáticas (migrações, lembretes) não ocupem o Ctrl+Z.
+     Ficam de fora: preferências de tela (settings/layout) e o registro de alertas. Limite: 100 ações. Some ao recarregar. */
+  var Hist = (function(){
+    var und = [], red = [], last = 0, lastInput = 0, muted = 0, MAX = 100;
+    var SKIP = {alertLog:1}, SKIP_DOC = {'settings/layout':1};
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){ try{ document.addEventListener(ev, function(){ lastInput = Date.now(); }, true); }catch(e){} });
+    function emit(kind){ try{ window.dispatchEvent(new CustomEvent('agenda-hist', {detail:{kind:kind, canUndo:und.length, canRedo:red.length, top:und[und.length-1]||null}})); }catch(e){} }
+    function note(c, id, next){
+      if(muted || SKIP[c] || SKIP_DOC[c + '/' + id]) return;
+      var now = Date.now(); if(now - lastInput > 4000) return;
+      var prev = clone(colMap(c)[id]);
+      var g = und[und.length-1];
+      if(!g || now - last > 700){ g = {at:now, items:[]}; und.push(g); if(und.length > MAX) und.shift(); }
+      last = now; red.length = 0;
+      var k = c + '/' + id;
+      if(!g.items.some(function(x){ return x.k === k; })) g.items.push({k:k, c:c, id:id, prev:prev});
+      g.after = g.after || {}; g.after[k] = next === null ? null : clone(next);
+      clearTimeout(note._t); note._t = setTimeout(function(){ emit('change'); }, 120);
+    }
+    function apply(g, from, to){
+      // devolve cada documento ao estado "from" e monta o grupo inverso para a outra pilha
+      muted++;
+      var inv = {at:Date.now(), items:[], after:{}}, prs = [];
+      g.items.slice().reverse().forEach(function(x){
+        var cur = clone(colMap(x.c)[x.id]);
+        var alvo = from === 'prev' ? x.prev : (g.after || {})[x.k];
+        inv.items.push({k:x.k, c:x.c, id:x.id, prev:cur}); inv.after[x.k] = alvo === undefined ? null : clone(alvo);
+        var r = docRef(x.c, x.id);
+        prs.push(alvo === undefined || alvo === null ? r.delete() : r.set(alvo));
+      });
+      muted--;
+      inv.desc = g.desc; inv.items.reverse();
+      return Promise.all(prs).then(function(){ return inv; });
+    }
+    return {
+      note: note,
+      undo: function(){ var g = und.pop(); if(!g) return Promise.resolve(null);
+        return apply(g, 'prev').then(function(inv){ inv.redoOf = g; red.push(g); emit('undo'); return g; }); },
+      redo: function(){ var g = red.pop(); if(!g) return Promise.resolve(null);
+        muted++; var prs = g.items.map(function(x){ var a = (g.after || {})[x.k], r = docRef(x.c, x.id); return (a === undefined || a === null) ? r.delete() : r.set(a); }); muted--;
+        return Promise.all(prs).then(function(){ und.push(g); emit('redo'); return g; }); },
+      get canUndo(){ return und.length; }, get canRedo(){ return red.length; },
+      top: function(){ return und[und.length-1] || null; }, topRedo: function(){ return red[red.length-1] || null; },
+      clear: function(){ und.length = 0; red.length = 0; emit('clear'); }
+    };
+  })();
   function writeLocal(c, id, data, op){
+    if(op) Hist.note(c, id, data);
     var m = colMap(c);
     if(data === null){ delete m[id]; delete verMap(c)[id]; }
     else { m[id] = data; verMap(c)[id] = ++verN; }
@@ -735,7 +786,7 @@
   }
 
   window.AgendaCloud = {db:db, assets:assets, downloads:downloads, sync:Sync, auth:Auth, ui:Ui, fn:callFn,
-    exportAll:exportAll, importAll:importAll, assetUrl:assetPublicUrl, ready:ready,
+    exportAll:exportAll, importAll:importAll, assetUrl:assetPublicUrl, ready:ready, hist:Hist,
     get session(){ return session; }, cloudEnabled:CLOUD};
 
   // A mesma "porta" que o app usava dentro do Claude.

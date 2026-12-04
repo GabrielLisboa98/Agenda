@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261204-0100';</script>
+<script>window.AGENDA_BUILD = '20261204-1330';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261204-0100"></script>
+<script src="cloud.js?v=20261204-1330"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -22433,4 +22433,69 @@ window.addEventListener('keydown', function(e){
 })();
 </script>
 
+<script>
+/* v188 — Desfazer / Refazer do app inteiro. O histórico mora no cloud.js (AgendaCloud.hist), que guarda o valor anterior
+   de cada documento antes de gravar. Aqui ficam o atalho (Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y) e a pílula "Desfazer", que
+   aparece alguns segundos depois de cada mudança — é o jeito de desfazer no celular, que não tem teclado.
+   Dentro de campos de texto o Ctrl+Z continua sendo o do próprio campo; no mapa do Metas, o desfazer do mapa. */
+(function(){
+  var NOME={blocks:'o bloco', checklist:'o afazer', planTasks:'a tarefa', planPlans:'o plano', planBuckets:'a coluna', pages:'a nota', synced:'o bloco sincronizado',
+    categories:'a categoria', habits:'o hábito', habitLog:'o hábito do dia', notes:'a anotação', reminders:'o lembrete', vida:'as Metas', days:'o dia', routineTemplates:'a rotina',
+    holidays:'o feriado', settings:'a configuração', diagram:'o diagrama'};
+  function H(){ return window.AgendaCloud && window.AgendaCloud.hist; }
+  function titulo(d){ if(!d) return ''; var t=d.title||d.name||d.text||d.t||''; t=String(t).replace(/<[^>]+>/g,'').trim(); return t.length>38?t.slice(0,37)+'…':t; }
+  function descr(g){
+    if(!g || !g.items.length) return '';
+    var it=g.items.map(function(x){ var a=(g.after||{})[x.k]; return {x:x, del:x.prev!==undefined&&a===null, cri:x.prev===undefined&&a, a:a}; });
+    var m=it.filter(function(y){ return y.del; })[0] || it.filter(function(y){ return y.cri; })[0] || it[0];
+    var n=NOME[m.x.c]||'um item', t=titulo(m.del?m.x.prev:(m.a||m.x.prev));
+    var v=m.del?'apagou ':m.cri?'criou ':'mudou ';
+    var s=v+n+(t?' “'+t+'”':'');
+    var outros=g.items.length-1; if(outros>0) s+=' e mais '+outros+' '+(outros>1?'itens':'item');
+    return s;
+  }
+  var el=null, tm=null;
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pill(texto, h){
+    if(!el){ el=document.createElement('div'); el.id='undo-pill'; el.setAttribute('role','status'); document.body.appendChild(el);
+      el.addEventListener('click', function(e){ var b=e.target.closest('[data-u]'); if(!b) return; var k=b.getAttribute('data-u');
+        if(k==='u') desfazer(); else if(k==='r') refazer(); else esconde(); }); }
+    el.innerHTML='<span class="up-t">'+esc(texto)+'</span>' +
+      (h.canUndo?'<button type="button" data-u="u" title="Desfazer (Ctrl+Z)">↶ Desfazer'+(h.canUndo>1?' <em>'+h.canUndo+'</em>':'')+'</button>':'') +
+      (h.canRedo?'<button type="button" data-u="r" title="Refazer (Ctrl+Shift+Z)">↷ Refazer</button>':'') +
+      '<button type="button" data-u="x" class="up-x" aria-label="Fechar">✕</button>';
+    el.classList.add('on'); clearTimeout(tm); tm=setTimeout(esconde, 7000);
+  }
+  function esconde(){ if(el) el.classList.remove('on'); }
+  function desfazer(){ var h=H(); if(!h || !h.canUndo){ pill('Nada para desfazer.', {canUndo:0, canRedo:h?h.canRedo:0}); return; }
+    var g=h.top(); h.undo().then(function(){ pill('Desfeito: '+descr(g)+'.', h); }); }
+  function refazer(){ var h=H(); if(!h || !h.canRedo) return; var g=h.topRedo(); h.redo().then(function(){ pill('Refeito: '+descr(g)+'.', h); }); }
+  window.addEventListener('agenda-hist', function(e){ if(e.detail.kind!=='change') return; var h=H(); var g=h&&h.top(); if(!g) return;
+    var ae=document.activeElement; if(ae && (ae.isContentEditable || /^(INPUT|TEXTAREA)$/.test(ae.tagName))) return;  // digitando: não fica pipocando
+    var d=descr(g); pill(d.charAt(0).toUpperCase()+d.slice(1)+'.', h); });
+  window.addEventListener('keydown', function(e){
+    if(e.defaultPrevented || !(e.ctrlKey||e.metaKey) || e.altKey) return;
+    var k=(e.key||'').toLowerCase(); if(k!=='z' && k!=='y') return;
+    var t=e.target, ed=t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if(ed) return;  // dentro do campo, o Ctrl+Z é o do próprio texto
+    e.preventDefault();
+    if(k==='y' || e.shiftKey) refazer(); else desfazer();
+  });
+  window.__desfazer={undo:desfazer, redo:refazer, descr:descr};
+})();
+</script>
+<style>
+/* v188: pílula do Desfazer — embaixo à esquerda, acima da barra de abas no celular */
+#undo-pill{position:fixed; left:48px; bottom:20px; z-index:9000; display:flex; align-items:center; gap:6px; max-width:min(560px, calc(100vw - 96px)); padding:6px 6px 6px 14px; border-radius:16px;
+  background:var(--glass-bg-strong, #fff); color:var(--ink, #222); border:1px solid var(--glass-border, rgba(0,0,0,.1)); box-shadow:0 14px 34px -14px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(24px) saturate(1.6); backdrop-filter:blur(24px) saturate(1.6); font-size:.8333rem;
+  transform:translateY(calc(100% + 40px)); opacity:0; pointer-events:none; transition:transform .32s cubic-bezier(.32,.72,0,1), opacity .2s;}
+#undo-pill.on{transform:none; opacity:1; pointer-events:auto;}
+#undo-pill .up-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-soft, #555);}
+#undo-pill button{flex:none; border:0; font:inherit; font-weight:700; padding:8px 12px; border-radius:11px; background:var(--surface-2, #eee); color:var(--ink, #222); cursor:pointer; white-space:nowrap;}
+#undo-pill button[data-u=u]{background:var(--accent); color:var(--accent-ink, #fff);}
+#undo-pill button em{font-style:normal; font-size:.7rem; opacity:.8; margin-left:2px;}
+#undo-pill .up-x{background:transparent; padding:8px; color:var(--ink-faint, #888);}
+@media (max-width:860px){ #undo-pill{left:44px; right:10px; max-width:none; bottom:auto; top:calc(8px + env(safe-area-inset-top)); transform:translateY(calc(-100% - 40px));} #undo-pill.on{transform:none;} }
+</style>
 </body></html>
