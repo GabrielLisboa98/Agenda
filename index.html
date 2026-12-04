@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261204-1800';</script>
+<script>window.AGENDA_BUILD = '20261204-1615';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261204-1800"></script>
+<script src="cloud.js?v=20261204-1615"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1736,6 +1736,9 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
   .tp-tabela .cat-row [data-act=del]{margin-left:auto; min-width:30px!important; min-height:30px!important; width:30px; height:30px; padding:0!important;}
   .tp-tabela .cat-row .color-trigger{width:28px; height:28px;}
 }
+.dt-real{margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border-soft);}
+.dt-real-plan{font-size:.7778rem; color:var(--ink-soft); margin-bottom:4px;} .dt-real-plan b{color:var(--ink);}
+.dt-real .detail-time{margin-top:0;}
 .tp-leg{display:grid; gap:6px; margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--surface-2); font-size:.7222rem; color:var(--ink-soft); line-height:1.45;} .tp-leg b{color:var(--ink);}
 .pn-why{display:flex; flex-wrap:wrap; gap:4px; align-items:center; text-align:left; font:inherit; font-size:.7222rem; border:0; padding:6px 10px; border-radius:12px; background:color-mix(in srgb, var(--pc, var(--accent)) 8%, transparent); color:var(--ink); cursor:pointer;}
 .pn-why em{font-style:normal; font-weight:800; font-size:.6111rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-right:4px;}
@@ -22288,6 +22291,40 @@ window.addEventListener('keydown', function(e){
   }
 
   function xIcon(cls){ return '<svg class="x-ic'+(cls?' '+cls:'')+'" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>'; }
+  /* v192 — horário e duração real juntos (pedido do Gabriel, 04/12): antes o horário ficava no topo do detalhe e o
+     "Duração real · Ajustar" lá embaixo, depois de Tarefa/Projeto/Anotação/Tags; ele olhava o horário, queria corrigir e
+     não achava onde. Agora, em bloco já feito, o horário planejado, a duração real e o Ajustar ficam no mesmo cartão, no topo. */
+  function detalheRealHtml(b){
+      var realMin=Math.round((b.actualEnd-b.actualStart)/60000);
+      var plannedMin = b.isLoose ? b.targetDurationMin : (minutesOf(b.plannedEnd)-minutesOf(b.plannedStart));
+      var deltaHtml='';
+      if(plannedMin!=null){
+        var delta=realMin-plannedMin;
+        if(Math.abs(delta)<=5) deltaHtml='<span class="badge success">no prazo</span>';
+        else if(delta>0) deltaHtml='<span class="badge '+(delta>20?'critical':'warning')+'">+'+delta+'min</span>';
+        else deltaHtml='<span class="badge success">'+delta+'min</span>';
+      }
+      var out = '<div class="detail-time">Duração real: <b class="mono">'+fmtDuration(realMin)+'</b> '+deltaHtml+(b.pausedMs>=60000?' <span class="lay-stat">· trabalhando; parou '+fmtDuration(Math.round(b.pausedMs/60000))+'</span>':'')+'</div>' + pausasLinhaHtml(b) +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+          '<button class="btn small ghost" data-act="adjust-open">✎ Ajustar duração real</button>' +
+        '</div>';
+
+      if(state.forgotFor===b.id){
+        out += '<div class="forgot-alert">' +
+          '<div class="fa-q">Quanto tempo essa tarefa realmente levou (a partir de '+timeStr(new Date(b.actualStart))+')?</div>' +
+          '<div class="duration-picker">' +
+            [15,30,45,60,90].map(function(m){ return '<button class="btn small" data-act="adjust-pick" data-min="'+m+'">'+m+'min</button>'; }).join('') +
+            (plannedMin!=null ? '<button class="btn small" data-act="adjust-pick" data-min="'+plannedMin+'">'+fmtDuration(plannedMin)+' (o planejado)</button>' : '') +
+          '</div>' +
+          '<div class="field-row" style="margin-top:8px; align-items:flex-end;">' +
+            '<div class="field" style="flex:1;"><label>Ou minutos exatos, desde o início real</label><input id="adjust-exact-min" type="number" min="1" step="1" placeholder="ex: 30"></div>' +
+            '<button class="btn small" data-act="adjust-exact" style="margin-bottom:1px;">Aplicar</button>' +
+          '</div>' +
+          '<button class="btn ghost small" data-act="adjust-cancel" style="margin-top:6px;">Cancelar</button>' +
+        '</div>';
+      }
+    return '<div class="dt-real"><div class="dt-real-plan">Planejado <b class="mono">'+(b.isLoose?(b.targetDurationMin?fmtDuration(b.targetDurationMin):'sem meta'):(b.plannedStart+' – '+b.plannedEnd))+'</b> · real <b class="mono">'+timeStr(new Date(b.actualStart))+' – '+timeStr(new Date(b.actualEnd))+'</b></div>'+out+'</div>';
+  }
   function buildDetailModal(modal, bRef){
     var b = state.weekBlocks.filter(function(x){return x.id===bRef.id;})[0] || bRef;
     var cat = catById(b.categoryId);
@@ -22302,7 +22339,7 @@ window.addEventListener('keydown', function(e){
       '<label class="detail-title-edit" title="Clique para trocar o nome"><input id="d-title" type="text" value="'+escapeHtml(b.title||'')+'" placeholder="'+escapeHtml(cat?cat.name:'Bloco')+'" aria-label="Nome do bloco" autocomplete="off"><span class="dte-pen" aria-hidden="true">✎</span></label>' +
       (canEditTime ?
         '<div class="field-row" style="margin-top:8px;"><div class="field"><label>Início</label><input id="d-start" type="time" value="'+b.plannedStart+'"></div><div class="field"><label>Fim</label><input id="d-end" type="time" value="'+b.plannedEnd+'"></div></div>'
-        : '<div class="detail-time mono">'+timeLabel+'</div>') +
+        : (b.status==='done' && b.actualStart && b.actualEnd && !appt ? detalheRealHtml(b) : '<div class="detail-time mono">'+timeLabel+'</div>')) +
       (canEditTime && !appt ? '<div class="flex-toggle-field" style="margin-top:8px;"><label><input id="d-inflex" type="checkbox" '+(b.flexible===false?'checked':'')+'><span>Inadiável — avisa forte se passar da hora</span></label></div>' : '') +
 
       (canEditTime ? '<div class="appt-toggle-field"><label><input id="d-appt" type="checkbox" '+(appt?'checked':'')+'><span>📍 É um compromisso</span></label>' +
@@ -22457,34 +22494,6 @@ window.addEventListener('keydown', function(e){
           '</div></div>';
       }
     } else {
-      var realMin=Math.round((b.actualEnd-b.actualStart)/60000);
-      var plannedMin = b.isLoose ? b.targetDurationMin : (minutesOf(b.plannedEnd)-minutesOf(b.plannedStart));
-      var deltaHtml='';
-      if(plannedMin!=null){
-        var delta=realMin-plannedMin;
-        if(Math.abs(delta)<=5) deltaHtml='<span class="badge success">no prazo</span>';
-        else if(delta>0) deltaHtml='<span class="badge '+(delta>20?'critical':'warning')+'">+'+delta+'min</span>';
-        else deltaHtml='<span class="badge success">'+delta+'min</span>';
-      }
-      body += '<div class="detail-time">Duração real: <b class="mono">'+fmtDuration(realMin)+'</b> '+deltaHtml+(b.pausedMs>=60000?' <span class="lay-stat">· trabalhando; parou '+fmtDuration(Math.round(b.pausedMs/60000))+'</span>':'')+'</div>' + pausasLinhaHtml(b) +
-        '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
-          '<button class="btn small ghost" data-act="adjust-open">✎ Ajustar duração real</button>' +
-        '</div>';
-
-      if(state.forgotFor===b.id){
-        body += '<div class="forgot-alert">' +
-          '<div class="fa-q">Quanto tempo essa tarefa realmente levou (a partir de '+timeStr(new Date(b.actualStart))+')?</div>' +
-          '<div class="duration-picker">' +
-            [15,30,45,60,90].map(function(m){ return '<button class="btn small" data-act="adjust-pick" data-min="'+m+'">'+m+'min</button>'; }).join('') +
-            (plannedMin!=null ? '<button class="btn small" data-act="adjust-pick" data-min="'+plannedMin+'">'+fmtDuration(plannedMin)+' (o planejado)</button>' : '') +
-          '</div>' +
-          '<div class="field-row" style="margin-top:8px; align-items:flex-end;">' +
-            '<div class="field" style="flex:1;"><label>Ou minutos exatos, desde o início real</label><input id="adjust-exact-min" type="number" min="1" step="1" placeholder="ex: 30"></div>' +
-            '<button class="btn small" data-act="adjust-exact" style="margin-bottom:1px;">Aplicar</button>' +
-          '</div>' +
-          '<button class="btn ghost small" data-act="adjust-cancel" style="margin-top:6px;">Cancelar</button>' +
-        '</div>';
-      }
       body += '<div class="action-col"><button class="btn ghost" data-act="del" style="color:var(--critical);">Excluir</button></div>';
     }
 
