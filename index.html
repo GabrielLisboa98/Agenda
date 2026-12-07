@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261204-1700b';</script>
+<script>window.AGENDA_BUILD = '20261207-1600';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261204-1700b"></script>
+<script src="cloud.js?v=20261207-1600"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1815,7 +1815,13 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .pn-fq-edit{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;}
 .pn-hub.compacto .pn-fq-edit{grid-template-columns:1fr;}
 .pn-fq-edit label{display:flex; flex-direction:column; gap:3px; font-size:.6111rem; font-weight:700; color:var(--ink-soft);}
-.pn-fq-edit select{font:inherit; font-size:.7222rem; font-weight:500; padding:6px 4px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--ink); min-width:0;}
+.pn-fq-edit select,.pn-fq-edit input{font:inherit; font-size:.7222rem; font-weight:500; padding:6px 4px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--ink); min-width:0;}
+.pn-fq-edit .pn-fq-regra{grid-column:1/-1; margin:2px 0 0; font-size:.6667rem;}
+.pn-fq-pq{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.6667rem; line-height:1.35; color:var(--ink-soft);}
+.pn-fq-pq.fixo{color:var(--ink); font-weight:600;}
+.pn-fq-unpin{border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:999px; padding:3px 9px; font:inherit; font-size:.6667rem; font-weight:600; cursor:pointer;}
+.pn-fq-auto{font-size:.7222rem; font-weight:700; color:var(--ink-soft); padding:7px 10px; border-radius:999px; background:var(--surface-2); white-space:nowrap;}
+.pn-tri-late{color:#E0402F;}
 .pn-fq-prox{display:flex; flex-direction:column; gap:2px; padding:9px 11px; border-radius:12px; background:color-mix(in srgb, var(--pc) 10%, var(--surface-3));}
 .pn-fq-prox span{font-size:.6111rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);}
 .pn-fq-prox b{font-size:.8333rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -13187,6 +13193,10 @@ window.addEventListener('keydown', function(e){
   var PN_REL_KEYS = ['a','m','b'];
   var PN_ESF = { l:{label:'Leve', bolts:'⚡', lvl:1, est:5}, m:{label:'Médio', bolts:'⚡⚡', lvl:2, est:15}, p:{label:'Pesado', bolts:'⚡⚡⚡', lvl:3, est:60} };
   var PN_ESF_KEYS = ['l','m','p'];
+  /* v194 — "Destrava" (3º pedaço do custo do atraso no WSJF, junto de urgência e valor): terminar este projeto libera
+     um pagamento, deixa o cliente de mãos livres ou desbloqueia outro projeto. Opcional; sem marcar vale 0. */
+  var PN_DEST = { a:{label:'Destrava muito', short:'Destrava++', w:3}, m:{label:'Destrava algo', short:'Destrava+', w:2}, b:{label:'Destrava pouco', short:'Destrava', w:1} };
+  var PN_DEST_KEYS = ['a','m','b'];
   var PN_LEGACY = { U:{'1':'u','2':'s','3':'m','4':'n'}, R:{'1':'a','2':'m','3':'b','4':'b'}, D:{'1':'p','2':'m','3':'l','4':'l'} };
   function pnIsLegacyLbl(id){ return /^[URD][1-4]$/.test(id); }
   function pnFromLegacy(labels, L){ for(var i=0;i<labels.length;i++){ var x=labels[i]; if(x && x.length===2 && x[0]===L && PN_LEGACY[L][x[1]]) return PN_LEGACY[L][x[1]]; } return ''; }
@@ -13215,7 +13225,7 @@ window.addEventListener('keydown', function(e){
     unsubPn = [
       db.collection('planPlans').onSnapshot(function(snap){
         PN.plans = snap.docs.map(function(d){ var v=d.data()||{}; return {id:d.id, name:v.name||'Sem nome', color:v.color||PN_PLAN_COLORS[0], order:v.order||0, labels:Array.isArray(v.labels)?v.labels:PN_DEFAULT_LABELS.slice(), categoryId:v.categoryId||null, createdAt:v.createdAt||'',
-          fila:PN_FILA[v.fila]?v.fila:'depois', filaOrd:typeof v.filaOrd==='number'?v.filaOrd:(v.order||0)+1000, rtIni:v.rtIni||'', rtFim:v.rtFim||'', porques:Array.isArray(v.porques)?v.porques:[], urg:PN_URG[v.urg]?v.urg:'', rel:PN_REL[v.rel]?v.rel:'', esf:PN_ESF[v.esf]?v.esf:''}; })
+          fila:PN_FILA[v.fila]?v.fila:'depois', filaOrd:typeof v.filaOrd==='number'?v.filaOrd:(v.order||0)+1000, rtIni:v.rtIni||'', rtFim:v.rtFim||'', porques:Array.isArray(v.porques)?v.porques:[], urg:PN_URG[v.urg]?v.urg:'', rel:PN_REL[v.rel]?v.rel:'', esf:PN_ESF[v.esf]?v.esf:'', dest:PN_DEST[v.dest]?v.dest:'', prazo:/^\d{4}-\d{2}-\d{2}$/.test(v.prazo||'')?v.prazo:'', fixo:!!v.fixo}; })
           .sort(function(a,b){ return a.order-b.order || (a.createdAt<b.createdAt?-1:1); });
         PN.ready.plans = true; after();
       }, function(){ PN.ready.plans=true; after(); }),
@@ -13473,36 +13483,67 @@ window.addEventListener('keydown', function(e){
     if(!r.esf){ var c={}; ts.forEach(function(t){ if(t.esf) c[t.esf]=(c[t.esf]||0)+1; }); var best=''; PN_ESF_KEYS.forEach(function(k){ if(c[k] && (!best || c[k]>c[best])) best=k; }); if(best){ r.esf=best; r.auto.esf=1; } }
     return r;
   }
-  function pnPlanScore(p){ var x=pnPlanTri(p); return (x.urg?PN_URG[x.urg].w:0)+(x.rel?PN_REL[x.rel].w:0); }
-  function pnPlanRank(){
-    return PN.plans.slice().sort(function(a,b){
-      var ea=pnPlanTri(a).esf, eb=pnPlanTri(b).esf;
-      return (pnPlanScore(b)-pnPlanScore(a)) || ((ea?PN_ESF[ea].lvl:2)-(eb?PN_ESF[eb].lvl:2)) || (PN_FILA[pnFilaOf(a)].n-PN_FILA[pnFilaOf(b)].n) || (a.filaOrd-b.filaOrd);
-    });
-  }
-  /* Sugestão: Foco = o 1º (e o 2º também, se for urgente/relevante de verdade: nota 5+); Paralelo = o seguinte; resto Depois. */
-  function pnFilaSugerida(){
-    var r=pnPlanRank(), s={foco:[], paralelo:[], depois:[]};
-    r.forEach(function(p, i){
-      if(i===0) s.foco.push(p.id);
-      else if(i===1 && pnPlanScore(p)>=5) s.foco.push(p.id);
-      else if(!s.paralelo.length) s.paralelo.push(p.id);
-      else s.depois.push(p.id);
+  /* v194 — ORDEM AUTOMÁTICA (pedido de 07/12: "não quero sugestão; quero uma regra que diga por que este vem primeiro,
+     e que nunca empate"). Nota = urgência + relevância + destrava. O esforço NÃO entra na nota: é critério de desempate
+     ("está tudo igual? vou no que consigo engajar"). Desempate, nesta ordem: prazo de entrega mais perto (sem prazo fica
+     atrás de quem tem) → menor esforço → quem está há mais tempo no app (createdAt) → ordem de criação. */
+  function pnPlanNota(p){ var x=pnPlanTri(p); return {u:x.urg?PN_URG[x.urg].w:0, r:x.rel?PN_REL[x.rel].w:0, d:p.dest?PN_DEST[p.dest].w:0}; }
+  function pnPlanScore(p){ var n=pnPlanNota(p); return n.u+n.r+n.d; }
+  var PN_DESEMPATE=[
+    {k:'prazo', txt:'prazo mais perto', f:function(a,b){ var pa=a.prazo||'9999', pb=b.prazo||'9999'; return pa<pb?-1:pa>pb?1:0; }},
+    {k:'esf', txt:'menos esforço', f:function(a,b){ var ea=pnPlanTri(a).esf, eb=pnPlanTri(b).esf; return (ea?PN_ESF[ea].lvl:2)-(eb?PN_ESF[eb].lvl:2); }},
+    {k:'idade', txt:'está há mais tempo na fila', f:function(a,b){ var ca=a.createdAt||'', cb=b.createdAt||''; return ca<cb?-1:ca>cb?1:(a.order-b.order); }}
+  ];
+  function pnPlanCmp(a,b){ var d=pnPlanScore(b)-pnPlanScore(a); if(d) return d; for(var i=0;i<PN_DESEMPATE.length;i++){ d=PN_DESEMPATE[i].f(a,b); if(d) return d; } return a.id<b.id?-1:1; }
+  /* Qual critério separou a de b (b vem logo depois de a no ranking) — para o "por quê" em uma linha. */
+  function pnDesempateTxt(a,b){ if(!a||!b||pnPlanScore(a)!==pnPlanScore(b)) return ''; for(var i=0;i<PN_DESEMPATE.length;i++){ if(PN_DESEMPATE[i].f(a,b)) return PN_DESEMPATE[i].txt; } return ''; }
+  function pnPlanRank(){ return PN.plans.slice().sort(pnPlanCmp); }
+  /* A fila sai sozinha do ranking: os 2 primeiros em Foco, os 2 seguintes em Paralelo, o resto em Depois.
+     Exceção = alfinete (fixo): quem ele moveu à mão fica na seção/posição em que pôs; os automáticos preenchem o resto. */
+  function pnFilaAuto(){
+    var auto=pnPlanRank().filter(function(p){ return !p.fixo; }), s={foco:[], paralelo:[], depois:[]};
+    PN_FILA_KEYS.forEach(function(f){
+      var fix=PN.plans.filter(function(p){ return p.fixo && pnFilaOf(p)===f; }).sort(function(a,b){ return a.filaOrd-b.filaOrd; });
+      var lim=f==='depois'?Infinity:Math.max(PN_FILA[f].max, fix.length), lst=[];
+      while(lst.length+fix.length<lim && auto.length) lst.push(auto.shift().id);
+      if(f==='depois') lst=lst.concat(auto.splice(0).map(function(p){ return p.id; }));
+      fix.forEach(function(p){ var i=Math.max(0, Math.min(Math.round(p.filaOrd), lst.length)); lst.splice(i, 0, p.id); });
+      s[f]=lst;
     });
     return s;
+  }
+  function pnFilaSugerida(){ return pnFilaAuto(); }
+  /* Grava a fila automática quando ela muda (depois de cada snapshot do Planner). Só escreve o que difere, então o
+     snapshot seguinte já bate e para; não mexe enquanto ele arrasta. */
+  var pnFilaSyncT=null;
+  function pnFilaSync(){
+    clearTimeout(pnFilaSyncT);
+    pnFilaSyncT=setTimeout(function(){
+      if(!state.db || !PN.ready.plans || !PN.ready.tasks || PN.drag || dragActive || PN.fqDrag) return;
+      var s=pnFilaAuto(); PN_FILA_KEYS.forEach(function(f){ pnSalvarFila(f, s[f]); });
+    }, 250);
+  }
+  /* "Por que está aqui" em uma linha: a nota decomposta e, se empatou com o vizinho, o que desempatou. */
+  function pnFilaPorqueCurto(p){
+    if(p.fixo) return 'Posição alterada na mão (alfinete).';
+    var r=pnPlanRank(), i=r.indexOf(p), n=pnPlanNota(p), t='Nota '+(n.u+n.r+n.d)+' (urgência '+n.u+' + relevância '+n.r+(n.d?' + destrava '+n.d:'')+')';
+    var acima=r[i-1], abaixo=r[i+1], de1=pnDesempateTxt(acima,p), de2=pnDesempateTxt(p,abaixo);
+    if(de1) t+='. Empatou com “'+acima.name+'”, que passou na frente: '+de1;
+    else if(de2) t+='. Empatou com “'+abaixo.name+'” e passou na frente: '+de2;
+    return t+'.';
   }
   function pnSalvarFila(f, ids){ ids.forEach(function(id, i){ var p=pnPlanById(id); if(p && (p.fila!==f || p.filaOrd!==i)) state.db.collection('planPlans').doc(id).update({fila:f, filaOrd:i}); }); }
   /* Move um plano para a seção f na posição pos (fim se não vier). Respeita o limite da seção com um aviso calmo. */
   function pnMoverFila(id, f, pos){
     var p=pnPlanById(id); if(!p || !PN_FILA[f]) return false;
-    var lst=pnFilaList(f).filter(function(x){ return x.id!==id; });
-    if(pnFilaOf(p)!==f && lst.length>=PN_FILA[f].max){
-      showToast('O '+PN_FILA[f].label+' já tem '+PN_FILA[f].max+'. Tire um antes (mande para '+(f==='foco'?'Paralelo ou Depois':'Depois')+') — pouca coisa aberta faz tudo andar.', '✋');
+    var fixos=PN.plans.filter(function(x){ return x.id!==id && x.fixo && pnFilaOf(x)===f; }).length;
+    if(fixos>=PN_FILA[f].max){
+      showToast('O '+PN_FILA[f].label+' já tem '+PN_FILA[f].max+' projetos presos com alfinete. Solte um antes.', '✋');
       return false;
     }
-    var ids=lst.map(function(x){ return x.id; }); if(pos==null || pos>ids.length) pos=ids.length; ids.splice(pos, 0, id);
-    var de=pnFilaOf(p); pnSalvarFila(f, ids);
-    if(de!==f) pnSalvarFila(de, pnFilaList(de).filter(function(x){ return x.id!==id; }).map(function(x){ return x.id; }));
+    var lst=pnFilaAuto()[f].filter(function(x){ return x!==id; }); if(pos==null || pos>lst.length) pos=lst.length;
+    /* Mexer à mão = alfinete: fica onde ele pôs até soltar; os outros se reorganizam pela regra em volta. */
+    state.db.collection('planPlans').doc(id).update({fila:f, filaOrd:pos, fixo:true});
     return true;
   }
   function pnPlanTriHtml(p){
@@ -13510,6 +13551,8 @@ window.addEventListener('keydown', function(e){
     if(x.urg) s+='<span class="pn-tri'+a('urg')+'" title="Urgência: '+PN_URG[x.urg].label+t('urg')+'"><i style="background:'+PN_URG[x.urg].color+'"></i>'+PN_URG[x.urg].short+'</span>';
     if(x.rel) s+='<span class="pn-tri pn-tri-r'+a('rel')+'" title="Relevância: '+PN_REL[x.rel].label+t('rel')+'">'+PN_REL[x.rel].stars+'</span>';
     if(x.esf) s+='<span class="pn-tri'+a('esf')+'" title="Esforço: '+PN_ESF[x.esf].label+t('esf')+'">'+estIcon(PN_ESF[x.esf].est)+PN_ESF[x.esf].label+'</span>';
+    if(p.dest) s+='<span class="pn-tri" title="'+PN_DEST[p.dest].label+': libera pagamento, cliente ou outro projeto">'+PN_DEST[p.dest].short+'</span>';
+    if(p.prazo) s+='<span class="pn-tri'+(p.prazo<todayStr()?' pn-tri-late':'')+'" title="Prazo de entrega">prazo '+fmtDateShort(p.prazo)+'</span>';
     return s || '<span class="pn-tri auto">sem urgência/relevância ainda</span>';
   }
   function pnPlanEditHtml(p){
@@ -13517,7 +13560,10 @@ window.addEventListener('keydown', function(e){
     return '<div class="pn-fq-edit">' +
       sel('urg', PN_URG_KEYS, PN_URG, 'Urgência', function(k){ return PN_URG[k].label; }) +
       sel('rel', PN_REL_KEYS, PN_REL, 'Relevância', function(k){ return PN_REL[k].stars+' '+PN_REL[k].label; }) +
-      sel('esf', PN_ESF_KEYS, PN_ESF, 'Esforço', function(k){ return PN_ESF[k].bolts+' '+PN_ESF[k].label; }) + '</div>';
+      sel('esf', PN_ESF_KEYS, PN_ESF, 'Esforço', function(k){ return PN_ESF[k].bolts+' '+PN_ESF[k].label; }) +
+      '<label title="Terminar este projeto libera um pagamento, o cliente ou outro projeto?">Destrava<select data-pf="dest" data-plan-id="'+p.id+'"><option value="">Não marcado</option>'+PN_DEST_KEYS.map(function(k){ return '<option value="'+k+'"'+(p.dest===k?' selected':'')+'>'+PN_DEST[k].label+'</option>'; }).join('')+'</select></label>' +
+      '<label>Prazo de entrega<input type="date" data-pf="prazo" data-plan-id="'+p.id+'" value="'+(p.prazo||'')+'"></label>' +
+      '<p class="lay-tip pn-fq-regra">Ordem automática: <b>urgência + relevância + destrava</b>. Empate → prazo mais perto → menos esforço → há mais tempo na fila.</p></div>';
   }
   function pnHubCardHtml(p, f, idx){
     var today=todayStr();
@@ -13533,6 +13579,7 @@ window.addEventListener('keydown', function(e){
     return '<div class="pn-hub-card fq-'+f+'" data-hub="'+p.id+'" draggable="true" tabindex="0" role="button" aria-label="Abrir '+escapeHtml(p.name)+'" style="--pc:'+p.color+'">' +
       '<span class="pn-hub-top">'+(f!=='depois'?'<span class="pn-fq-n" title="'+PN_FILA[f].label+' nº '+(idx+1)+'">'+(idx+1)+'</span>':'<i></i>')+'<b>'+escapeHtml(p.name)+'</b>'+(cat?'<em class="pn-fq-cat" style="--cc:'+cat.color+'" title="Categoria: os blocos deste plano contam em '+escapeHtml(cat.name)+'">'+escapeHtml(cat.name)+'</em>':'')+'</span>' +
       pnPorqueHtml(p, f==='depois') +
+      '<span class="pn-fq-pq'+(p.fixo?' fixo':'')+'">'+(p.fixo?'<span>📌 Posição alterada na mão</span><button type="button" class="pn-fq-unpin" data-fq-unpin title="Soltar o alfinete: volta ao lugar da ordem automática">Voltar ao automático</button>':escapeHtml(pnFilaPorqueCurto(p)))+'</span>' +
       '<button type="button" class="pn-fq-tri" data-fq-edit="'+p.id+'" title="Urgência · relevância · esforço do projeto — toque para mudar">'+pnPlanTriHtml(p)+'<span class="pn-fq-pen">'+pnIc('edit')+'</span></button>' +
       (ed ? pnPlanEditHtml(p) : '') +
       (f!=='depois' && prox ? '<span class="pn-fq-prox"><span>Próxima tarefa</span><b>'+escapeHtml(prox.title)+'</b></span>' : '') +
@@ -13576,15 +13623,13 @@ window.addEventListener('keydown', function(e){
   function rtDataLonga(d){ var x=new Date(d+'T12:00:00'); return RT_DIAS[(x.getDay()+6)%7]+' '+fmtDateShort(d); }
   /* Por que o plano está onde está na fila — em frase (pedido: "por que o Casa Nova ficou no Foco? qual vem depois?") */
   function rtPorqueFila(p){
-    var f=pnFilaOf(p), lst=pnFilaList(f), pos=lst.indexOf(p)+1, tri=pnPlanTri(p), sug=pnFilaSugerida(), partes=[];
-    if(tri.urg) partes.push('urgência '+PN_URG[tri.urg].label.toLowerCase()); if(tri.rel) partes.push('relevância '+PN_REL[tri.rel].label.toLowerCase()); if(tri.esf) partes.push('esforço '+PN_ESF[tri.esf].label.toLowerCase());
-    var nota = partes.length ? partes.join(', ')+(tri.auto&&(tri.auto.urg||tri.auto.rel)?' (vindo das tarefas)':'') : 'sem urgência/relevância marcadas';
-    var sugF = sug.foco.indexOf(p.id)>=0?'foco':sug.paralelo.indexOf(p.id)>=0?'paralelo':'depois';
-    var txt = f==='foco' ? 'Está em Foco (nº '+pos+' da fila) porque você o colocou aqui. ' : f==='paralelo' ? 'Está em Paralelo: anda junto com o Foco, com a fatia menor da semana. ' : 'Está no Depois, posição '+pos+': começa quando o Foco liberar a vaga. ';
-    txt += 'Nota: '+nota+'. ';
-    if(sugF===f) txt += 'É também o que a sugestão (urgência + relevância, empate → mais leve) indicaria.';
-    else { var alvo=sug.foco.map(pnPlanById).filter(Boolean)[0]; txt += 'Pela sugestão automática ficaria em '+PN_FILA[sugF].label+(f==='foco'&&alvo&&alvo.id!==p.id?' — o sugerido para Foco seria “'+alvo.name+'”':'')+'.'; }
-    return txt;
+    var f=pnFilaOf(p), pos=pnFilaList(f).indexOf(p)+1, tri=pnPlanTri(p);
+    var txt = (f==='foco' ? 'Está em Foco (nº '+pos+')' : f==='paralelo' ? 'Está em Paralelo (nº '+pos+'): anda junto com o Foco, com a fatia menor da semana' : 'Está no Depois, posição '+pos+': começa quando o Foco liberar a vaga');
+    txt += p.fixo ? ', onde você o prendeu com alfinete. ' : ' pela ordem automática. ';
+    txt += pnFilaPorqueCurto(p).replace('Posição alterada na mão (alfinete).','');
+    if(tri.auto&&(tri.auto.urg||tri.auto.rel)) txt+=' (urgência/relevância vindas das tarefas)';
+    if(p.prazo) txt+=' Prazo de entrega: '+fmtDateShort(p.prazo)+'.';
+    return txt.trim();
   }
   function pnTaskHrsEst(t){ return +t.horas>0 ? +t.horas : (t.esf && PN_ESF_H[t.esf] ? PN_ESF_H[t.esf] : 2); }
   function pnHorasTxt(h){ h=Math.round(h*2)/2; return (h%1 ? String(h).replace('.',',') : h)+'h'; }
@@ -13940,7 +13985,7 @@ window.addEventListener('keydown', function(e){
     var dv=pnDivisao(), total=PN.tasks.filter(function(t){ return t.status!=='ok'; }).length;
     var sec=PN_FILA_KEYS.map(function(f){
       var lst=pnFilaList(f), pctTxt = f==='foco' ? dv[0]+'% do tempo' : f==='paralelo' ? dv[1]+'% do tempo' : 'fila de espera';
-      var vazio = f==='foco' ? 'Nada em Foco ainda. Toque em <b>Sugerir ordem</b> ou use o botão “Foco” num projeto.' : f==='paralelo' ? 'Nenhum projeto paralelo. Bom lugar para um estudo da carreira.' : 'Nada esperando.';
+      var vazio = f==='foco' ? 'Nada em Foco ainda. Marque urgência e relevância nos projetos.' : f==='paralelo' ? 'Nenhum projeto paralelo. Bom lugar para um estudo da carreira.' : 'Nada esperando.';
       return '<section class="pn-fq-sec fq-'+f+'" data-fq-sec="'+f+'">' +
         '<div class="pn-fq-h"><span class="pn-fq-big">'+PN_FILA[f].n+'</span><div><b>'+PN_FILA[f].label+'</b><span>'+pctTxt+(PN_FILA[f].max<99?' · até '+PN_FILA[f].max:'')+' · '+PN_FILA[f].dica+'</span></div><em>'+lst.length+'</em></div>' +
         '<div class="pn-hub'+(f==='depois'?' compacto':'')+'">'+(lst.length ? lst.map(function(p, i){ return pnHubCardHtml(p, f, i); }).join('') : '<div class="pn-fq-vazio">'+vazio+'</div>') +
@@ -13948,8 +13993,8 @@ window.addEventListener('keydown', function(e){
       '</section>';
     }).join('');
     return '<div class="pn-wrap pn-fila"><div class="pn-head"><div class="pn-crumbs"><span class="pn-plan-name" style="border:none;cursor:default;">Meus planos</span><span class="pn-summary">'+PN.plans.length+' plano'+(PN.plans.length!==1?'s':'')+' · '+total+' tarefas em aberto</span></div>' +
-        '<div class="pn-fq-top"><span class="pn-fq-div" title="Como a semana se divide: Foco · Paralelo · Leves e o resto. Ajuste no Planejamento.">'+dv[0]+' · '+dv[1]+' · '+dv[2]+'</span><button class="btn small" id="pn-fq-sug" title="Ordenar por urgência + relevância (no empate, o mais leve)">✦ Sugerir ordem</button></div></div>' +
-      '<div class="pn-fq-lead lay-tip">A ordem de ataque: <b>1 · Foco</b> recebe a maior parte da semana, <b>2 · Paralelo</b> anda um pouco todo dia (pode ser um estudo), <b>3 · Depois</b> espera a vez. Arraste os cartões ou use os botões.</div>' +
+        '<div class="pn-fq-top"><span class="pn-fq-div" title="Como a semana se divide: Foco · Paralelo · Leves e o resto. Ajuste no Planejamento.">'+dv[0]+' · '+dv[1]+' · '+dv[2]+'</span><span class="pn-fq-auto" title="A fila se organiza sozinha pela regra. Mexer num cartão à mão prende ele com alfinete.">Ordem automática</span></div></div>' +
+      '<div class="pn-fq-lead lay-tip">A fila se organiza sozinha: <b>nota = urgência + relevância + destrava</b>; no empate vale o <b>prazo mais perto</b>, depois o <b>menor esforço</b>, depois quem está <b>há mais tempo na fila</b>. Os 2 primeiros vão para <b>Foco</b>, os 2 seguintes para <b>Paralelo</b>. Mexeu à mão? O cartão fica preso com 📌 até você soltar.</div>' +
       (PN.sugOpen ? pnSugestaoHtml() : '') + sec + '</div>';
   }
   function pnWirePlansHub(app){
@@ -13960,11 +14005,12 @@ window.addEventListener('keydown', function(e){
       c.onkeydown=function(e){ if((e.key==='Enter'||e.key===' ') && e.target===c){ e.preventDefault(); abre(id); } };
       Array.prototype.forEach.call(c.querySelectorAll('[data-fq-mv]'), function(b){ b.onclick=function(){ var f=b.getAttribute('data-fq-mv'); var p=pnPlanById(id); if(p && pnFilaOf(p)===f) return; if(pnMoverFila(id, f)) showToast('"'+p.name+'" → '+PN_FILA[f].label, '↕'); }; });
       var up=c.querySelector('[data-fq-up]'), dn=c.querySelector('[data-fq-dn]');
-      var mexe=function(d){ var p=pnPlanById(id), f=pnFilaOf(p), ids=pnFilaList(f).map(function(x){ return x.id; }), i=ids.indexOf(id), j=i+d; if(j<0||j>=ids.length) return; ids.splice(i,1); ids.splice(j,0,id); pnSalvarFila(f, ids); };
+      var mexe=function(d){ var p=pnPlanById(id), f=pnFilaOf(p), ids=pnFilaList(f).map(function(x){ return x.id; }), i=ids.indexOf(id), j=i+d; if(j<0||j>=ids.length) return; pnMoverFila(id, f, j); };
+      var un=c.querySelector('[data-fq-unpin]'); if(un) un.onclick=function(e){ e.stopPropagation(); state.db.collection('planPlans').doc(id).update({fixo:false}); };
       if(up) up.onclick=function(){ mexe(-1); }; if(dn) dn.onclick=function(){ mexe(1); };
       var ed=c.querySelector('[data-fq-edit]'); if(ed) ed.onclick=function(){ PN.hubEdit = PN.hubEdit===id ? null : id; render(); };
       var wy=c.querySelector('[data-pn-why]'); if(wy) wy.onclick=function(e){ e.stopPropagation(); openModal({type:'pnPorque', id:id}); };
-      Array.prototype.forEach.call(c.querySelectorAll('select[data-pf]'), function(s){ s.onchange=function(){ var o={}; o[s.getAttribute('data-pf')]=s.value; state.db.collection('planPlans').doc(id).update(o); }; });
+      Array.prototype.forEach.call(c.querySelectorAll('select[data-pf],input[data-pf]'), function(s){ s.onchange=function(){ var o={}; o[s.getAttribute('data-pf')]=s.value; state.db.collection('planPlans').doc(id).update(o); }; });
       /* Arrastar (PC): solta numa seção, na posição do cartão mais perto. No celular ficam os botões. */
       c.addEventListener('dragstart', function(e){ if(e.target.closest('select')){ e.preventDefault(); return; } PN.fqDrag=id; c.classList.add('fq-dragging'); try{ e.dataTransfer.setData('text/plain', id); e.dataTransfer.effectAllowed='move'; }catch(_){ } });
       c.addEventListener('dragend', function(){ PN.fqDrag=null; c.classList.remove('fq-dragging'); Array.prototype.forEach.call(app.querySelectorAll('.fq-over'), function(x){ x.classList.remove('fq-over'); }); });
@@ -14852,7 +14898,7 @@ window.addEventListener('keydown', function(e){
 
   PN.sessions = []; PN.ready.sessions = false; PN.sessionsVer = 0; PN.sessionsSig = null;
   var pnDoneSeen = null;
-  function pnAfter(){ if(PN.drag || dragActive){ PN.dirty=true; return; } render(); }
+  function pnAfter(){ pnFilaSync(); if(PN.drag || dragActive){ PN.dirty=true; return; } render(); }
 
   var pnSessTimer=null;
   function pnSessionsChanged(){
