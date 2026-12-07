@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/sl-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/sl-apple-touch-icon.png">
-<script>window.AGENDA_BUILD = '20261207-1600';</script>
+<script>window.AGENDA_BUILD = '20261207-1700';</script>
 <script src="config.js"></script>
-<script src="cloud.js?v=20261207-1600"></script>
+<script src="cloud.js?v=20261207-1700"></script>
 <style>@media (max-width:860px){ .ac-dot{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 18px)!important;} .ac-menu{left:calc(16px + env(safe-area-inset-left,0px))!important; bottom:auto!important; top:calc(var(--safe-top,0px) + 54px)!important;} }</style>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Agenda</title>
@@ -1720,6 +1720,7 @@ button.pn-crumb-root:hover{background:var(--accent-soft); color:var(--ink);}
 .ord-box{user-select:none; -webkit-user-select:none;} body.ord-on, body.ord-on *{cursor:grabbing!important;}
 .ord-vaga{outline:2px dashed color-mix(in srgb, var(--accent) 40%, transparent); outline-offset:-2px;}
 .cat-grip{cursor:grab; color:var(--ink-faint); font-size:1rem; line-height:1; padding:6px 2px; touch-action:none; user-select:none; text-align:center;} .cat-grip:hover{color:var(--ink);}
+.cat-dup{display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:.7222rem; color:#C0532F;} .cat-dup b{font-weight:700;}
 .cat-eh-area{display:inline-flex; align-items:center; gap:6px; font-size:.7222rem; font-weight:700; color:var(--ink-soft); padding:6px 10px; border-radius:999px; background:color-mix(in srgb, var(--ac, var(--accent)) 12%, transparent);} .cat-eh-area i{width:8px; height:8px; border-radius:50%; background:var(--ac, var(--accent));}
 .cat-row input[readonly]{cursor:default;}
 .tp-mig .panel-body{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:.8333rem;} .tp-mig .panel-body>span{flex:1 1 260px;}
@@ -5024,7 +5025,7 @@ function render(){if(!R||!active)return;
    e quem quiser entender abre. Abriu uma vez, fica aberta naquele aparelho. */
 let xopen=new Set();try{xopen=new Set(JSON.parse(lsGet('mv-fx','[]')))}catch(_){}
 function foldExplain(m){let i=0;for(const p of m.querySelectorAll('.vhero p, p.note')){const k='x:'+view+':'+(i++);if(p.textContent.trim().length<70)continue;
-  const on=xopen.has(k);p.classList.add('fx');p.classList.toggle('open',on);const b=document.createElement('button');b.type='button';b.className='fx-more';b.dataset.fx=k;b.textContent=on?'menos':'mais';b.setAttribute('aria-expanded',on);p.appendChild(b);
+  const on=xopen.has(k);p.classList.add('fx');p.classList.toggle('open',on);const b=document.createElement('button');b.type='button';b.className='fx-more';b.dataset.fx=k;b.textContent=on?'minimizar':'ver mais';b.setAttribute('aria-expanded',on);p.appendChild(b);
   if(!on)requestAnimationFrame(()=>{if(p.isConnected&&!p.classList.contains('open')&&p.clientHeight>0&&p.scrollHeight<=p.clientHeight+2){p.classList.remove('fx');b.remove()}})}}
 function closeD(){$('#drawer').classList.remove('open');$('#scrim').classList.remove('on');cur=null}
 /* Campos de texto longos do cartão crescem com o texto: dá para ler a frase inteira sem rolar dentro do campo. */
@@ -5330,7 +5331,7 @@ $('#dx').onclick=closeD;$('#scrim').onclick=closeD;
 document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'&&$('#drawer').classList.contains('open'))closeD()});
 $('#main').addEventListener('click',e=>{
   if(suppressClick){suppressClick=false;return}
-  const fx=e.target.closest('[data-fx]');if(fx){e.stopPropagation();const k=fx.dataset.fx,p=fx.parentElement,on=!xopen.has(k);on?xopen.add(k):xopen.delete(k);lsSet('mv-fx',JSON.stringify([...xopen]));p.classList.toggle('open',on);fx.textContent=on?'menos':'mais';fx.setAttribute('aria-expanded',on);return}
+  const fx=e.target.closest('[data-fx]');if(fx){e.stopPropagation();const k=fx.dataset.fx,p=fx.parentElement,on=!xopen.has(k);on?xopen.add(k):xopen.delete(k);lsSet('mv-fx',JSON.stringify([...xopen]));p.classList.toggle('open',on);fx.textContent=on?'minimizar':'ver mais';fx.setAttribute('aria-expanded',on);return}
   const fb=e.target.closest('[data-fold]');if(fb){e.stopPropagation();const k=fb.dataset.fold;fold.has(k)?fold.delete(k):fold.add(k);saveFold();render();return}
   const fa=e.target.closest('[data-foldall]');if(fa){const ks=S.areas.filter(a=>S.goals.some(g=>g.areaId===a.id)).map(a=>'a:'+a.id);const all=ks.every(k=>fold.has(k));ks.forEach(k=>all?fold.delete(k):fold.add(k));saveFold();render();return}
   const dp=e.target.closest('[data-depth]');if(dp){mdepth=dp.dataset.depth;lsSet('mv-depth',mdepth);render();return}
@@ -9783,9 +9784,9 @@ window.addEventListener('keydown', function(e){
           weekdayGoalMin: v.weekdayGoalMin!=null ? v.weekdayGoalMin : legacyDay,
           weekendGoalMin: v.weekendGoalMin!=null ? v.weekendGoalMin : legacyDay,
           weeklyFreqDays: v.weeklyFreqDays!=null ? v.weeklyFreqDays : null,
-          icon:v.icon||null, apptCounts:!!v.apptCounts, areaId:v.areaId||''};
+          icon:v.icon||null, apptCounts:!!v.apptCounts, areaId:v.areaId||'', areaCat:v.areaCat||''};
       });
-      state.categories = cats;
+      state.categories = cats; catAreaSync();
       if(state.metricsRaw) state.metricsBlocks = state.metricsRaw.filter(countsInMetrics);
       if(cats.length===0 && !state.seededCategories){
         state.seededCategories=true;
@@ -15553,7 +15554,7 @@ window.addEventListener('keydown', function(e){
   }
   /* Explicações recolhidas no app inteiro: textos de explicação mostram só a primeira linha, em letra menor,
      com "mais" para abrir. Aberto uma vez, fica aberto naquele aparelho (guardado pelo começo do texto). */
-  var FX_SEL='.cfg-title p, p.cfg-note, div.cfg-note, p.lay-tip, div.lay-tip, .panel-body > p.empty-hint, .hero-note.lay-tip, .chart-sub, div.radar-foot, div.empty-hint, .panel-body.empty-hint, div.cfg-sub, div.ap-note, .pn-empty p';
+  var FX_SEL='.tp-head p, .tp-leg, .tp-mig .panel-body > span, .tp-conv-cta .panel-body > span, .fx-txt, .cfg-title p, p.cfg-note, div.cfg-note, p.lay-tip, div.lay-tip, .panel-body > p.empty-hint, .hero-note.lay-tip, .chart-sub, div.radar-foot, div.empty-hint, .panel-body.empty-hint, div.cfg-sub, div.ap-note, .pn-empty p';
   var FX_OPEN={}; try{ FX_OPEN=JSON.parse(localStorage.getItem('agenda-fx')||'{}')||{}; }catch(_){}
   function fxKey(t){ var s=String(t).slice(0,48), n=0; for(var i=0;i<s.length;i++) n=(n*31+s.charCodeAt(i))>>>0; return n.toString(36); }
   function foldExplainHost(root){
@@ -15564,8 +15565,8 @@ window.addEventListener('keydown', function(e){
       var txt=(el.textContent||'').trim(); if(txt.length<56) return;
       var k=fxKey(txt), on=!!FX_OPEN[k];
       el.classList.add('fx-h'); el.classList.toggle('open', on);
-      var b=document.createElement('button'); b.type='button'; b.className='fx-more'; b.textContent=on?'menos':'mais'; b.setAttribute('aria-expanded', on?'true':'false');
-      b.onclick=function(e){ e.stopPropagation(); var o=!el.classList.contains('open'); el.classList.toggle('open', o); b.textContent=o?'menos':'mais'; b.setAttribute('aria-expanded', o?'true':'false');
+      var b=document.createElement('button'); b.type='button'; b.className='fx-more'; b.textContent=on?'minimizar':'ver mais'; b.setAttribute('aria-expanded', on?'true':'false');
+      b.onclick=function(e){ e.stopPropagation(); var o=!el.classList.contains('open'); el.classList.toggle('open', o); b.textContent=o?'minimizar':'ver mais'; b.setAttribute('aria-expanded', o?'true':'false');
         if(o) FX_OPEN[k]=1; else delete FX_OPEN[k]; try{ localStorage.setItem('agenda-fx', JSON.stringify(FX_OPEN)); }catch(_){} };
       el.appendChild(b);
       /* Coube numa linha só? Então não precisa de "mais". */
@@ -16037,7 +16038,7 @@ window.addEventListener('keydown', function(e){
   var MV_API={
     nav:function(t){ setView('mv-'+t); },
     cats:function(){ return (state.categories||[]).filter(function(c){ return !c.archived; }).map(function(c){ return {id:c.id, name:c.name, color:c.color}; }); },
-    onData:function(){ whyRebuild(); mvStripAposMetas(); },
+    onData:function(){ whyRebuild(); mvStripAposMetas(); catAreaSync(); },
     pageWhys:function(){ return state.whyPageItems||[]; },
     schedule:function(t){ mvScheduleTask(t); },
     planned:function(){ return state.mvPlanned||{}; }
@@ -21587,8 +21588,9 @@ window.addEventListener('keydown', function(e){
             ICON_CHOICES.map(function(ic){ return '<button data-act="icon" data-icon="'+ic+'" class="'+(ic===c.icon?'sel':'')+'">'+ic+'</button>'; }).join('') +
           '</div>' +
         '</div>' +
-        '<input type="text" value="'+escapeHtml(c.name)+'" data-act="name"'+(eh?' readonly title="É uma área da vida: o nome vem do Metas (mude lá)"':'')+'>' +
-        (eh ? '<span class="cat-eh-area" style="--ac:'+(eh.color||c.color)+'" title="Esta categoria é a própria área da vida"><i></i>Área da vida</span>'
+        '<input type="text" value="'+escapeHtml(c.name)+'" data-act="name"'+(eh?' title="É uma área da vida: mudar o nome aqui muda também no Mapa do Metas"':'')+'>' +
+        (eh ? '<span class="cat-eh-area" style="--ac:'+(eh.color||c.color)+'" title="Esta categoria é a própria área da vida — o mesmo item do Mapa"><i></i>Área da vida</span>'
+            : catDupDe(c) ? '<span class="cat-dup" title="Tem o mesmo nome de uma área da vida que já existe"><b>Repetida</b><button type="button" class="btn small" data-act="juntar" data-alvo="'+catDupDe(c).id+'">Juntar com a área</button></span>'
             : '<select class="cat-area" data-act="area" title="A qual área da vida esta categoria extra pertence (ex.: Sono → Saúde)">'+tempoAreaOpts(c.areaId)+'</select>') +
         '<div class="goal-group" title="Meta de horas por dia">' +
           '<div class="goal-field"><input type="number" class="goal-input" min="0" max="24" step="0.5" placeholder="0" title="Meta por dia útil (segunda a sexta), em horas" data-act="goal-weekday" value="'+(c.weekdayGoalMin?(c.weekdayGoalMin/60):'')+'"><span class="goal-field-label">seg-sex</span></div>' +
@@ -21606,7 +21608,8 @@ window.addEventListener('keydown', function(e){
     Array.prototype.forEach.call(list.querySelectorAll('.cat-row'), function(row){
       var id=row.getAttribute('data-id');
       var ar=row.querySelector('[data-act=area]'); if(ar) ar.addEventListener('change', function(){ state.db.collection('categories').doc(id).update({areaId:ar.value}); });
-      row.querySelector('[data-act=name]').addEventListener('change', function(e){ if(e.target.readOnly) return; state.db.collection('categories').doc(id).update({name:e.target.value.trim()||'Categoria'}); });
+      row.querySelector('[data-act=name]').addEventListener('change', function(e){ var nome=e.target.value.trim()||'Categoria', c=catById(id); if(c && catRenomearArea(c, nome)) return; state.db.collection('categories').doc(id).update({name:nome}); });
+      var jt=row.querySelector('[data-act=juntar]'); if(jt) wireArmConfirm(jt, 'Juntar? Os blocos vão para a área', function(){ catJuntar(id, jt.getAttribute('data-alvo')); showToast('Categoria repetida juntada à área.', '✓'); });
       var acBtn=row.querySelector('[data-act=appt-counts]');
       if(acBtn) acBtn.addEventListener('click', function(){ var cur=catById(id); state.db.collection('categories').doc(id).update({apptCounts:!(cur&&cur.apptCounts)}); });
 
@@ -21687,7 +21690,57 @@ window.addEventListener('keydown', function(e){
   }
   /* v191: categoria que É uma área da vida (mesmo nome da área do Metas). Essas não escolhem área — elas são a área.
      As demais (ex.: Sono) são extras e escolhem a área a que pertencem (Sono → Saúde). */
-  function catEhArea(c){ if(!c) return null; var A=tempoAreas(), n=normText(c.name||'').trim(); for(var i=0;i<A.length;i++) if(normText(A[i].name).trim()===n) return A[i]; return null; }
+  /* v195 — UM MODELO SÓ, como no Revit (pedido de 07/12: renomeou a área no Mapa e o Tempo não mudou; apareceram duas
+     "Espiritualidade"). Antes a ligação categoria ↔ área era pelo NOME: renomeou um lado, a ligação quebrava e a categoria
+     virava "extra" (e às vezes nascia outra com o nome novo). Agora a categoria-área guarda o id da área (areaCat) e o nome
+     é sempre o da área: renomear no Mapa muda aqui; renomear aqui muda no Mapa. */
+  function catEhArea(c){ if(!c) return null; var A=tempoAreas(), i;
+    if(c.areaCat){ for(i=0;i<A.length;i++) if(A[i].id===c.areaCat) return A[i]; return null; }
+    var n=normText(c.name||'').trim();
+    for(i=0;i<A.length;i++) if(normText(A[i].name).trim()===n && !(state.categories||[]).some(function(x){ return x!==c && x.areaCat===A[i].id; })) return A[i];
+    return null; }
+  /* Repetida: mesmo nome de uma categoria-área, mas não é ela (ex.: a 2ª "Espiritualidade"). Pode juntar com a certa. */
+  function catDupDe(c){ if(!c || catEhArea(c)) return null; var n=normText(c.name||'').trim();
+    return (state.categories||[]).filter(function(x){ return x!==c && catEhArea(x) && normText(x.name||'').trim()===n; })[0] || null; }
+  var catSyncT=null;
+  function catAreaSync(){ clearTimeout(catSyncT); catSyncT=setTimeout(catAreaSyncAgora, 400); }
+  function catAreaSyncAgora(){
+    var d=state.catAreasDoc; if(!state.db || !state.categories || !state.categories.length || !d || !d.feito || d.desfeito) return;
+    var A=tempoAreas(); if(A.length<2) return;
+    var cats=state.categories, nn=function(x){ return normText(x||'').trim(); }, usada={};
+    cats.forEach(function(c){ if(c.areaCat && A.some(function(a){ return a.id===c.areaCat; })) usada[c.id]=1; });
+    A.forEach(function(a){
+      var c=cats.filter(function(x){ return x.areaCat===a.id; })[0];
+      if(!c) c=cats.filter(function(x){ return !usada[x.id] && nn(x.name)===nn(a.name); })[0];
+      /* área renomeada antes desta versão: a categoria ficou ligada pelo areaId com o nome antigo */
+      if(!c) c=cats.filter(function(x){ return !usada[x.id] && x.areaId===a.id && !A.some(function(o){ return o.id!==a.id && nn(o.name)===nn(x.name); }) && !/^(sono|pessoal|procrastina|descanso)/.test(nn(x.name)); })[0];
+      if(c){ usada[c.id]=1; var up={};
+        if(c.areaCat!==a.id) up.areaCat=a.id; if(c.areaId!==a.id) up.areaId=a.id; if(a.name && c.name!==a.name) up.name=a.name;
+        if(Object.keys(up).length) state.db.collection('categories').doc(c.id).update(up); }
+      else if(!cats.some(function(x){ return x.areaId===a.id; })){
+        state.db.collection('categories').doc(uid()).set({name:a.name, color:a.color||COLOR_SWATCHES[cats.length%COLOR_SWATCHES.length], icon:null, order:cats.length, areaId:a.id, areaCat:a.id}); }
+    });
+  }
+  /* Renomear a categoria-área renomeia a área no Metas (o Mapa escuta o documento vida/app e se atualiza). */
+  function catRenomearArea(c, nome){
+    var a=catEhArea(c); if(!a || !nome) return false;
+    state.db.collection('categories').doc(c.id).update({name:nome});
+    var ref=state.db.collection('vida').doc('app');
+    ref.get().then(function(snap){ var S=(snap.exists&&snap.data())||{}; var as=(S.areas||[]).map(function(x){ return x.id===a.id ? Object.assign({}, x, {name:nome}) : x; }); return ref.update({areas:as}); })
+      .catch(function(){ showToast('Não consegui mudar o nome da área no Metas.', '⚠'); });
+    return true;
+  }
+  /* Juntar a repetida na certa: blocos, planos, rotina, afazeres e reservas passam para a categoria certa; a repetida some. */
+  function catJuntar(dupId, alvoId){
+    var db=state.db; if(!db || !dupId || !alvoId || dupId===alvoId) return;
+    ['blocks','planPlans','routineTemplates','checklist'].forEach(function(col){
+      db.collection(col).where('categoryId','==',dupId).get().then(function(sn){ sn.docs.forEach(function(d){ db.collection(col).doc(d.id).update({categoryId:alvoId}); }); }).catch(function(){}); });
+    var troca=function(l){ var m=false; (l||[]).forEach(function(f){ if(f.cat===dupId){ f.cat=alvoId; m=true; } }); return m; };
+    var md=JSON.parse(JSON.stringify((state.molde&&state.molde.days)||{})), mm=false; Object.keys(md).forEach(function(k){ if(troca(md[k])) mm=true; });
+    if(mm){ state.molde={days:md}; db.collection('settings').doc('molde').set({days:md}); }
+    Object.keys(state.faixaWeeks||{}).forEach(function(mon){ var w=JSON.parse(JSON.stringify(state.faixaWeeks[mon]||{})), m2=false; Object.keys(w.days||{}).forEach(function(k){ if(troca(w.days[k])) m2=true; }); if(m2){ state.faixaWeeks[mon]=w; db.collection('faixaWeeks').doc(mon).set({days:w.days}); } });
+    setTimeout(function(){ db.collection('categories').doc(dupId).delete(); }, 600);
+  }
   function tempoS(){ try{ return (window.__metas && window.__metas.data && window.__metas.data()) || null; }catch(_){ return null; } }
   function tempoAreas(){ var S=tempoS(); return (S && S.areas) || []; }
   function tempoArea(c){ var A=tempoAreas(), eh=catEhArea(c); if(eh) return eh; if(c.areaId){ for(var i=0;i<A.length;i++) if(A[i].id===c.areaId) return A[i]; } return null; }
@@ -21893,7 +21946,7 @@ window.addEventListener('keydown', function(e){
       weekPieHtml() +
       '<div class="panel tp-edit" id="tp-edit"><div class="panel-head"><h2>Editar categorias e metas</h2><button class="btn small" id="cat-add" title="Nova categoria">+ Nova categoria</button></div>' +
         '<div class="panel-body"><div class="tp-th" aria-hidden="true"><span></span><span>Ícone</span><span>Nome</span><span>Área da vida</span><span class="tp-th-m" title="Meta: horas por dia útil, horas por dia de fim de semana, ou vezes por semana"><i>h seg–sex</i><i>h sáb–dom</i><i>×/sem.</i></span><span>Compromisso</span><span>Cor</span><span></span></div><div id="cat-list" class="tp-tabela"></div>' +
-        '<div class="tp-leg"><div><b>⠿</b> — segure e arraste para mudar a ordem. <b>Área da vida</b> — as categorias com o nome de uma área <b>são</b> a área (o nome vem do Metas). Uma categoria extra (ex.: Sono) escolhe a área a que pertence (Sono → Saúde); é por ela que aparecem as metas e os valores ligados.</div>' +
+        '<div class="tp-leg"><div><b>⠿</b> — segure e arraste para mudar a ordem. <b>Área da vida</b> — a categoria-área <b>é</b> a área do Mapa: um item só, como no Revit (mudar o nome aqui muda lá e vice-versa). Uma categoria extra (ex.: Sono) escolhe a área a que pertence (Sono → Saúde); é por ela que aparecem as metas e os valores ligados.</div>' +
         '<div><b>Meta</b> — horas por dia útil e por dia de fim de semana <b>ou</b> quantas vezes por semana (ex.: 3 treinos). Preencha um dos dois jeitos.</div>' +
         '<div><b>📍 Compromissos — conta / não conta</b> — bloco marcado como compromisso (hora marcada, ex.: aula, consulta) entra ou não na meta de horas desta categoria.</div>' +
         '<div><b>Cor</b> — a bolinha muda a cor da categoria na agenda. <b>✕ Apagar</b> — apaga a categoria (pede confirmação; Ctrl+Z desfaz).</div></div></div></div>' +
